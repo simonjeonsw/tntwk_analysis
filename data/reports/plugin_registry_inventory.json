@@ -1,0 +1,188 @@
+[
+  {
+    "plugin_id": "banlu_miner_v1",
+    "display_name": "BanLu Modular Grid Rule Miner (版路, OOS-Guarded)",
+    "category": "NUMBER_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [],
+    "min_history_required": 100,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "bonus_spillover_v1",
+    "display_name": "Bonus-to-Main Spillover & Neighbor Gravity Scorer",
+    "category": "NUMBER_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [
+      "secondary_same_pool_bonus"
+    ],
+    "min_history_required": 50,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "calendar_resonance_v1",
+    "display_name": "Exposure-Normalized Calendar & Lunar Resonance Scorer",
+    "category": "NUMBER_SCORER",
+    "target_zone": "both",
+    "required_capabilities": [],
+    "min_history_required": 30,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "cooccurrence_network_v1",
+    "display_name": "Co-Occurrence Network & PMI Graph Scorer",
+    "category": "NUMBER_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [],
+    "min_history_required": 50,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "custom_template_example_v1",
+    "display_name": "Custom Template Example Scorer",
+    "category": "NUMBER_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [],
+    "min_history_required": 1,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "delta_system_v1",
+    "display_name": "Delta System Gap-Vector Scorer",
+    "category": "COMBO_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [],
+    "min_history_required": 30,
+    "justification_tag": "USER_PREFERENCE_FILTER"
+  },
+  {
+    "plugin_id": "freq_rolling_v1",
+    "display_name": "Frequency & Rolling Window Scorer",
+    "category": "NUMBER_SCORER",
+    "target_zone": "both",
+    "required_capabilities": [],
+    "min_history_required": 10,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "macro_phase_markov_v1",
+    "display_name": "Macro Phase State-Space Markov & Pendulum Mean-Reversion Scorer",
+    "category": "COMBO_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [],
+    "min_history_required": 30,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "record_proximity_v1",
+    "display_name": "Record-Proximity Bounce Analyzer",
+    "category": "NUMBER_SCORER",
+    "target_zone": "both",
+    "required_capabilities": [],
+    "min_history_required": 200,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "recursive_meta_rank_v1",
+    "display_name": "K-Order Recursive Meta-Rank Scorer (3x Twist)",
+    "category": "META_RANKER",
+    "target_zone": "both",
+    "required_capabilities": [],
+    "min_history_required": 150,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "spatial_geometry_v1",
+    "display_name": "Multi-Grid 2D Geometry & Spatial Autocorrelation Scorer",
+    "category": "COMBO_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [],
+    "min_history_required": 20,
+    "justification_tag": "CROWD_AVOIDANCE_EV"
+  },
+  {
+    "plugin_id": "streak_transition_v1",
+    "display_name": "Consecutive Streak Transition Scorer",
+    "category": "NUMBER_SCORER",
+    "target_zone": "both",
+    "required_capabilities": [],
+    "min_history_required": 30,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "structural_filters_v1",
+    "display_name": "Generalized 10-Rule Structural Filter Suite (with Waterfall & Starvation Guard)",
+    "category": "STRUCTURAL_FILTER",
+    "target_zone": "main",
+    "required_capabilities": [],
+    "min_history_required": 0,
+    "justification_tag": "CROWD_AVOIDANCE_EV"
+  },
+  {
+    "plugin_id": "survival_hazard_cutoff_v1",
+    "display_name": "Survival Hazard & Cold Cutoff Scorer",
+    "category": "NUMBER_SCORER",
+    "target_zone": "both",
+    "required_capabilities": [],
+    "min_history_required": 50,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "taiwan_carry_diag_v1",
+    "display_name": "Carryover / Neighbor / Skip / Diagonal Streak Scorer (重號·隣號·斜連號)",
+    "category": "NUMBER_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [],
+    "min_history_required": 30,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "tech_indicators_v1",
+    "display_name": "Appearance Density Technical Indicators (EMA/MACD/RSI/Bollinger/FFT)",
+    "category": "NUMBER_SCORER",
+    "target_zone": "both",
+    "required_capabilities": [],
+    "min_history_required": 50,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "temporal_overlay_potential_v1",
+    "display_name": "Temporal Overlay (Core/Halo/Void) & 2D Potential Field Scorer",
+    "category": "NUMBER_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [],
+    "min_history_required": 30,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "tuopai_cotrigger_v1",
+    "display_name": "TuoPai Lagged Co-Trigger Scorer (拖牌)",
+    "category": "NUMBER_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [],
+    "min_history_required": 50,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "tw_draw_order_v1",
+    "display_name": "Draw-Order Positional Scorer (落球順序)",
+    "category": "NUMBER_SCORER",
+    "target_zone": "main",
+    "required_capabilities": [
+      "has_draw_order"
+    ],
+    "min_history_required": 50,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  },
+  {
+    "plugin_id": "tw_zone2_engine_v1",
+    "display_name": "Zone-2 Dedicated Engine (TW Super Lotto 1..8)",
+    "category": "NUMBER_SCORER",
+    "target_zone": "secondary",
+    "required_capabilities": [
+      "secondary_independent_pool"
+    ],
+    "min_history_required": 50,
+    "justification_tag": "STATISTICAL_SIGNAL_HYPOTHESIS"
+  }
+]
