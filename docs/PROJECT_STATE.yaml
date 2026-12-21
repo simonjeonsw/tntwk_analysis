@@ -1,33 +1,33 @@
 project: "LOTTO-ANALYTICS-OS"
 ssot_version: "1.1"
-last_updated_utc: "2026-12-21T13:10:00Z"
+last_updated_utc: "2026-12-21T13:25:00Z"
 active_stage: 1
 master_seed: 2026122100
 
 games:
   kr_lotto645:
     config_ready: true
-    data_qa_pass: false
-    exhaustive_ready: false
-    latest_draw: "1255 (2026-12-19, probed)"
+    data_qa_pass: true
+    exhaustive_ready: true
+    latest_draw: "1255 (2026-12-19)"
   tw_biglotto649:
     config_ready: true
-    data_qa_pass: false
-    exhaustive_ready: false
-    latest_draw: "115115 (2026-12-18, probed)"
+    data_qa_pass: true
+    exhaustive_ready: true
+    latest_draw: "115115 (2026-12-18)"
   tw_superlotto638:
     config_ready: true
-    data_qa_pass: false
-    exhaustive_ready: false
-    latest_draw: "1973 (2026-12-17, probed)"
+    data_qa_pass: true
+    exhaustive_ready: true
+    latest_draw: "115102 (2026-12-21)"
 
-completed_gates: ["GATE_0"]
+completed_gates: ["GATE_0", "GATE_1_KR", "GATE_1_TW"]
 verified_facts_path: "data/reports/verified_facts.json"
 holdout_vault_opened: false  # Strictly false until final frozen evaluation
 
 open_issues:
-  - "TW Tier-1 official API/CSV (api.taiwanlottery.com, taiwanlottery.com) returned HTTP 403 FORBIDDEN (geo-block) and gaze.nta.gov.tw timed out; see data/reports/open_blockers.md"
-  - "KR drawing equipment metadata (machine_id, ball_set_id) not exposed in official Donghaeng Lottery bulk JSON; has_equipment_metadata=false unless external CSV supplied"
+  - "TW Tier-1 official API/CSV (api.taiwanlottery.com, taiwanlottery.com) returned HTTP 403 FORBIDDEN (geo-block) and gaze.nta.gov.tw timed out -> TW sales/multi-tier winners remain DEGRADED_METADATA unless official CSVs are dropped into data/raw/tw_official_zips/; draw-order (100%) and winning numbers (G6 overlap=0) are fully ingested via 9800.com.tw + lotto-8.com."
+  - "KR drawing equipment metadata (machine_id, ball_set_id) not exposed in official Donghaeng Lottery bulk JSON; has_equipment_metadata=false unless external CSV supplied."
 active_experiments: []
 registered_plugins_count: 1  # custom_template_example_v1 auto-discovered
 last_commit_ledger_hash: "GENESIS"

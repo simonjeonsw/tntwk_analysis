@@ -153,45 +153,72 @@ class StorageManager:
                     (r.game_id, r.draw_seq, "secondary", r.secondary_num, None, 1)
                 )
 
+        draw_tbl = pa.table(
+            {
+                "game_id": [r[0] for r in draw_rows],
+                "draw_seq": pa.array([r[1] for r in draw_rows], type=pa.int32()),
+                "official_draw_id": [r[2] for r in draw_rows],
+                "draw_date": [r[3] for r in draw_rows],
+                "era_regime": [r[4] for r in draw_rows],
+                "main_nums_sorted": [r[5] for r in draw_rows],
+                "main_nums_draw_order": pa.array([r[6] for r in draw_rows], type=pa.string()),
+                "secondary_num": pa.array([r[7] for r in draw_rows], type=pa.uint8()),
+                "is_special_event": pa.array([r[8] for r in draw_rows], type=pa.bool_()),
+                "total_sales_local": pa.array([r[9] for r in draw_rows], type=pa.float64()),
+                "ticket_unit_price": pa.array([r[10] for r in draw_rows], type=pa.float64()),
+                "ticket_count_est": pa.array([r[11] for r in draw_rows], type=pa.float64()),
+                "rollover_count": pa.array([r[12] for r in draw_rows], type=pa.int32()),
+                "jackpot_pool_local": pa.array([r[13] for r in draw_rows], type=pa.float64()),
+                "auto_winners_t1": pa.array([r[14] for r in draw_rows], type=pa.int32()),
+                "semi_auto_winners_t1": pa.array([r[15] for r in draw_rows], type=pa.int32()),
+                "manual_winners_t1": pa.array([r[16] for r in draw_rows], type=pa.int32()),
+                "machine_id": pa.array([r[17] for r in draw_rows], type=pa.string()),
+                "ball_set_id": pa.array([r[18] for r in draw_rows], type=pa.string()),
+                "source_tier": [r[19] for r in draw_rows],
+                "ingested_at": [r[20] for r in draw_rows],
+            }
+        )
+        num_tbl = pa.table(
+            {
+                "game_id": [r[0] for r in num_rows],
+                "draw_seq": pa.array([r[1] for r in num_rows], type=pa.int32()),
+                "zone_type": [r[2] for r in num_rows],
+                "number": pa.array([r[3] for r in num_rows], type=pa.uint8()),
+                "draw_position": pa.array([r[4] for r in num_rows], type=pa.uint8()),
+                "sorted_rank": pa.array([r[5] for r in num_rows], type=pa.uint8()),
+            }
+        )
+
         with self.connect() as con:
-            con.executemany(
-                """
-                INSERT OR REPLACE INTO draws VALUES (
-                    ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-                )
-                """,
-                draw_rows,
-            )
-            con.executemany(
-                """
-                INSERT OR REPLACE INTO draw_numbers VALUES (?,?,?,?,?,?)
-                """,
-                num_rows,
-            )
+            con.register("_tmp_draws", draw_tbl)
+            con.execute("INSERT OR REPLACE INTO draws SELECT * FROM _tmp_draws")
+            con.register("_tmp_nums", num_tbl)
+            con.execute("INSERT OR REPLACE INTO draw_numbers SELECT * FROM _tmp_nums")
         return len(records)
 
     def upsert_prize_tiers(self, records: list[PrizeTierRecord]) -> int:
         if not records:
             return 0
-        rows = [
-            (
-                r.game_id,
-                r.draw_seq,
-                r.tier_rank,
-                r.tier_label,
-                r.match_rule_code,
-                r.winner_count,
-                r.prize_per_winner_local,
-                r.total_tier_payout_local,
-                r.is_fixed_prize,
-            )
-            for r in records
-        ]
+        tier_tbl = pa.table(
+            {
+                "game_id": [r.game_id for r in records],
+                "draw_seq": pa.array([r.draw_seq for r in records], type=pa.int32()),
+                "tier_rank": pa.array([r.tier_rank for r in records], type=pa.uint8()),
+                "tier_label": [r.tier_label for r in records],
+                "match_rule_code": [r.match_rule_code for r in records],
+                "winner_count": pa.array([r.winner_count for r in records], type=pa.int64()),
+                "prize_per_winner_local": pa.array(
+                    [r.prize_per_winner_local for r in records], type=pa.float64()
+                ),
+                "total_tier_payout_local": pa.array(
+                    [r.total_tier_payout_local for r in records], type=pa.float64()
+                ),
+                "is_fixed_prize": pa.array([r.is_fixed_prize for r in records], type=pa.bool_()),
+            }
+        )
         with self.connect() as con:
-            con.executemany(
-                "INSERT OR REPLACE INTO draw_prize_tiers VALUES (?,?,?,?,?,?,?,?,?)",
-                rows,
-            )
+            con.register("_tmp_tiers", tier_tbl)
+            con.execute("INSERT OR REPLACE INTO draw_prize_tiers SELECT * FROM _tmp_tiers")
         return len(records)
 
     def load_draws(

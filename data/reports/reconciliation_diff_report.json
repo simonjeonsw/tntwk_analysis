@@ -1,0 +1,30 @@
+{
+  "tw_biglotto649": {
+    "game_id": "tw_biglotto649",
+    "primary_source": "9800.com.tw/drop.asp",
+    "secondary_source": "lotto-8.com",
+    "primary_total_draws": 2509,
+    "secondary_fetched_draws": 460,
+    "overlap_draw_count": 460,
+    "overlap_start_date": "2023-01-22",
+    "overlap_end_date": "2026-12-18",
+    "overlap_span_years": 3.9,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "gate_g6_pass": true
+  },
+  "tw_superlotto638": {
+    "game_id": "tw_superlotto638",
+    "primary_source": "9800.com.tw/drop.asp",
+    "secondary_source": "lotto-8.com",
+    "primary_total_draws": 1974,
+    "secondary_fetched_draws": 460,
+    "overlap_draw_count": 459,
+    "overlap_start_date": "2022-07-28",
+    "overlap_end_date": "2026-12-21",
+    "overlap_span_years": 4.4,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "gate_g6_pass": true
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "game_id": "tw_biglotto649",
+  "display_name": "Taiwan Big Lotto (大樂透 6/49)",
+  "all_gates_passed": true,
+  "gates": [
+    {
+      "gate": "G1",
+      "name": "Sequence Completeness",
+      "passed": true,
+      "regular_draw_count": 2509,
+      "earliest_draw": "093001 (2004-01-05)",
+      "latest_draw": "115115 (2026-12-18)",
+      "missing_seq_count": 0,
+      "missing_samples": []
+    },
+    {
+      "gate": "G2",
+      "name": "Temporal Monotonicity",
+      "passed": true,
+      "non_monotonic_count": 0,
+      "invalid_year_count": 0,
+      "samples": []
+    },
+    {
+      "gate": "G3",
+      "name": "Pool & Domain Bounds",
+      "passed": true,
+      "error_count": 0,
+      "samples": []
+    },
+    {
+      "gate": "G4",
+      "name": "Draw-Order Set Equality",
+      "passed": true,
+      "draw_order_non_null_count": 2509,
+      "draw_order_fill_rate": 1.0,
+      "mismatch_count": 0,
+      "samples": []
+    },
+    {
+      "gate": "G5",
+      "name": "Special Event Isolation",
+      "passed": true,
+      "isolated_special_event_count": 0,
+      "contaminated_regular_count": 0
+    },
+    {
+      "gate": "G6",
+      "name": "Cross-Source Overlap Proof",
+      "passed": true,
+      "overlap_draw_count": 460,
+      "overlap_span_years": 3.9,
+      "mismatch_count": 0,
+      "sources": "9800.com.tw/drop.asp vs lotto-8.com"
+    },
+    {
+      "gate": "G7",
+      "name": "Metadata Fill-Rate Audit",
+      "passed": true,
+      "era_fill_rates": {
+        "TW_Term2_TaipeiBank": {
+          "draws": 312,
+          "sales_fill_rate": 0.0,
+          "prize_tiers_fill_rate": 0.0,
+          "auto_manual_fill_rate": 0.0,
+          "draw_order_fill_rate": 1.0,
+          "equipment_fill_rate": 0.0,
+          "metadata_status": "DEGRADED_METADATA"
+        },
+        "TW_Term3_TaiCai": {
+          "draws": 734,
+          "sales_fill_rate": 0.0,
+          "prize_tiers_fill_rate": 0.0,
+          "auto_manual_fill_rate": 0.0,
+          "draw_order_fill_rate": 1.0,
+          "equipment_fill_rate": 0.0,
+          "metadata_status": "DEGRADED_METADATA"
+        },
+        "TW_Term4_TaiCai": {
+          "draws": 1112,
+          "sales_fill_rate": 0.0,
+          "prize_tiers_fill_rate": 0.0,
+          "auto_manual_fill_rate": 0.0,
+          "draw_order_fill_rate": 1.0,
+          "equipment_fill_rate": 0.0,
+          "metadata_status": "DEGRADED_METADATA"
+        },
+        "TW_Term5_TaiCai": {
+          "draws": 351,
+          "sales_fill_rate": 0.0,
+          "prize_tiers_fill_rate": 0.0,
+          "auto_manual_fill_rate": 0.0,
+          "draw_order_fill_rate": 1.0,
+          "equipment_fill_rate": 0.0,
+          "metadata_status": "DEGRADED_METADATA"
+        }
+      }
+    },
+    {
+      "gate": "G8",
+      "name": "Uniformity Sanity Smoke Test",
+      "passed": true,
+      "diagnostics": {
+        "regular_draw_count": 2509,
+        "main_pool": {
+          "pool_size": 49,
+          "min_count": 275,
+          "max_count": 340,
+          "expected_per_ball": 307.22,
+          "out_of_bounds": 0,
+          "chi2_raw": 36.6134,
+          "p_value_raw": 0.8848836524240202,
+          "chi2_fpc": 40.8708,
+          "p_value_fpc": 0.7574568517311878
+        },
+        "secondary_pool": {
+          "pool_size": 49,
+          "non_null_count": 2509,
+          "min_count": 33,
+          "max_count": 70,
+          "expected_per_ball": 51.2,
+          "out_of_bounds": 0,
+          "chi2": 69.3687,
+          "p_value": 0.023421695873435604
+        },
+        "passed": true
+      }
+    }
+  ],
+  "exhaustive_parquet_check": {
+    "actual_rows": 13983816,
+    "expected_main_combinations": 13983816,
+    "exact_match": true
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "game_id": "kr_lotto645",
+  "display_name": "South Korea Lotto 6/45 (로또 6/45)",
+  "all_gates_passed": true,
+  "gates": [
+    {
+      "gate": "G1",
+      "name": "Sequence Completeness",
+      "passed": true,
+      "regular_draw_count": 1255,
+      "earliest_draw": "1 (2002-12-07)",
+      "latest_draw": "1255 (2026-12-19)",
+      "missing_seq_count": 0,
+      "missing_samples": []
+    },
+    {
+      "gate": "G2",
+      "name": "Temporal Monotonicity",
+      "passed": true,
+      "non_monotonic_count": 0,
+      "invalid_year_count": 0,
+      "samples": []
+    },
+    {
+      "gate": "G3",
+      "name": "Pool & Domain Bounds",
+      "passed": true,
+      "error_count": 0,
+      "samples": []
+    },
+    {
+      "gate": "G4",
+      "name": "Draw-Order Set Equality",
+      "passed": true,
+      "draw_order_non_null_count": 1253,
+      "draw_order_fill_rate": 0.9984,
+      "mismatch_count": 0,
+      "samples": []
+    },
+    {
+      "gate": "G5",
+      "name": "Special Event Isolation",
+      "passed": true,
+      "isolated_special_event_count": 0,
+      "contaminated_regular_count": 0
+    },
+    {
+      "gate": "G6",
+      "name": "Cross-Source Overlap Proof",
+      "passed": true,
+      "overlap_draw_count": 1253,
+      "overlap_span_years": 24.03,
+      "mismatch_count": 0,
+      "sources": "dhlottery official JSON vs lottoplay draw-order (100% set match)"
+    },
+    {
+      "gate": "G7",
+      "name": "Metadata Fill-Rate Audit",
+      "passed": true,
+      "era_fill_rates": {
+        "KR_Kookmin_2000KRW": {
+          "draws": 87,
+          "sales_fill_rate": 1.0,
+          "prize_tiers_fill_rate": 1.0,
+          "auto_manual_fill_rate": 0.0,
+          "draw_order_fill_rate": 1.0,
+          "equipment_fill_rate": 0.0,
+          "metadata_status": "COMPLETE_CROWD_EV"
+        },
+        "KR_Kookmin_1000KRW": {
+          "draws": 174,
+          "sales_fill_rate": 1.0,
+          "prize_tiers_fill_rate": 1.0,
+          "auto_manual_fill_rate": 0.0,
+          "draw_order_fill_rate": 0.9885,
+          "equipment_fill_rate": 0.0,
+          "metadata_status": "COMPLETE_CROWD_EV"
+        },
+        "KR_Nanum_Term2_3": {
+          "draws": 574,
+          "sales_fill_rate": 1.0,
+          "prize_tiers_fill_rate": 1.0,
+          "auto_manual_fill_rate": 0.9948,
+          "draw_order_fill_rate": 1.0,
+          "equipment_fill_rate": 0.0,
+          "metadata_status": "COMPLETE_CROWD_EV"
+        },
+        "KR_Donghaeng_Term4_5": {
+          "draws": 420,
+          "sales_fill_rate": 1.0,
+          "prize_tiers_fill_rate": 1.0,
+          "auto_manual_fill_rate": 1.0,
+          "draw_order_fill_rate": 1.0,
+          "equipment_fill_rate": 0.0,
+          "metadata_status": "COMPLETE_CROWD_EV"
+        }
+      }
+    },
+    {
+      "gate": "G8",
+      "name": "Uniformity Sanity Smoke Test",
+      "passed": true,
+      "diagnostics": {
+        "regular_draw_count": 1255,
+        "main_pool": {
+          "pool_size": 45,
+          "min_count": 138,
+          "max_count": 188,
+          "expected_per_ball": 167.33,
+          "out_of_bounds": 0,
+          "chi2_raw": 29.1036,
+          "p_value_raw": 0.9591107533883417,
+          "chi2_fpc": 32.8348,
+          "p_value_fpc": 0.8918236463172937
+        },
+        "secondary_pool": {
+          "pool_size": 45,
+          "non_null_count": 1255,
+          "min_count": 18,
+          "max_count": 36,
+          "expected_per_ball": 27.89,
+          "out_of_bounds": 0,
+          "chi2": 38.239,
+          "p_value": 0.7160777806543496
+        },
+        "passed": true
+      }
+    }
+  ],
+  "exhaustive_parquet_check": {
+    "actual_rows": 8145060,
+    "expected_main_combinations": 8145060,
+    "exact_match": true
+  }
+}
