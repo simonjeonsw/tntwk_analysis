@@ -1,0 +1,455 @@
+{
+  "game_id": "tw_biglotto649",
+  "display_name": "Taiwan Big Lotto (大樂透 6/49)",
+  "master_seed": 2026122100,
+  "placebo_runs": 50,
+  "total_regular_draws": 2509,
+  "dev_draws_count": 2209,
+  "holdout_locked_draws": 300,
+  "noise_baselines": {
+    "game_id": "tw_biglotto649",
+    "total_combinations": 13983816,
+    "main": {
+      "label": "main",
+      "pool_size": 49,
+      "pick_count": 6,
+      "t_draws": 2209,
+      "p0": 0.122449,
+      "single_ball_hits": {
+        "mean": 270.5,
+        "sd": 15.4,
+        "band_2sd": [
+          240,
+          301
+        ]
+      },
+      "rolling_100_hits": {
+        "mean": 12.2,
+        "sd": 3.3,
+        "band_2sd": [
+          6,
+          19
+        ]
+      },
+      "pairs": {
+        "count": 1176,
+        "p2": 0.012755102040816327,
+        "expected_cohits": 28.18,
+        "sd_cohits": 5.27,
+        "expected_false_z_gt_2": 53.5
+      },
+      "triplets": {
+        "count": 18424,
+        "p3": 0.0010855405992184109,
+        "expected_cohits": 2.4
+      },
+      "lag1_overlap_pmf": {
+        "0": 0.436,
+        "1": 0.413,
+        "2": 0.1324,
+        "3+": 0.0186
+      },
+      "absence_gaps": {
+        "mean_gap": 7.17,
+        "expected_max_gap_single": 46.8,
+        "expected_max_gap_all": 76.6,
+        "completed_episodes_ge_30": 263.3,
+        "pooled_state_exposures_ge_30": 2150.6,
+        "se_pooled_ge_30_pp": 0.71,
+        "se_exact_g30_pp": 2.02
+      },
+      "mde_80_power": {
+        "unadjusted_abs_pp": 1.95,
+        "unadjusted_rel_pct": 16.0,
+        "bonferroni_abs_pp": 2.88,
+        "bonferroni_rel_pct": 23.5
+      }
+    }
+  },
+  "empirical_bayes_main": {
+    "pool_size": 49,
+    "t_draws": 2209,
+    "p0": 0.122449,
+    "observed_s2": 4.896257946113342e-05,
+    "expected_v_null": 4.965770826211878e-05,
+    "tau2_hat": 0.0,
+    "shrinkage_factor": 0.0,
+    "max_raw_deviation": 0.01516985245886493,
+    "max_eb_deviation": 0.0,
+    "eb_shrunk_rates": [
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449,
+      0.122449
+    ],
+    "verdict": "ZERO_TRUE_VARIANCE_PURE_NOISE"
+  },
+  "bayes_factor_main": {
+    "alpha_1": {
+      "log10_bf10": -50.9398,
+      "bf10": 1.1487056723627764e-51,
+      "favors": "H0_UNIFORM"
+    },
+    "alpha_10": {
+      "log10_bf10": -26.0285,
+      "bf10": 9.364843869866987e-27,
+      "favors": "H0_UNIFORM"
+    },
+    "alpha_50": {
+      "log10_bf10": -11.6142,
+      "bf10": 2.4310171685786473e-12,
+      "favors": "H0_UNIFORM"
+    },
+    "alpha_200": {
+      "log10_bf10": -3.6252,
+      "bf10": 0.00023704138089300603,
+      "favors": "H0_UNIFORM"
+    }
+  },
+  "placebo_uniformity_p": 0.5098039215686274,
+  "watchdog_main": {
+    "t_draws": 2209,
+    "pool_size": 49,
+    "p0": 0.122449,
+    "overall_status": "AMBER",
+    "max_e_value": 17.3404,
+    "max_e_ball": 35,
+    "amber_balls": [
+      17,
+      35
+    ],
+    "red_balls": [],
+    "top5_balls": [
+      [
+        35,
+        17.34,
+        0.092
+      ],
+      [
+        17,
+        16.332,
+        0.385
+      ],
+      [
+        47,
+        9.873,
+        0.156
+      ],
+      [
+        9,
+        7.927,
+        0.28
+      ],
+      [
+        10,
+        5.946,
+        0.13
+      ]
+    ]
+  },
+  "cusum_draw_sum": {
+    "max_c_pos": 7.6454,
+    "max_c_pos_idx": 1376,
+    "max_c_neg": 5.8569,
+    "max_c_neg_idx": 504,
+    "threshold_h": 5.0,
+    "alarm": true
+  },
+  "pettitt_draw_sum": {
+    "K_T": 42000.0,
+    "change_point_idx": 369,
+    "p_value": 0.749538,
+    "significant_005": false
+  },
+  "nist_battery": {
+    "runs_test": {
+      "n_balls": 49,
+      "min_raw_p": 0.004977,
+      "min_fdr_q": 0.243872,
+      "fdr_sig_count_005": 0
+    },
+    "serial_pair_uniformity": {
+      "n_pairs": 1176,
+      "expected_cohits": 28.18,
+      "observed_z_gt_2_count": 44,
+      "expected_z_gt_2_by_chance": 53.5,
+      "max_abs_z": 3.3795,
+      "min_fdr_q": 0.5287,
+      "fdr_significant_pairs_005": 0
+    },
+    "dft_spectral_draw_sum": {
+      "n_freqs": 1103,
+      "threshold_T": 81.3485,
+      "below_threshold_count": 1043,
+      "below_threshold_frac": 0.9456,
+      "d_stat": -0.947,
+      "p_value": 0.343664
+    },
+    "approximate_entropy_m2": {
+      "stream_length": 13254,
+      "m": 2,
+      "apen": 0.690944,
+      "chi2": 58.4089,
+      "p_value": 0.0
+    },
+    "maurer_universal": {
+      "block_L": 6,
+      "Q_init": 640,
+      "K_test": 1569,
+      "fn_stat": 5.20365,
+      "expected_fn": 5.2177052,
+      "z_stat": -0.5562,
+      "p_value": 0.578082
+    },
+    "birthday_spacings": {
+      "m_draws": 2209,
+      "universe_size": 13983816,
+      "observed_spacing_collisions": 173,
+      "expected_lambda": 192.7088,
+      "p_value_upper": 0.929239
+    }
+  },
+  "lag_overlap": {
+    "expected_mean_overlap": 0.7347,
+    "exact_pmf_0_1_2_3p": [
+      0.436,
+      0.413,
+      0.1324,
+      0.0186
+    ],
+    "lags": {
+      "lag_1": {
+        "n_pairs": 2208,
+        "observed_mean": 0.7441,
+        "obs_counts_0_1_2_3p": [
+          965,
+          888,
+          311,
+          44
+        ],
+        "exp_counts_0_1_2_3p": [
+          962.6,
+          911.9,
+          292.3,
+          41.2
+        ],
+        "chi2": 2.0295,
+        "p_value": 0.566313
+      },
+      "lag_2": {
+        "n_pairs": 2207,
+        "observed_mean": 0.7345,
+        "obs_counts_0_1_2_3p": [
+          970,
+          904,
+          284,
+          49
+        ],
+        "exp_counts_0_1_2_3p": [
+          962.2,
+          911.5,
+          292.2,
+          41.1
+        ],
+        "chi2": 1.8583,
+        "p_value": 0.602326
+      },
+      "lag_3": {
+        "n_pairs": 2206,
+        "observed_mean": 0.709,
+        "obs_counts_0_1_2_3p": [
+          1003,
+          890,
+          269,
+          44
+        ],
+        "exp_counts_0_1_2_3p": [
+          961.7,
+          911.1,
+          292.0,
+          41.1
+        ],
+        "chi2": 4.2779,
+        "p_value": 0.232975
+      },
+      "lag_4": {
+        "n_pairs": 2205,
+        "observed_mean": 0.7519,
+        "obs_counts_0_1_2_3p": [
+          947,
+          906,
+          305,
+          47
+        ],
+        "exp_counts_0_1_2_3p": [
+          961.3,
+          910.7,
+          291.9,
+          41.1
+        ],
+        "chi2": 1.6739,
+        "p_value": 0.642753
+      },
+      "lag_5": {
+        "n_pairs": 2204,
+        "observed_mean": 0.7377,
+        "obs_counts_0_1_2_3p": [
+          957,
+          907,
+          303,
+          37
+        ],
+        "exp_counts_0_1_2_3p": [
+          960.9,
+          910.3,
+          291.8,
+          41.1
+        ],
+        "chi2": 0.8651,
+        "p_value": 0.833842
+      }
+    }
+  },
+  "macro_mutual_info": {
+    "sum_quintile": {
+      "mi_mm_nats": 0.002854,
+      "perm_mean_nats": 0.000435,
+      "p_perm": 0.0397
+    },
+    "odd_count": {
+      "mi_mm_nats": 0.001244,
+      "perm_mean_nats": 0.001415,
+      "p_perm": 0.4238
+    }
+  },
+  "draw_order_audit": {
+    "status": "OK",
+    "draws_audited": 2209,
+    "table_shape": [
+      49,
+      6
+    ],
+    "chi2": 270.657,
+    "dof": 240,
+    "p_value": 0.084734,
+    "cramers_v": 0.06391,
+    "min_cell_fdr_q": 0.3916,
+    "fdr_sig_cells_005": 0,
+    "mean_ball_by_drop_pos": [
+      24.747,
+      25.027,
+      24.986,
+      25.485,
+      24.76,
+      25.043
+    ]
+  },
+  "zone2_audit": {
+    "status": "SKIPPED_CAPABILITY",
+    "reason": "tw_biglotto649 secondary.mode=same_pool_bonus"
+  },
+  "equipment_audit": {
+    "status": "SKIPPED_CAPABILITY",
+    "reason": "tw_biglotto649 has_equipment_metadata=false"
+  },
+  "power_test": {
+    "game_id": "tw_biglotto649",
+    "mode": "single_ball",
+    "t_draws": 2209,
+    "n_trials": 20,
+    "alpha": 0.05,
+    "power_curve": [
+      {
+        "delta_rel": 0.05,
+        "power_target_unadj": 0.2,
+        "power_target_bonferroni": 0.0,
+        "power_omnibus_chi2": 0.15
+      },
+      {
+        "delta_rel": 0.1,
+        "power_target_unadj": 0.35,
+        "power_target_bonferroni": 0.1,
+        "power_omnibus_chi2": 0.1
+      },
+      {
+        "delta_rel": 0.15,
+        "power_target_unadj": 0.75,
+        "power_target_bonferroni": 0.3,
+        "power_omnibus_chi2": 0.15
+      },
+      {
+        "delta_rel": 0.25,
+        "power_target_unadj": 1.0,
+        "power_target_bonferroni": 0.85,
+        "power_omnibus_chi2": 0.45
+      }
+    ],
+    "empirical_mde_80_unadj": 0.25,
+    "empirical_mde_80_bonferroni": 0.25,
+    "status": "POWERED"
+  },
+  "crowd_ev_deconvolution": {
+    "status": "SKIPPED_CAPABILITY",
+    "reason": "tw_biglotto649 has_multi_tier_winners=false (TW Tier-1 API 403 geo-blocked)"
+  },
+  "crowd_ev_tier1_glm": {
+    "status": "SKIPPED_CAPABILITY",
+    "reason": "tw_biglotto649 has_multi_tier_winners=false"
+  },
+  "crowd_ev_auto_manual_rollover": {
+    "game_id": "tw_biglotto649",
+    "auto_manual_3class": {
+      "status": "SKIPPED_CAPABILITY",
+      "reason": "tw_biglotto649 has_auto_manual_split=false"
+    },
+    "rollover_sales_elasticity": {
+      "status": "DEGRADED_METADATA",
+      "reason": "Only 0 draws with sales+jackpot+rollover metadata."
+    }
+  }
+}

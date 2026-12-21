@@ -1,0 +1,926 @@
+{
+  "game_id": "kr_lotto645",
+  "display_name": "South Korea Lotto 6/45 (로또 6/45)",
+  "master_seed": 2026122100,
+  "placebo_runs": 50,
+  "total_regular_draws": 1255,
+  "dev_draws_count": 1055,
+  "holdout_locked_draws": 200,
+  "noise_baselines": {
+    "game_id": "kr_lotto645",
+    "total_combinations": 8145060,
+    "main": {
+      "label": "main",
+      "pool_size": 45,
+      "pick_count": 6,
+      "t_draws": 1055,
+      "p0": 0.133333,
+      "single_ball_hits": {
+        "mean": 140.7,
+        "sd": 11.0,
+        "band_2sd": [
+          119,
+          163
+        ]
+      },
+      "rolling_100_hits": {
+        "mean": 13.3,
+        "sd": 3.4,
+        "band_2sd": [
+          7,
+          20
+        ]
+      },
+      "pairs": {
+        "count": 990,
+        "p2": 0.015151515151515152,
+        "expected_cohits": 15.98,
+        "sd_cohits": 3.97,
+        "expected_false_z_gt_2": 45.0
+      },
+      "triplets": {
+        "count": 14190,
+        "p3": 0.0014094432699083862,
+        "expected_cohits": 1.49
+      },
+      "lag1_overlap_pmf": {
+        "0": 0.4006,
+        "1": 0.4241,
+        "2": 0.1515,
+        "3+": 0.0238
+      },
+      "absence_gaps": {
+        "mean_gap": 6.5,
+        "expected_max_gap_single": 38.1,
+        "expected_max_gap_all": 64.7,
+        "completed_episodes_ge_30": 86.5,
+        "pooled_state_exposures_ge_30": 648.7,
+        "se_pooled_ge_30_pp": 1.33,
+        "se_exact_g30_pp": 3.66
+      },
+      "mde_80_power": {
+        "unadjusted_abs_pp": 2.93,
+        "unadjusted_rel_pct": 22.0,
+        "bonferroni_abs_pp": 4.29,
+        "bonferroni_rel_pct": 32.2
+      }
+    }
+  },
+  "empirical_bayes_main": {
+    "pool_size": 45,
+    "t_draws": 1055,
+    "p0": 0.133333,
+    "observed_s2": 8.45362045694473e-05,
+    "expected_v_null": 0.00011202068074105989,
+    "tau2_hat": 0.0,
+    "shrinkage_factor": 0.0,
+    "max_raw_deviation": 0.026224328593996843,
+    "max_eb_deviation": 0.0,
+    "eb_shrunk_rates": [
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333,
+      0.133333
+    ],
+    "verdict": "ZERO_TRUE_VARIANCE_PURE_NOISE"
+  },
+  "bayes_factor_main": {
+    "alpha_1": {
+      "log10_bf10": -42.4371,
+      "bf10": 3.655261937122533e-43,
+      "favors": "H0_UNIFORM"
+    },
+    "alpha_10": {
+      "log10_bf10": -19.9993,
+      "bf10": 1.0016472777752993e-20,
+      "favors": "H0_UNIFORM"
+    },
+    "alpha_50": {
+      "log10_bf10": -8.0361,
+      "bf10": 9.202775456904305e-09,
+      "favors": "H0_UNIFORM"
+    },
+    "alpha_200": {
+      "log10_bf10": -2.4348,
+      "bf10": 0.003674329039580873,
+      "favors": "H0_UNIFORM"
+    }
+  },
+  "placebo_uniformity_p": 0.9215686274509803,
+  "watchdog_main": {
+    "t_draws": 1055,
+    "pool_size": 45,
+    "p0": 0.133333,
+    "overall_status": "AMBER",
+    "max_e_value": 29.6952,
+    "max_e_ball": 28,
+    "amber_balls": [
+      9,
+      22,
+      28,
+      37,
+      40
+    ],
+    "red_balls": [],
+    "top5_balls": [
+      [
+        28,
+        29.695,
+        0.299
+      ],
+      [
+        37,
+        19.37,
+        0.146
+      ],
+      [
+        9,
+        15.777,
+        3.807
+      ],
+      [
+        22,
+        12.784,
+        0.515
+      ],
+      [
+        40,
+        11.786,
+        0.141
+      ]
+    ]
+  },
+  "cusum_draw_sum": {
+    "max_c_pos": 4.0918,
+    "max_c_pos_idx": 863,
+    "max_c_neg": 4.4441,
+    "max_c_neg_idx": 187,
+    "threshold_h": 5.0,
+    "alarm": false
+  },
+  "pettitt_draw_sum": {
+    "K_T": 10824.0,
+    "change_point_idx": 812,
+    "p_value": 1.0,
+    "significant_005": false
+  },
+  "nist_battery": {
+    "runs_test": {
+      "n_balls": 45,
+      "min_raw_p": 0.01159,
+      "min_fdr_q": 0.521571,
+      "fdr_sig_count_005": 0
+    },
+    "serial_pair_uniformity": {
+      "n_pairs": 990,
+      "expected_cohits": 15.98,
+      "observed_z_gt_2_count": 55,
+      "expected_z_gt_2_by_chance": 45.0,
+      "max_abs_z": 3.2803,
+      "min_fdr_q": 0.7951,
+      "fdr_significant_pairs_005": 0
+    },
+    "dft_spectral_draw_sum": {
+      "n_freqs": 526,
+      "threshold_T": 56.2183,
+      "below_threshold_count": 503,
+      "below_threshold_frac": 0.9563,
+      "d_stat": 0.9323,
+      "p_value": 0.351165
+    },
+    "approximate_entropy_m2": {
+      "stream_length": 6330,
+      "m": 2,
+      "apen": 0.691184,
+      "chi2": 24.8484,
+      "p_value": 5.4e-05
+    },
+    "maurer_universal": {
+      "block_L": 6,
+      "Q_init": 640,
+      "K_test": 415,
+      "fn_stat": 5.27504,
+      "expected_fn": 5.2177052,
+      "z_stat": 1.1379,
+      "p_value": 0.255147
+    },
+    "birthday_spacings": {
+      "m_draws": 1055,
+      "universe_size": 8145060,
+      "observed_spacing_collisions": 31,
+      "expected_lambda": 36.0415,
+      "p_value_upper": 0.821143
+    }
+  },
+  "lag_overlap": {
+    "expected_mean_overlap": 0.8,
+    "exact_pmf_0_1_2_3p": [
+      0.4006,
+      0.4241,
+      0.1515,
+      0.0238
+    ],
+    "lags": {
+      "lag_1": {
+        "n_pairs": 1054,
+        "observed_mean": 0.8302,
+        "obs_counts_0_1_2_3p": [
+          403,
+          451,
+          178,
+          22
+        ],
+        "exp_counts_0_1_2_3p": [
+          422.2,
+          447.0,
+          159.7,
+          25.1
+        ],
+        "chi2": 3.404,
+        "p_value": 0.33343
+      },
+      "lag_2": {
+        "n_pairs": 1053,
+        "observed_mean": 0.8547,
+        "obs_counts_0_1_2_3p": [
+          384,
+          475,
+          161,
+          33
+        ],
+        "exp_counts_0_1_2_3p": [
+          421.8,
+          446.6,
+          159.5,
+          25.1
+        ],
+        "chi2": 7.6943,
+        "p_value": 0.052772
+      },
+      "lag_3": {
+        "n_pairs": 1052,
+        "observed_mean": 0.7985,
+        "obs_counts_0_1_2_3p": [
+          441,
+          412,
+          171,
+          28
+        ],
+        "exp_counts_0_1_2_3p": [
+          421.4,
+          446.2,
+          159.4,
+          25.1
+        ],
+        "chi2": 4.7241,
+        "p_value": 0.193153
+      },
+      "lag_4": {
+        "n_pairs": 1051,
+        "observed_mean": 0.765,
+        "obs_counts_0_1_2_3p": [
+          420,
+          475,
+          139,
+          17
+        ],
+        "exp_counts_0_1_2_3p": [
+          421.0,
+          445.8,
+          159.2,
+          25.0
+        ],
+        "chi2": 7.0703,
+        "p_value": 0.069692
+      },
+      "lag_5": {
+        "n_pairs": 1050,
+        "observed_mean": 0.7914,
+        "obs_counts_0_1_2_3p": [
+          434,
+          423,
+          171,
+          22
+        ],
+        "exp_counts_0_1_2_3p": [
+          420.6,
+          445.3,
+          159.0,
+          25.0
+        ],
+        "chi2": 2.8115,
+        "p_value": 0.421618
+      }
+    }
+  },
+  "macro_mutual_info": {
+    "sum_quintile": {
+      "mi_mm_nats": 0.007321,
+      "perm_mean_nats": 0.000965,
+      "p_perm": 0.0132
+    },
+    "odd_count": {
+      "mi_mm_nats": 0.0,
+      "perm_mean_nats": 0.003831,
+      "p_perm": 1.0
+    }
+  },
+  "draw_order_audit": {
+    "status": "OK",
+    "draws_audited": 1053,
+    "table_shape": [
+      45,
+      6
+    ],
+    "chi2": 229.6141,
+    "dof": 220,
+    "p_value": 0.314371,
+    "cramers_v": 0.08526,
+    "min_cell_fdr_q": 0.7555,
+    "fdr_sig_cells_005": 0,
+    "mean_ball_by_drop_pos": [
+      23.302,
+      22.551,
+      23.234,
+      22.933,
+      22.749,
+      23.49
+    ]
+  },
+  "zone2_audit": {
+    "status": "SKIPPED_CAPABILITY",
+    "reason": "kr_lotto645 secondary.mode=same_pool_bonus"
+  },
+  "equipment_audit": {
+    "status": "SKIPPED_CAPABILITY",
+    "reason": "kr_lotto645 has_equipment_metadata=false"
+  },
+  "power_test": {
+    "game_id": "kr_lotto645",
+    "mode": "single_ball",
+    "t_draws": 1055,
+    "n_trials": 20,
+    "alpha": 0.05,
+    "power_curve": [
+      {
+        "delta_rel": 0.05,
+        "power_target_unadj": 0.05,
+        "power_target_bonferroni": 0.0,
+        "power_omnibus_chi2": 0.15
+      },
+      {
+        "delta_rel": 0.1,
+        "power_target_unadj": 0.15,
+        "power_target_bonferroni": 0.0,
+        "power_omnibus_chi2": 0.0
+      },
+      {
+        "delta_rel": 0.15,
+        "power_target_unadj": 0.55,
+        "power_target_bonferroni": 0.1,
+        "power_omnibus_chi2": 0.1
+      },
+      {
+        "delta_rel": 0.25,
+        "power_target_unadj": 0.85,
+        "power_target_bonferroni": 0.5,
+        "power_omnibus_chi2": 0.35
+      }
+    ],
+    "empirical_mde_80_unadj": 0.25,
+    "empirical_mde_80_bonferroni": null,
+    "status": "POWERED"
+  },
+  "crowd_ev_deconvolution": {
+    "status": "OK",
+    "tier_a": {
+      "status": "OK",
+      "game_id": "kr_lotto645",
+      "tier_rank": 4,
+      "tier_label": "4등",
+      "method": "ridge_log_ratio",
+      "n_draws_used": 1055,
+      "p0_tier": 0.0013646308314487555,
+      "intercept_alpha": -0.00713,
+      "weighted_r2": 0.4021,
+      "gamma_sum_check": 0.0,
+      "gamma_by_number": {
+        "1": 0.005527,
+        "2": 0.009163,
+        "3": 0.023853,
+        "4": 0.030647,
+        "5": 0.024124,
+        "6": 0.016953,
+        "7": 0.03902,
+        "8": 0.00795,
+        "9": 0.041263,
+        "10": 0.025773,
+        "11": 0.036829,
+        "12": 0.032559,
+        "13": 0.007169,
+        "14": -0.013264,
+        "15": -0.020623,
+        "16": -0.00964,
+        "17": 0.029199,
+        "18": 0.014711,
+        "19": 0.013046,
+        "20": 0.006292,
+        "21": -0.018563,
+        "22": -0.028559,
+        "23": -0.009562,
+        "24": 0.006448,
+        "25": 0.027502,
+        "26": 0.000489,
+        "27": 0.02051,
+        "28": -0.023478,
+        "29": -0.055345,
+        "30": -0.022104,
+        "31": 0.001761,
+        "32": -0.006487,
+        "33": 0.023387,
+        "34": -0.003562,
+        "35": -0.016194,
+        "36": -0.04369,
+        "37": -0.01006,
+        "38": -0.014021,
+        "39": -0.007434,
+        "40": 0.013337,
+        "41": -0.023717,
+        "42": -0.02757,
+        "43": -0.039934,
+        "44": -0.023417,
+        "45": -0.040289
+      },
+      "control_betas": {
+        "consec_pair_count": -0.00717,
+        "same_last_digit_max": 0.005519,
+        "draw_date_match_count": 0.003369
+      },
+      "most_popular_top10": [
+        [
+          9,
+          0.04126,
+          1.0421
+        ],
+        [
+          7,
+          0.03902,
+          1.0398
+        ],
+        [
+          11,
+          0.03683,
+          1.0375
+        ],
+        [
+          12,
+          0.03256,
+          1.0331
+        ],
+        [
+          4,
+          0.03065,
+          1.0311
+        ],
+        [
+          17,
+          0.0292,
+          1.0296
+        ],
+        [
+          25,
+          0.0275,
+          1.0279
+        ],
+        [
+          10,
+          0.02577,
+          1.0261
+        ],
+        [
+          5,
+          0.02412,
+          1.0244
+        ],
+        [
+          3,
+          0.02385,
+          1.0241
+        ]
+      ],
+      "least_popular_bottom10": [
+        [
+          29,
+          -0.05535,
+          0.9462
+        ],
+        [
+          36,
+          -0.04369,
+          0.9573
+        ],
+        [
+          45,
+          -0.04029,
+          0.9605
+        ],
+        [
+          43,
+          -0.03993,
+          0.9609
+        ],
+        [
+          22,
+          -0.02856,
+          0.9718
+        ],
+        [
+          42,
+          -0.02757,
+          0.9728
+        ],
+        [
+          41,
+          -0.02372,
+          0.9766
+        ],
+        [
+          28,
+          -0.02348,
+          0.9768
+        ],
+        [
+          44,
+          -0.02342,
+          0.9769
+        ],
+        [
+          30,
+          -0.0221,
+          0.9781
+        ]
+      ]
+    },
+    "tier_b": {
+      "status": "OK",
+      "game_id": "kr_lotto645",
+      "tier_rank": 5,
+      "tier_label": "5등",
+      "method": "ridge_log_ratio",
+      "n_draws_used": 1055,
+      "p0_tier": 0.02244059589493509,
+      "intercept_alpha": -0.003961,
+      "weighted_r2": 0.5656,
+      "gamma_sum_check": 0.0,
+      "gamma_by_number": {
+        "1": 0.00267,
+        "2": 0.00836,
+        "3": 0.017632,
+        "4": 0.019809,
+        "5": 0.018115,
+        "6": 0.01042,
+        "7": 0.025468,
+        "8": 0.005581,
+        "9": 0.023545,
+        "10": 0.018906,
+        "11": 0.027542,
+        "12": 0.021878,
+        "13": 0.003143,
+        "14": -0.010782,
+        "15": -0.013986,
+        "16": -0.004149,
+        "17": 0.021429,
+        "18": 0.010149,
+        "19": 0.008049,
+        "20": 0.001156,
+        "21": -0.013635,
+        "22": -0.016932,
+        "23": -0.00618,
+        "24": 0.005471,
+        "25": 0.017927,
+        "26": -6e-05,
+        "27": 0.012185,
+        "28": -0.015386,
+        "29": -0.034508,
+        "30": -0.014942,
+        "31": 0.00168,
+        "32": -0.006076,
+        "33": 0.014439,
+        "34": -0.004008,
+        "35": -0.01144,
+        "36": -0.028794,
+        "37": -0.00516,
+        "38": -0.008041,
+        "39": -0.003912,
+        "40": 0.012047,
+        "41": -0.020014,
+        "42": -0.017804,
+        "43": -0.026634,
+        "44": -0.020388,
+        "45": -0.024769
+      },
+      "control_betas": {
+        "consec_pair_count": -0.002151,
+        "same_last_digit_max": 0.00218,
+        "draw_date_match_count": 0.002975
+      },
+      "most_popular_top10": [
+        [
+          11,
+          0.02754,
+          1.0279
+        ],
+        [
+          7,
+          0.02547,
+          1.0258
+        ],
+        [
+          9,
+          0.02354,
+          1.0238
+        ],
+        [
+          12,
+          0.02188,
+          1.0221
+        ],
+        [
+          17,
+          0.02143,
+          1.0217
+        ],
+        [
+          4,
+          0.01981,
+          1.02
+        ],
+        [
+          10,
+          0.01891,
+          1.0191
+        ],
+        [
+          5,
+          0.01811,
+          1.0183
+        ],
+        [
+          25,
+          0.01793,
+          1.0181
+        ],
+        [
+          3,
+          0.01763,
+          1.0178
+        ]
+      ],
+      "least_popular_bottom10": [
+        [
+          29,
+          -0.03451,
+          0.9661
+        ],
+        [
+          36,
+          -0.02879,
+          0.9716
+        ],
+        [
+          43,
+          -0.02663,
+          0.9737
+        ],
+        [
+          45,
+          -0.02477,
+          0.9755
+        ],
+        [
+          44,
+          -0.02039,
+          0.9798
+        ],
+        [
+          41,
+          -0.02001,
+          0.9802
+        ],
+        [
+          42,
+          -0.0178,
+          0.9824
+        ],
+        [
+          22,
+          -0.01693,
+          0.9832
+        ],
+        [
+          28,
+          -0.01539,
+          0.9847
+        ],
+        [
+          30,
+          -0.01494,
+          0.9852
+        ]
+      ]
+    },
+    "cross_tier_spearman_rho": 0.9941,
+    "cross_tier_spearman_p": 4.450851041061621e-43,
+    "replication_strong_gt_070": true
+  },
+  "crowd_ev_tier1_glm": {
+    "status": "OK",
+    "game_id": "kr_lotto645",
+    "n_draws": 1005,
+    "selected_family": "NB2",
+    "cameron_trivedi_alpha": 0.05719,
+    "cameron_trivedi_p": 2.1e-05,
+    "nb2_alpha_used": 0.05719,
+    "deviance": 961.536,
+    "null_deviance": 1029.241,
+    "pseudo_r2_deviance": 0.0658,
+    "coefficients": {
+      "intercept": {
+        "beta": 0.08518,
+        "se": 0.17199,
+        "p_value": 0.620392,
+        "mult_per_unit": 1.0889
+      },
+      "birthday_count": {
+        "beta": -0.0361,
+        "se": 0.02862,
+        "p_value": 0.207277,
+        "mult_per_unit": 0.9645
+      },
+      "all_birthday": {
+        "beta": 0.03529,
+        "se": 0.06754,
+        "p_value": 0.60132,
+        "mult_per_unit": 1.0359
+      },
+      "month_count": {
+        "beta": 0.04619,
+        "se": 0.02727,
+        "p_value": 0.090289,
+        "mult_per_unit": 1.0473
+      },
+      "draw_date_match_count": {
+        "beta": 0.00668,
+        "se": 0.02466,
+        "p_value": 0.786379,
+        "mult_per_unit": 1.0067
+      },
+      "lucky_count": {
+        "beta": 0.02025,
+        "se": 0.02236,
+        "p_value": 0.365118,
+        "mult_per_unit": 1.0205
+      },
+      "unlucky_count": {
+        "beta": 0.02517,
+        "se": 0.01937,
+        "p_value": 0.193712,
+        "mult_per_unit": 1.0255
+      },
+      "consec_pair_count": {
+        "beta": -0.05443,
+        "se": 0.02005,
+        "p_value": 0.00663,
+        "mult_per_unit": 0.947
+      },
+      "same_last_digit_max": {
+        "beta": 0.03958,
+        "se": 0.02582,
+        "p_value": 0.125348,
+        "mult_per_unit": 1.0404
+      },
+      "slip_max_collinear": {
+        "beta": -0.03185,
+        "se": 0.02542,
+        "p_value": 0.210176,
+        "mult_per_unit": 0.9686
+      },
+      "sum_z": {
+        "beta": -0.00185,
+        "se": 0.04095,
+        "p_value": 0.964059,
+        "mult_per_unit": 0.9982
+      },
+      "sum_z_sq": {
+        "beta": 0.01278,
+        "se": 0.01175,
+        "p_value": 0.276779,
+        "mult_per_unit": 1.0129
+      },
+      "carryover_prev1": {
+        "beta": -0.02394,
+        "se": 0.01793,
+        "p_value": 0.181809,
+        "mult_per_unit": 0.9763
+      },
+      "top5_hot_recent50": {
+        "beta": 0.00798,
+        "se": 0.01949,
+        "p_value": 0.68234,
+        "mult_per_unit": 1.008
+      },
+      "top5_cold_recent50": {
+        "beta": -0.01806,
+        "se": 0.01841,
+        "p_value": 0.326647,
+        "mult_per_unit": 0.9821
+      },
+      "sum_deconv_gamma": {
+        "beta": 1.91139,
+        "se": 0.56041,
+        "p_value": 0.000648,
+        "mult_per_unit": 6.7625
+      }
+    },
+    "causal_draw_date_beta": {
+      "beta": 0.00668,
+      "se": 0.02466,
+      "p_value": 0.786379,
+      "mult_per_unit": 1.0067
+    },
+    "pred_multiplier_summary": {
+      "min": 0.684,
+      "median": 0.9883,
+      "max": 1.4206,
+      "mean": 0.9959
+    }
+  },
+  "crowd_ev_auto_manual_rollover": {
+    "game_id": "kr_lotto645",
+    "auto_manual_3class": {
+      "status": "OK",
+      "n_draws": 791,
+      "rho_semi": 0.5,
+      "raw_winner_shares": {
+        "auto": 0.6649,
+        "semi_auto": 0.0233,
+        "manual": 0.3118
+      },
+      "bayes_corrected_population_shares": {
+        "auto": 0.6664,
+        "semi_auto": 0.0233,
+        "manual": 0.3103
+      }
+    },
+    "rollover_sales_elasticity": {
+      "status": "OK",
+      "n_draws": 1055,
+      "r2": 0.8386,
+      "eta_jackpot_elasticity": 0.7329,
+      "eta_p_value": 0.0,
+      "beta_rollover_count": -0.4095,
+      "rollover_draws_count": 14
+    }
+  }
+}
