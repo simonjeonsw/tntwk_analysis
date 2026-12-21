@@ -1,0 +1,147 @@
+{
+  "game_id": "tw_superlotto638",
+  "latest_draw": "115102 (2026-12-21)",
+  "total_draws": 1974,
+  "overall_status": "AMBER",
+  "main_eprocess": {
+    "t_draws": 1974,
+    "pool_size": 38,
+    "p0": 0.157895,
+    "overall_status": "AMBER",
+    "max_e_value": 38.7558,
+    "max_e_ball": 9,
+    "amber_balls": [
+      9,
+      12,
+      24
+    ],
+    "red_balls": [],
+    "top5_balls": [
+      [
+        9,
+        38.756,
+        1.223
+      ],
+      [
+        24,
+        32.174,
+        0.81
+      ],
+      [
+        12,
+        25.573,
+        0.114
+      ],
+      [
+        10,
+        9.587,
+        0.099
+      ],
+      [
+        27,
+        8.465,
+        0.102
+      ]
+    ]
+  },
+  "cusum_draw_sum": {
+    "max_c_pos": 7.2098,
+    "max_c_pos_idx": 1321,
+    "max_c_neg": 5.9908,
+    "max_c_neg_idx": 1010,
+    "threshold_h": 5.0,
+    "alarm": true
+  },
+  "pettitt_draw_sum": {
+    "K_T": 35326.0,
+    "change_point_idx": 1213,
+    "p_value": 0.755953,
+    "significant_005": false
+  },
+  "draw_order_audit": {
+    "status": "OK",
+    "draws_audited": 1974,
+    "table_shape": [
+      38,
+      6
+    ],
+    "chi2": 177.5153,
+    "dof": 185,
+    "p_value": 0.640464,
+    "cramers_v": 0.05475,
+    "min_cell_fdr_q": 0.9864,
+    "fdr_sig_cells_005": 0,
+    "mean_ball_by_drop_pos": [
+      19.367,
+      19.559,
+      19.325,
+      19.546,
+      19.217,
+      19.733
+    ]
+  },
+  "zone2_audit": {
+    "status": "OK",
+    "t_draws": 1974,
+    "counts": {
+      "1": 236,
+      "2": 281,
+      "3": 246,
+      "4": 250,
+      "5": 262,
+      "6": 230,
+      "7": 235,
+      "8": 234
+    },
+    "expected_per_ball": 246.75,
+    "omnibus_chi2": 8.5653,
+    "omnibus_df": 7,
+    "omnibus_p_value": 0.285386,
+    "markov_8x8_chi2": 39.5895,
+    "markov_8x8_df": 49,
+    "markov_8x8_p_value": 0.829146,
+    "eprocess_watchdog": {
+      "t_draws": 1974,
+      "pool_size": 8,
+      "p0": 0.125,
+      "overall_status": "AMBER",
+      "max_e_value": 24.547,
+      "max_e_ball": 1,
+      "amber_balls": [
+        1
+      ],
+      "red_balls": [],
+      "top5_balls": [
+        [
+          1,
+          24.547,
+          0.129
+        ],
+        [
+          5,
+          3.125,
+          0.16
+        ],
+        [
+          7,
+          3.019,
+          0.136
+        ],
+        [
+          3,
+          2.263,
+          0.097
+        ],
+        [
+          8,
+          1.341,
+          0.145
+        ]
+      ]
+    }
+  },
+  "equipment_audit": {
+    "status": "SKIPPED_CAPABILITY",
+    "reason": "tw_superlotto638 has_equipment_metadata=false"
+  }
+}

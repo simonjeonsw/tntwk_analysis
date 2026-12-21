@@ -1,0 +1,93 @@
+{
+  "game_id": "kr_lotto645",
+  "latest_draw": "1255 (2026-12-19)",
+  "total_draws": 1255,
+  "overall_status": "AMBER",
+  "main_eprocess": {
+    "t_draws": 1255,
+    "pool_size": 45,
+    "p0": 0.133333,
+    "overall_status": "AMBER",
+    "max_e_value": 29.6952,
+    "max_e_ball": 28,
+    "amber_balls": [
+      9,
+      22,
+      28,
+      37,
+      40
+    ],
+    "red_balls": [],
+    "top5_balls": [
+      [
+        28,
+        29.695,
+        0.142
+      ],
+      [
+        37,
+        19.37,
+        0.139
+      ],
+      [
+        9,
+        15.777,
+        2.855
+      ],
+      [
+        22,
+        12.784,
+        0.475
+      ],
+      [
+        40,
+        11.786,
+        0.145
+      ]
+    ]
+  },
+  "cusum_draw_sum": {
+    "max_c_pos": 4.0918,
+    "max_c_pos_idx": 863,
+    "max_c_neg": 4.4441,
+    "max_c_neg_idx": 187,
+    "threshold_h": 5.0,
+    "alarm": false
+  },
+  "pettitt_draw_sum": {
+    "K_T": 14479.0,
+    "change_point_idx": 812,
+    "p_value": 1.0,
+    "significant_005": false
+  },
+  "draw_order_audit": {
+    "status": "OK",
+    "draws_audited": 1253,
+    "table_shape": [
+      45,
+      6
+    ],
+    "chi2": 213.8568,
+    "dof": 220,
+    "p_value": 0.604023,
+    "cramers_v": 0.07543,
+    "min_cell_fdr_q": 0.8731,
+    "fdr_sig_cells_005": 0,
+    "mean_ball_by_drop_pos": [
+      23.291,
+      22.629,
+      23.204,
+      23.055,
+      22.824,
+      23.337
+    ]
+  },
+  "zone2_audit": {
+    "status": "SKIPPED_CAPABILITY",
+    "reason": "kr_lotto645 secondary.mode=same_pool_bonus"
+  },
+  "equipment_audit": {
+    "status": "SKIPPED_CAPABILITY",
+    "reason": "kr_lotto645 has_equipment_metadata=false"
+  }
+}

@@ -1,0 +1,9 @@
+experiment_id: "preset_arena_tournament"
+mode_id: "MODE_E"
+games: ["kr_lotto645", "tw_biglotto649", "tw_superlotto638"]
+master_seed: 2026122100
+budget_tickets: 5
+placebo_runs: 50
+allow_holdout_vault: false
+extra:
+  eval_window: 40

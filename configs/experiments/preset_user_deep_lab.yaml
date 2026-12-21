@@ -1,0 +1,25 @@
+experiment_id: "preset_user_deep_lab"
+mode_id: "MODE_B"
+games: ["kr_lotto645", "tw_biglotto649", "tw_superlotto638"]
+master_seed: 2026122100
+budget_tickets: 5
+active_plugins:
+  - "freq_rolling_v1"
+  - "survival_hazard_cutoff_v1"
+  - "record_proximity_v1"
+  - "calendar_resonance_v1"
+  - "temporal_overlay_potential_v1"
+  - "recursive_meta_rank_v1"
+  - "cooccurrence_network_v1"
+mixture_weights:
+  w_ev: 0.00
+  w_hyp: 0.75
+  w_rand: 0.25
+filters:
+  structural_filters_v1:
+    mode: "soft_penalty"
+    soft_penalty_factor: 0.40
+extra:
+  candidate_pool_size: 1000
+  enable_wheel: true
+  commit_to_ledger: false
