@@ -1,0 +1,90 @@
+# Verified GameSpec for Taiwan Super Lotto 6/38 + 1/8 (tw_superlotto638)
+# Ground truth empirically verified in data/reports/verified_facts.json (Stage 0, 2026-12-21)
+# NOTE: Official taiwanlottery.com API/CSV returned HTTP 403 FORBIDDEN (geo-block) during Stage 0 probe.
+#       Capabilities below reflect currently reachable Tier 2 archives (lotto-8, pilio, arclink);
+#       enable has_draw_order / has_multi_tier_winners once official Tier 1 CSVs or TW-IP access is supplied.
+
+game_id: "tw_superlotto638"
+display_name: "Taiwan Super Lotto (威力彩 6/38 + 1/8)"
+country_code: "TW"
+currency: "TWD"
+
+unit_price_schedule:
+  - { start_draw_seq: 1, end_draw_seq: null, unit_price: 100 }
+
+theoretical_payout_ratio: 0.55  # Verified official Super Lotto payout ratio = 55%
+
+pools:
+  main:
+    min_num: 1
+    max_num: 38
+    pick_count: 6
+    with_replacement: false
+  secondary:
+    enabled: true
+    mode: "independent_pool"
+    min_num: 1
+    max_num: 8
+    pick_count: 1
+
+total_combinations: 22085448  # Exact C(38, 6) * 8 = 2,760,681 * 8 = 22,085,448
+
+capabilities:
+  has_draw_order: true            # Verified: http://www.9800.com.tw/drop.asp returns full 2008-2026 draw order (1,974 draws)
+  has_multi_tier_winners: false   # Upgrade to true once Tier 1 official CSVs/API are supplied (see open_blockers.md)
+  has_auto_manual_split: false    # Not publicly disclosed by Taiwan Lottery
+  has_equipment_metadata: false   # Not publicly disclosed by Taiwan Lottery
+  has_special_promo_events: false
+
+visual_and_spatial:
+  official_slip_grids:
+    main: { rows: 6, cols: 7, fill_order: "row_major" }
+    secondary: { rows: 2, cols: 4, fill_order: "row_major" }
+  alternative_grids:
+    - { name: "col5", cols: 5, layout: "rect" }
+    - { name: "col7", cols: 7, layout: "rect" }
+    - { name: "col10_lastdigit", cols: 10, layout: "rect" }
+    - { name: "spiral", layout: "ulam_spiral" }
+  color_zones: []
+  section_bins:
+    - [1, 10]
+    - [11, 20]
+    - [21, 30]
+    - [31, 38]
+
+cultural_crowd_priors:
+  birthday_range: [1, 31]
+  month_range: [1, 12]
+  lucky_numbers: [6, 8, 9, 18, 28, 38]
+  unlucky_numbers: [4, 14, 24, 34]
+
+era_regimes:
+  - { era_id: "TW_Term3_TaiCai", start_date: "2008-01-24", end_date: "2013-12-31", notes: "First draw 2008-01-24 (sales launched 2008-01-22)" }
+  - { era_id: "TW_Term4_TaiCai", start_date: "2014-01-01", end_date: "2023-12-31", notes: "Taiwan Lottery Term 4" }
+  - { era_id: "TW_Term5_TaiCai", start_date: "2024-01-01", end_date: null, notes: "Taiwan Lottery Term 5" }
+
+prize_tiers:
+  - { tier_rank: 1, tier_label: "頭獎", match_rule_code: "Z1:6+Z2:1", is_fixed_prize: false, pari_mutuel_share_pct: 89.0 }
+  - { tier_rank: 2, tier_label: "貳獎", match_rule_code: "Z1:6+Z2:0", is_fixed_prize: false, pari_mutuel_share_pct: 11.0 }
+  - { tier_rank: 3, tier_label: "參獎", match_rule_code: "Z1:5+Z2:1", is_fixed_prize: true, fixed_prize_local: 150000 }
+  - { tier_rank: 4, tier_label: "肆獎", match_rule_code: "Z1:5+Z2:0", is_fixed_prize: true, fixed_prize_local: 20000 }
+  - { tier_rank: 5, tier_label: "伍獎", match_rule_code: "Z1:4+Z2:1", is_fixed_prize: true, fixed_prize_local: 4000 }
+  - { tier_rank: 6, tier_label: "陸獎", match_rule_code: "Z1:4+Z2:0", is_fixed_prize: true, fixed_prize_local: 800 }
+  - { tier_rank: 7, tier_label: "柒獎", match_rule_code: "Z1:3+Z2:1", is_fixed_prize: true, fixed_prize_local: 400 }
+  - { tier_rank: 8, tier_label: "捌獎", match_rule_code: "Z1:2+Z2:1", is_fixed_prize: true, fixed_prize_local: 200 }
+  - { tier_rank: 9, tier_label: "玖獎", match_rule_code: "Z1:3+Z2:0", is_fixed_prize: true, fixed_prize_local: 100 }
+  - { tier_rank: 10, tier_label: "普獎", match_rule_code: "Z1:1+Z2:1", is_fixed_prize: true, fixed_prize_local: 100 }
+
+draw_weekdays: [0, 3]  # Monday / Thursday (ISO 0=Mon..6=Sun)
+
+metadata:
+  verified_earliest_draw_date: "2008-01-24"
+  verified_latest_draw_date_at_probe: "2026-12-17"
+  verified_working_tier2_sources:
+    - "https://www.lotto-8.com/listlto.asp"
+    - "https://www.pilio.idv.tw/lto/listbbk.asp"
+    - "https://lotto.arclink.com.tw/Lotto388List.html"
+  blocked_tier1_sources:
+    - "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/SuperLotto638Result (HTTP 403)"
+    - "https://www.taiwanlottery.com/lotto/history/result_download (HTTP 403)"
+    - "https://gaze.nta.gov.tw/dntmb/OpenData/csvDw?ntaCode=D423F (ConnectTimeout)"

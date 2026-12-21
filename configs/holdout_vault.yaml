@@ -1,0 +1,19 @@
+# Locked Out-of-Sample Holdout Vault Configuration (ADR-005 & docs/03 §1.3)
+# NEVER unlock or evaluate against holdout draws until final frozen strategy approval.
+vault_version: "1.1"
+locked: true
+access_log_path: "data/ledger/holdout_access_log.jsonl"
+
+games:
+  kr_lotto645:
+    holdout_draws_count: 200
+    vault_opened: false
+    last_unlocked_utc: null
+  tw_biglotto649:
+    holdout_draws_count: 300
+    vault_opened: false
+    last_unlocked_utc: null
+  tw_superlotto638:
+    holdout_draws_count: 300
+    vault_opened: false
+    last_unlocked_utc: null

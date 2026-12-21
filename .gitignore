@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Large generated data artifacts (keep reports & ledger tracked optionally)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/exhaustive/*
+!data/exhaustive/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

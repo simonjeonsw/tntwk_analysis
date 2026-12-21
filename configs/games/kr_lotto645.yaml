@@ -1,0 +1,94 @@
+# Verified GameSpec for South Korea Lotto 6/45 (kr_lotto645)
+# Ground truth empirically verified in data/reports/verified_facts.json (Stage 0, 2026-12-21)
+
+game_id: "kr_lotto645"
+display_name: "South Korea Lotto 6/45 (로또 6/45)"
+country_code: "KR"
+currency: "KRW"
+
+unit_price_schedule:
+  # Verified from rnk5WnAmt (10,000 -> 5,000) and 5th-tier implied ticket count on draws 1, 87, 88
+  - { start_draw_seq: 1, end_draw_seq: 87, unit_price: 2000 }
+  - { start_draw_seq: 88, end_draw_seq: null, unit_price: 1000 }
+
+theoretical_payout_ratio: 0.50  # Verified: rlvtEpsdSumNtslAmt / wholEpsdSumNtslAmt = 0.5000
+
+pools:
+  main:
+    min_num: 1
+    max_num: 45
+    pick_count: 6
+    with_replacement: false
+  secondary:
+    enabled: true
+    mode: "same_pool_bonus"
+    min_num: 1
+    max_num: 45
+    pick_count: 1
+
+total_combinations: 8145060  # Exact C(45, 6) = 8,145,060
+
+capabilities:
+  has_draw_order: true           # Verified: lottoplay.co.kr/lottowin/number_list.php?times={t} provides 1..1255 draw order
+  has_multi_tier_winners: true   # Verified: rnk1..rnk5 winner counts & payouts across all 1,255 draws
+  has_auto_manual_split: true    # Verified: winType1(auto)/winType2(manual)/winType3(semi_auto) from draw 262 (100% match)
+  has_equipment_metadata: false  # Verified: not exposed in official bulk JSON or /lt645/result HTML
+  has_special_promo_events: false
+
+visual_and_spatial:
+  official_slip_grids:
+    main: { rows: 7, cols: 7, fill_order: "row_major" }
+    secondary: null
+  alternative_grids:
+    - { name: "col5", cols: 5, layout: "rect" }
+    - { name: "col7", cols: 7, layout: "rect" }
+    - { name: "col9", cols: 9, layout: "rect" }
+    - { name: "col10_lastdigit", cols: 10, layout: "rect" }
+    - { name: "spiral", layout: "ulam_spiral" }
+  color_zones:
+    - { range: [1, 10], color: "yellow" }
+    - { range: [11, 20], color: "blue" }
+    - { range: [21, 30], color: "red" }
+    - { range: [31, 40], color: "gray" }
+    - { range: [41, 45], color: "green" }
+  section_bins:
+    - [1, 10]
+    - [11, 20]
+    - [21, 30]
+    - [31, 40]
+    - [41, 45]
+
+cultural_crowd_priors:
+  birthday_range: [1, 31]
+  month_range: [1, 12]
+  lucky_numbers: [7, 17, 27, 37]
+  unlucky_numbers: [4, 14, 24, 34, 44]
+
+era_regimes:
+  - { era_id: "KR_Kookmin_2000KRW", start_date: "2002-12-07", end_date: "2004-07-31", notes: "Draws 1-87: 2,000 KRW unit price, pari-mutuel 4th tier" }
+  - { era_id: "KR_Kookmin_1000KRW", start_date: "2004-08-07", end_date: "2007-12-01", notes: "Draws 88-261: 1,000 KRW unit price, no winType split in JSON" }
+  - { era_id: "KR_Nanum_Term2_3", start_date: "2007-12-08", end_date: "2018-12-01", notes: "Draws 262-835: winType auto/manual available; 4th tier fixed 50,000 KRW from draw 401; semi-auto winType3 from draw 640" }
+  - { era_id: "KR_Donghaeng_Term4_5", start_date: "2018-12-08", end_date: null, notes: "Draws 836+: Donghaeng Lottery operator" }
+
+prize_tiers:
+  - { tier_rank: 1, tier_label: "1등", match_rule_code: "6+0", is_fixed_prize: false, pari_mutuel_share_pct: 75.0 }
+  - { tier_rank: 2, tier_label: "2등", match_rule_code: "5+1", is_fixed_prize: false, pari_mutuel_share_pct: 12.5 }
+  - { tier_rank: 3, tier_label: "3등", match_rule_code: "5+0", is_fixed_prize: false, pari_mutuel_share_pct: 12.5 }
+  - { tier_rank: 4, tier_label: "4등", match_rule_code: "4+0", is_fixed_prize: true, fixed_prize_local: 50000 }
+  - { tier_rank: 5, tier_label: "5등", match_rule_code: "3+0", is_fixed_prize: true, fixed_prize_local: 5000 }
+
+draw_weekdays: [5]  # Saturday (ISO 0=Mon..6=Sun)
+
+metadata:
+  verified_source_url: "https://www.dhlottery.co.kr/lt645/selectPstLt645Info.do?srchLtEpsd=all"
+  verified_earliest_draw_id: "1"
+  verified_earliest_draw_date: "2002-12-07"
+  verified_latest_draw_id_at_probe: "1255"
+  verified_latest_draw_date_at_probe: "2026-12-19"
+  tier4_fixed_50k_start_draw: 401
+  auto_manual_earliest_draw: 262
+  semi_auto_earliest_draw: 640
+  winType_mapping:
+    winType1: "auto"
+    winType2: "manual"
+    winType3: "semi_auto"
