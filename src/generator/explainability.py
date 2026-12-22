@@ -140,23 +140,31 @@ def generate_9section_explainability_report(
         "## 1. Header, Provenance & Honest Baseline Banner",
         f"- **Game:** {game.display_name} (`{game.game_id}`) | **Target Draw:** `{target_draw_label}`",
         f"- **Mode:** `{mode_id}` | **Master Seed:** `{master_seed}` | **Config SHA-256:** `{config_sha256[:16]}...`",
+        f"- **Crowd-EV Model Mode:** `{sampler_info.get('crowd_model_mode', 'UNKNOWN')}` | **Mixture Weights:** `{sampler_info.get('mixture_weights')}`",
         f"- **Commit Ledger Hash:** `{commit_entry_hash or 'DRY_RUN_UNCOMMITTED'}` | **RNG Watchdog:** **`{watchdog_status}`**",
         f"- **Exact Null Noise Baseline:** Single-ball hits `{nb_m.get('single_ball_hits', {}).get('mean')}` ± 2σ, "
         f"Mean Gap `{nb_m.get('absence_gaps', {}).get('mean_gap')}`, "
         f"Bonferroni MDE80 `±{nb_m.get('mde_80_power', {}).get('bonferroni_rel_pct')}%`",
-        "",
-        "## 2. Executive Portfolio Table",
-        "| # | Main Balls | Sec | Sum | AC | Odd | Crowd Mult (M) | Expected λ | Jackpot Lift | LZ Norm |",
-        "| :-: | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |",
     ]
+    if reality_check.get("degraded_ev_banner"):
+        md.append(f"> [!WARNING]\n> {reality_check['degraded_ev_banner']}")
+    md.extend(
+        [
+            "",
+            "## 2. Executive Portfolio Table",
+            "| # | Main Balls | Sec | Sum | AC | Odd | Crowd Mult (M) | Expected λ | Rel. Jackpot Share Lift | LZ Norm |",
+            "| :-: | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |",
+        ]
+    )
     for tk in portfolio.tickets:
         balls_str = " ".join(f"{x:02d}" for x in tk.main)
         sec_str = f"{tk.secondary:02d}" if tk.secondary is not None else "-"
+        lift_pct = tk.relative_jackpot_share_lift_pct if tk.relative_jackpot_share_lift_pct is not None else 0.0
         md.append(
             f"| {tk.ticket_idx} | `{balls_str}` | `{sec_str}` | `{tk.metadata.get('num_sum')}` | "
             f"`{tk.metadata.get('ac_value')}` | `{tk.metadata.get('odd_count')}` | "
             f"`{tk.predicted_crowd_multiplier}` | `{tk.predicted_lambda_co_winners}` | "
-            f"`{tk.predicted_jackpot_lift_ratio}x ({tk.predicted_ev_lift_pct:+.1f}%)` | `{tk.metadata.get('lz_norm')}` |"
+            f"`{tk.predicted_jackpot_lift_ratio}x ({lift_pct:+.1f}%)` | `{tk.metadata.get('lz_norm')}` |"
         )
 
     md.extend(

@@ -2,47 +2,71 @@
   "game_id": "kr_lotto645",
   "latest_draw": "1255 (2026-12-19)",
   "total_draws": 1255,
-  "overall_status": "AMBER",
+  "overall_status": "GREEN",
   "main_eprocess": {
     "t_draws": 1255,
     "pool_size": 45,
     "p0": 0.133333,
-    "overall_status": "AMBER",
+    "overall_status": "GREEN",
+    "pool_level_alert_status": "GREEN",
+    "historical_pool_alert_status": "GREEN",
+    "pool_mixture_e_current": 0.24,
+    "pool_mixture_e_historical_sup": 1.4739,
+    "pool_mixture_e_historical_sup_idx": 38,
+    "recent_era_window": 200,
+    "recent_era_pool_mixture_e_current": 0.7094,
+    "recent_era_pool_mixture_e_sup": 8.6964,
+    "bonferroni_amber_threshold": 450.0,
+    "bonferroni_red_threshold": 4500.0,
+    "current_max_e_value": 2.8554,
+    "current_max_e_ball": 9,
     "max_e_value": 29.6952,
     "max_e_ball": 28,
-    "amber_balls": [
-      9,
-      22,
-      28,
-      37,
-      40
-    ],
+    "historical_supremum_e_value": 29.6952,
+    "historical_supremum_e_ball": 28,
+    "amber_balls": [],
     "red_balls": [],
+    "unadjusted_candidate_balls": {
+      "current_e_ge_10": [],
+      "historical_sup_e_10_to_100": [
+        9,
+        22,
+        28,
+        37,
+        40
+      ],
+      "historical_sup_e_ge_100": []
+    },
     "top5_balls": [
       [
         28,
         29.695,
-        0.142
+        0.142,
+        112
       ],
       [
         37,
         19.37,
-        0.139
+        0.139,
+        38
       ],
       [
         9,
         15.777,
-        2.855
+        2.855,
+        944
       ],
       [
         22,
         12.784,
-        0.475
+        0.475,
+        345
       ],
       [
         40,
         11.786,
-        0.145
+        0.145,
+        36
       ]
     ]
   },

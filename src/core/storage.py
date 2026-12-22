@@ -76,6 +76,15 @@ CREATE TABLE IF NOT EXISTS ingestion_audit (
     logged_at TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS draw_rehearsals (
+    game_id VARCHAR NOT NULL,
+    draw_seq INTEGER NOT NULL,
+    official_draw_id VARCHAR NOT NULL,
+    rehearsal_nums VARCHAR NOT NULL,
+    source_name VARCHAR,
+    PRIMARY KEY (game_id, draw_seq)
+);
+
 CREATE TABLE IF NOT EXISTS verified_facts_log (
     probe_run_id VARCHAR PRIMARY KEY,
     verified_facts_path VARCHAR NOT NULL,
@@ -189,12 +198,45 @@ class StorageManager:
             }
         )
 
+        rehearsal_rows = []
+        for r in records:
+            if r.rehearsal_nums is not None:
+                rehearsal_rows.append(
+                    (
+                        r.game_id,
+                        r.draw_seq,
+                        r.official_draw_id,
+                        json.dumps(list(r.rehearsal_nums)),
+                        "KR_LOTTOPLAY_REHEARSAL",
+                    )
+                )
+
         with self.connect() as con:
             con.register("_tmp_draws", draw_tbl)
             con.execute("INSERT OR REPLACE INTO draws SELECT * FROM _tmp_draws")
             con.register("_tmp_nums", num_tbl)
             con.execute("INSERT OR REPLACE INTO draw_numbers SELECT * FROM _tmp_nums")
+            if rehearsal_rows:
+                reh_tbl = pa.table(
+                    {
+                        "game_id": [x[0] for x in rehearsal_rows],
+                        "draw_seq": pa.array([x[1] for x in rehearsal_rows], type=pa.int32()),
+                        "official_draw_id": [x[2] for x in rehearsal_rows],
+                        "rehearsal_nums": [x[3] for x in rehearsal_rows],
+                        "source_name": [x[4] for x in rehearsal_rows],
+                    }
+                )
+                con.register("_tmp_reh", reh_tbl)
+                con.execute("INSERT OR REPLACE INTO draw_rehearsals SELECT * FROM _tmp_reh")
         return len(records)
+
+    def load_rehearsals(self, game_id: str) -> dict[int, tuple[int, ...]]:
+        with self.connect() as con:
+            rows = con.execute(
+                "SELECT draw_seq, rehearsal_nums FROM draw_rehearsals WHERE game_id = ? ORDER BY draw_seq ASC",
+                [game_id],
+            ).fetchall()
+        return {int(seq): tuple(json.loads(nums)) for seq, nums in rows}
 
     def upsert_prize_tiers(self, records: list[PrizeTierRecord]) -> int:
         if not records:

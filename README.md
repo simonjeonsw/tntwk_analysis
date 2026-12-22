@@ -1,10 +1,38 @@
-# LOTTO-ANALYTICS-OS — Canonical SSOT Documentation Pack (v1.1)
+# LOTTO-ANALYTICS-OS — Dual-Core Multi-Lottery Analytics OS (v1.2 Hardened)
 
 **Project Codename:** `LOTTO-ANALYTICS-OS` (Parameterized Multi-Lottery Dual-Core Analytics, Crowd-EV & Hypothesis Sandbox OS)  
 **Target Games:** `kr_lotto645` (KR 6/45), `tw_biglotto649` (TW 6/49), `tw_superlotto638` (TW 6/38 + 1/8)  
-**Version / Date:** v1.1 (2026-12-21 — Complete Audit, Fence-Fix, Math Verification & Uncompressed SSOT)
+**Version / Date:** v1.2 (2026-12-22 — Hardening Sprint: Fail-Closed Ledger, OOT Crowd-EV Wiring, Pool-Level e-process & Calibrated Null Lab)
 
-## Quick Start
+## Installation & Quick CLI Usage
+
+```powershell
+# 1. Create virtual environment & install core + dev dependencies
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+
+# 2. Run full automated regression test suite
+.\.venv\Scripts\python.exe -m pytest -q
+
+# 3. Run Stage 1 Ingestion & Purpose-Split QA Gates (G1-G8)
+.\.venv\Scripts\python.exe -m src.ingestion.run_stage1_ingest
+.\.venv\Scripts\python.exe -m src.qa.contract_gate
+
+# 4. Run Core 1 Truth & Crowd-EV Audit (Stage 2) and Core 2 Benchmark (Stage 3)
+.\.venv\Scripts\python.exe -m src.truth_core.run_stage2_audit
+.\.venv\Scripts\python.exe -m src.backtest.run_stage3_benchmark --mode formal
+
+# 5. Run Operational CLI Modes (A-E), Watchdog, Ledger Verification & Stage 5 Weekly Cycle
+.\.venv\Scripts\python.exe -m src.modes.cli watchdog
+.\.venv\Scripts\python.exe -m src.modes.cli run-preset configs/experiments/preset_hybrid_balanced.yaml --commit
+.\.venv\Scripts\python.exe -m src.modes.cli verify-ledger
+.\.venv\Scripts\python.exe -m src.modes.cli weekly-cycle --preset configs/experiments/preset_hybrid_balanced.yaml
+
+# 6. Build AI Source & Audit Handoff Bundle (.txt)
+.\.venv\Scripts\python.exe scripts/build_bundle.py
+```
+
+## Documentation & SSOT Quick Start
 
 1. Unzip this package directly into your repository root (or copy `docs/` into `lottery_analytics_os/docs/`).
 2. Read `docs/00_MASTER_INDEX_AND_GOVERNANCE.md` and `docs/PROJECT_STATE.yaml`.

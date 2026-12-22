@@ -1,4 +1,4 @@
-"""Synthetic Uniform & Controlled Bias-Injection Placebo Generator (docs/03 §1.1, INV-07)."""
+"""Synthetic Uniform & Controlled Bias-Injection Placebo Generator (docs/03 §1.1, INV-07, v1.2)."""
 
 from __future__ import annotations
 
@@ -12,6 +12,50 @@ from src.core.game_spec import GameSpec
 from src.core.rng_seed import make_rng
 
 
+def exact_without_replacement_marginal_p(
+    n_pool: int, pick_count: int, target_weight: float
+) -> float:
+    """Exact marginal inclusion probability of ball 1 under weighted without-replacement sampling.
+
+    When ball 1 has weight `w` and the remaining (N-1) balls have weight 1, the probability of
+    NOT selecting ball 1 in `k` sequential draws without replacement is exactly:
+        prod_{j=0}^{k-1} (N - 1 - j) / (w + N - 1 - j).
+    """
+    w = max(1e-9, float(target_weight))
+    q_not_picked = 1.0
+    for j in range(pick_count):
+        rem = float(n_pool - 1 - j)
+        q_not_picked *= rem / (w + rem)
+    return float(1.0 - q_not_picked)
+
+
+def solve_weight_for_target_marginal_lift(
+    n_pool: int, pick_count: int, target_delta_p: float
+) -> tuple[float, float]:
+    """Solve for sampling weight `w = 1 + delta_w` yielding exact realized marginal lift `p0 * (1 + target_delta_p)`.
+
+    Returns: (target_weight, realized_marginal_p)
+    """
+    p0 = pick_count / float(n_pool)
+    p_target = min(0.999, max(1e-6, p0 * (1.0 + float(target_delta_p))))
+    if abs(p_target - p0) < 1e-12:
+        return 1.0, p0
+
+    lo, hi = 1e-6, 1.0
+    if p_target > p0:
+        lo, hi = 1.0, 2.0
+        while exact_without_replacement_marginal_p(n_pool, pick_count, hi) < p_target and hi < 1e6:
+            hi *= 2.0
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if exact_without_replacement_marginal_p(n_pool, pick_count, mid) < p_target:
+            lo = mid
+        else:
+            hi = mid
+    w_sol = 0.5 * (lo + hi)
+    return float(w_sol), exact_without_replacement_marginal_p(n_pool, pick_count, w_sol)
+
+
 def generate_placebo_history(
     game: GameSpec,
     real_dates: list[date],
@@ -22,7 +66,7 @@ def generate_placebo_history(
     """Generate a synthetic uniform (or controlled biased) history matching exact T and draw dates.
 
     Supported bias_config types (docs/03 §1.2):
-      - {"type": "single_ball", "target_num": int, "delta": float}
+      - {"type": "single_ball", "target_num": int, "delta": float, "exact_marginal_lift": bool}
       - {"type": "zone2_bias", "target_num": int, "delta": float}
       - {"type": "draw_order_pos1", "target_num": int, "delta": float}
       - {"type": "lag1_carryover", "delta": float}
@@ -43,10 +87,15 @@ def generate_placebo_history(
     b_type = (bias_config or {}).get("type")
     b_target = (bias_config or {}).get("target_num")
     b_delta = float((bias_config or {}).get("delta", 0.0))
+    exact_marginal = bool((bias_config or {}).get("exact_marginal_lift", False))
 
     base_weights = np.ones(n_main, dtype=np.float64)
     if b_type == "single_ball" and b_target is not None:
-        base_weights[int(b_target) - min_m] = max(1e-6, 1.0 + b_delta)
+        if exact_marginal:
+            w_sol, _ = solve_weight_for_target_marginal_lift(n_main, pick_m, b_delta)
+            base_weights[int(b_target) - min_m] = w_sol
+        else:
+            base_weights[int(b_target) - min_m] = max(1e-6, 1.0 + b_delta)
 
     sec_probs = None
     if len(sec_pool) > 0:
@@ -68,9 +117,13 @@ def generate_placebo_history(
                 w[prev_n - min_m] *= max(1e-6, 1.0 + b_delta)
 
         if b_type == "draw_order_pos1" and b_target is not None:
-            # First ball dropped has elevated probability for target_num; remaining 5 uniform
             w1 = np.ones(n_main, dtype=np.float64)
-            w1[int(b_target) - min_m] = max(1e-6, 1.0 + b_delta)
+            if exact_marginal:
+                p_star1 = min(0.99, max(1e-6, (1.0 / n_main) * (1.0 + b_delta)))
+                w1[:] = (1.0 - p_star1) / (n_main - 1)
+                w1[int(b_target) - min_m] = p_star1
+            else:
+                w1[int(b_target) - min_m] = max(1e-6, 1.0 + b_delta)
             first_ball = int(rng.choice(main_pool, p=w1 / w1.sum()))
             rem_pool = main_pool[main_pool != first_ball]
             rest = rng.choice(rem_pool, size=pick_m - 1, replace=False)

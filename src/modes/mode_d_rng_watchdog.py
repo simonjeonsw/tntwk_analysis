@@ -85,9 +85,11 @@ class ModeDRngWatchdog(BaseExecutionMode):
             mp = out_dir / f"watchdog_report_{game.game_id}.md"
             jp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
             md = [
-                f"# MODE_D RNG Watchdog Report — `{game.game_id}`",
-                f"**Latest Draw:** `{payload['latest_draw']}` (`T={len(draws)}`) | **Status:** **`{wd['overall_status']}`**",
-                f"- **Main Pool e-process:** max $E_t={wd['max_e_value']}$ (ball `{wd['max_e_ball']}`), AMBER={wd['amber_balls']}, RED={wd['red_balls']}",
+                f"# MODE_D RNG Watchdog Report — `{game.game_id}` (v1.2 Multiplicity-Adjusted)",
+                f"**Latest Draw:** `{payload['latest_draw']}` (`T={len(draws)}`) | **Pool-Level Status:** **`{wd['pool_level_alert_status']}`** (Historical: `{wd['historical_pool_alert_status']}`)",
+                f"- **Global Pool Mixture e-process $\\bar{{E}}_t$:** current=`{wd['pool_mixture_e_current']}`, historical sup=`{wd['pool_mixture_e_historical_sup']}` (draw `{wd['pool_mixture_e_historical_sup_idx']}`), recent-{wd['recent_era_window']} current=`{wd['recent_era_pool_mixture_e_current']}` (sup=`{wd['recent_era_pool_mixture_e_sup']}`)",
+                f"- **Max Single Ball (Bonferroni AMBER `>={wd['bonferroni_amber_threshold']}`, RED `>={wd['bonferroni_red_threshold']}`):** current=`#{wd['current_max_e_ball']}` (`E={wd['current_max_e_value']}`), hist_sup=`#{wd['max_e_ball']}` (`E={wd['max_e_value']}`)",
+                f"- **Unadjusted Single-Ball Candidates (`E>=10`, NOT pool alerts):** current=`{wd['unadjusted_candidate_balls']['current_e_ge_10']}`, hist_sup=`{wd['unadjusted_candidate_balls']['historical_sup_e_10_to_100']}`",
                 f"- **Draw-Sum CUSUM Alarm:** `{cusum['alarm']}` | **Pettitt Change-Point:** draw `{pettitt['change_point_idx']}` (`p={pettitt['p_value']}`)",
                 f"- **Draw-Order Positional ($N \\times k$):** `{do_aud.get('status')}` (p=`{do_aud.get('p_value')}`)",
                 f"- **Zone-2 Audit:** `{z2_aud.get('status')}` (p=`{z2_aud.get('omnibus_p_value')}`)",

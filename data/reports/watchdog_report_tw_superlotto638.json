@@ -2,45 +2,69 @@
   "game_id": "tw_superlotto638",
   "latest_draw": "115102 (2026-12-21)",
   "total_draws": 1974,
-  "overall_status": "AMBER",
+  "overall_status": "GREEN",
   "main_eprocess": {
     "t_draws": 1974,
     "pool_size": 38,
     "p0": 0.157895,
-    "overall_status": "AMBER",
+    "overall_status": "GREEN",
+    "pool_level_alert_status": "GREEN",
+    "historical_pool_alert_status": "GREEN",
+    "pool_mixture_e_current": 0.2197,
+    "pool_mixture_e_historical_sup": 2.0141,
+    "pool_mixture_e_historical_sup_idx": 173,
+    "recent_era_window": 200,
+    "recent_era_pool_mixture_e_current": 0.8288,
+    "recent_era_pool_mixture_e_sup": 1.5869,
+    "bonferroni_amber_threshold": 380.0,
+    "bonferroni_red_threshold": 3800.0,
+    "current_max_e_value": 1.2233,
+    "current_max_e_ball": 9,
     "max_e_value": 38.7558,
     "max_e_ball": 9,
-    "amber_balls": [
-      9,
-      12,
-      24
-    ],
+    "historical_supremum_e_value": 38.7558,
+    "historical_supremum_e_ball": 9,
+    "amber_balls": [],
     "red_balls": [],
+    "unadjusted_candidate_balls": {
+      "current_e_ge_10": [],
+      "historical_sup_e_10_to_100": [
+        9,
+        12,
+        24
+      ],
+      "historical_sup_e_ge_100": []
+    },
     "top5_balls": [
       [
         9,
         38.756,
-        1.223
+        1.223,
+        1727
       ],
       [
         24,
         32.174,
-        0.81
+        0.81,
+        173
       ],
       [
         12,
         25.573,
-        0.114
+        0.114,
+        175
       ],
       [
         10,
         9.587,
-        0.099
+        0.099,
+        221
       ],
       [
         27,
         8.465,
-        0.102
+        0.102,
+        202
       ]
     ]
   },
@@ -104,38 +128,62 @@
       "t_draws": 1974,
       "pool_size": 8,
       "p0": 0.125,
-      "overall_status": "AMBER",
+      "overall_status": "GREEN",
+      "pool_level_alert_status": "GREEN",
+      "historical_pool_alert_status": "GREEN",
+      "pool_mixture_e_current": 0.2726,
+      "pool_mixture_e_historical_sup": 3.4819,
+      "pool_mixture_e_historical_sup_idx": 177,
+      "recent_era_window": 200,
+      "recent_era_pool_mixture_e_current": 0.791,
+      "recent_era_pool_mixture_e_sup": 1.2379,
+      "bonferroni_amber_threshold": 80.0,
+      "bonferroni_red_threshold": 800.0,
+      "current_max_e_value": 1.2234,
+      "current_max_e_ball": 2,
       "max_e_value": 24.547,
       "max_e_ball": 1,
-      "amber_balls": [
-        1
-      ],
+      "historical_supremum_e_value": 24.547,
+      "historical_supremum_e_ball": 1,
+      "amber_balls": [],
       "red_balls": [],
+      "unadjusted_candidate_balls": {
+        "current_e_ge_10": [],
+        "historical_sup_e_10_to_100": [
+          1
+        ],
+        "historical_sup_e_ge_100": []
+      },
       "top5_balls": [
         [
           1,
           24.547,
-          0.129
+          0.129,
+          177
         ],
         [
           5,
           3.125,
-          0.16
+          0.16,
+          21
         ],
         [
           7,
           3.019,
-          0.136
+          0.136,
+          24
         ],
         [
           3,
           2.263,
-          0.097
+          0.097,
+          131
         ],
         [
           8,
           1.341,
-          0.145
+          0.145,
+          94
         ]
       ]
     }

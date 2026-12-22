@@ -2,6 +2,12 @@
   "game_id": "kr_lotto645",
   "display_name": "South Korea Lotto 6/45 (로또 6/45)",
   "all_gates_passed": true,
+  "readiness": {
+    "data_integrity_pass": true,
+    "draw_order_ready": true,
+    "crowd_ev_ready": true,
+    "equipment_audit_ready": false
+  },
   "gates": [
     {
       "gate": "G1",
@@ -34,6 +40,53 @@
       "passed": true,
       "draw_order_non_null_count": 1253,
       "draw_order_fill_rate": 0.9984,
+      "missing_draw_order_count": 2,
+      "missing_draw_order_details": [
+        {
+          "draw_seq": 136,
+          "official_draw_id": "136",
+          "draw_date": "2005-07-09",
+          "official_main_sorted": [
+            2,
+            16,
+            30,
+            36,
+            41,
+            42
+          ],
+          "reason": "REJECTED_UPSTREAM_TYPO_SET_MISMATCH",
+          "upstream_draw_order": [
+            2,
+            41,
+            16,
+            36,
+            40,
+            42
+          ]
+        },
+        {
+          "draw_seq": 179,
+          "official_draw_id": "179",
+          "draw_date": "2006-05-06",
+          "official_main_sorted": [
+            5,
+            9,
+            17,
+            25,
+            39,
+            43
+          ],
+          "reason": "REJECTED_UPSTREAM_TYPO_SET_MISMATCH",
+          "upstream_draw_order": [
+            43,
+            9,
+            5,
+            39,
+            35,
+            17
+          ]
+        }
+      ],
       "mismatch_count": 0,
       "samples": []
     },
@@ -57,6 +110,8 @@
       "gate": "G7",
       "name": "Metadata Fill-Rate Audit",
       "passed": true,
+      "crowd_ev_ready": true,
+      "equipment_audit_ready": false,
       "era_fill_rates": {
         "KR_Kookmin_2000KRW": {
           "draws": 87,

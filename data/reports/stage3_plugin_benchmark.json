@@ -4,8 +4,9 @@
     "display_name": "South Korea Lotto 6/45 (로또 6/45)",
     "dev_draws_count": 1055,
     "eval_window": 60,
-    "placebo_runs": 50,
-    "elapsed_sec": 111.23,
+    "placebo_runs": 1000,
+    "e2e_placebo_runs": 10,
+    "elapsed_sec": 181.51,
     "plugin_leaderboard": [
       {
         "plugin_id": "freq_rolling_v1",
@@ -16,8 +17,11 @@
           -0.050973,
           0.017415
         ],
-        "p_placebo": 0.6863,
-        "fdr_q": 0.7813
+        "p_placebo": 0.6224,
+        "p_placebo_e2e": 0.8182,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "streak_transition_v1",
@@ -28,8 +32,11 @@
           -0.051759,
           0.021052
         ],
-        "p_placebo": 0.7059,
-        "fdr_q": 0.7813
+        "p_placebo": 0.5744,
+        "p_placebo_e2e": 0.4545,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "survival_hazard_cutoff_v1",
@@ -40,8 +47,11 @@
           -0.057319,
           0.024918
         ],
-        "p_placebo": 0.6863,
-        "fdr_q": 0.7813
+        "p_placebo": 0.6414,
+        "p_placebo_e2e": 0.5455,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "record_proximity_v1",
@@ -52,8 +62,11 @@
           -0.022731,
           0.043491
         ],
-        "p_placebo": 0.098,
-        "fdr_q": 0.686
+        "p_placebo": 0.1419,
+        "p_placebo_e2e": 0.3636,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "calendar_resonance_v1",
@@ -64,8 +77,11 @@
           -0.064326,
           0.013964
         ],
-        "p_placebo": 0.7843,
-        "fdr_q": 0.7843
+        "p_placebo": 0.7662,
+        "p_placebo_e2e": 0.6364,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "temporal_overlay_potential_v1",
@@ -76,8 +92,11 @@
           -0.047339,
           0.028038
         ],
-        "p_placebo": 0.3137,
-        "fdr_q": 0.732
+        "p_placebo": 0.4306,
+        "p_placebo_e2e": 0.7273,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "cooccurrence_network_v1",
@@ -88,8 +107,11 @@
           -0.047747,
           0.028963
         ],
-        "p_placebo": 0.4314,
-        "fdr_q": 0.7813
+        "p_placebo": 0.5005,
+        "p_placebo_e2e": 0.6364,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "tw_draw_order_v1",
@@ -100,8 +122,11 @@
           -0.030971,
           0.046875
         ],
-        "p_placebo": 0.1961,
-        "fdr_q": 0.6864
+        "p_placebo": 0.2058,
+        "p_placebo_e2e": 0.3636,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "tuopai_cotrigger_v1",
@@ -112,8 +137,11 @@
           -0.04341,
           0.039773
         ],
-        "p_placebo": 0.2941,
-        "fdr_q": 0.732
+        "p_placebo": 0.3726,
+        "p_placebo_e2e": 0.6364,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "banlu_miner_v1",
@@ -124,8 +152,11 @@
           -0.061376,
           0.007666
         ],
-        "p_placebo": 0.7255,
-        "fdr_q": 0.7813
+        "p_placebo": 0.7852,
+        "p_placebo_e2e": 0.7273,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "taiwan_carry_diag_v1",
@@ -136,8 +167,11 @@
           -0.057641,
           0.01794
         ],
-        "p_placebo": 0.6471,
-        "fdr_q": 0.7813
+        "p_placebo": 0.6294,
+        "p_placebo_e2e": 0.4545,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "bonus_spillover_v1",
@@ -148,8 +182,11 @@
           -0.067668,
           0.019835
         ],
-        "p_placebo": 0.5294,
-        "fdr_q": 0.7813
+        "p_placebo": 0.7313,
+        "p_placebo_e2e": 0.5455,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "tech_indicators_v1",
@@ -160,8 +197,11 @@
           -0.028536,
           0.03275
         ],
-        "p_placebo": 0.1765,
-        "fdr_q": 0.6864
+        "p_placebo": 0.2338,
+        "p_placebo_e2e": 0.5455,
+        "fdr_q": 0.7852,
+        "fdr_q_per_game": 0.7852,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "recursive_meta_rank_v1",
@@ -172,8 +212,11 @@
           -0.001536,
           0.072534
         ],
-        "p_placebo": 0.0196,
-        "fdr_q": 0.2744
+        "p_placebo": 0.021,
+        "p_placebo_e2e": null,
+        "fdr_q": 0.294,
+        "fdr_q_per_game": 0.294,
+        "fdr_q_global_3games": 0.861
       }
     ],
     "panel_gatekeeper": {
@@ -807,192 +850,235 @@
   "tw_biglotto649": {
     "game_id": "tw_biglotto649",
     "display_name": "Taiwan Big Lotto (大樂透 6/49)",
-    "dev_draws_count": 2209,
+    "dev_draws_count": 2210,
     "eval_window": 60,
-    "placebo_runs": 50,
-    "elapsed_sec": 236.14,
+    "placebo_runs": 1000,
+    "e2e_placebo_runs": 10,
+    "elapsed_sec": 382.59,
     "plugin_leaderboard": [
       {
         "plugin_id": "freq_rolling_v1",
         "status": "OK",
-        "mean_delta_bits": -0.009388,
-        "total_delta_bits": -0.5633,
+        "mean_delta_bits": -0.011149,
+        "total_delta_bits": -0.6689,
         "ci95": [
-          -0.047671,
-          0.038541
+          -0.057516,
+          0.029426
         ],
-        "p_placebo": 0.4118,
-        "fdr_q": 1.0
+        "p_placebo": 0.5265,
+        "p_placebo_e2e": 0.5455,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "streak_transition_v1",
         "status": "OK",
-        "mean_delta_bits": -0.01329,
-        "total_delta_bits": -0.7974,
+        "mean_delta_bits": -0.019517,
+        "total_delta_bits": -1.171,
         "ci95": [
-          -0.056904,
-          0.036648
+          -0.054581,
+          0.026816
         ],
-        "p_placebo": 0.5686,
-        "fdr_q": 1.0
+        "p_placebo": 0.6593,
+        "p_placebo_e2e": 0.7273,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "survival_hazard_cutoff_v1",
         "status": "OK",
-        "mean_delta_bits": -0.029022,
-        "total_delta_bits": -1.7413,
+        "mean_delta_bits": -0.02948,
+        "total_delta_bits": -1.7688,
         "ci95": [
-          -0.069912,
-          0.013527
+          -0.071768,
+          0.01201
         ],
-        "p_placebo": 0.8039,
-        "fdr_q": 1.0
+        "p_placebo": 0.8072,
+        "p_placebo_e2e": 0.5455,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "record_proximity_v1",
         "status": "OK",
-        "mean_delta_bits": -0.041057,
-        "total_delta_bits": -2.4634,
+        "mean_delta_bits": -0.038074,
+        "total_delta_bits": -2.2844,
         "ci95": [
-          -0.084623,
-          -0.001219
+          -0.069012,
+          -0.005372
         ],
-        "p_placebo": 1.0,
-        "fdr_q": 1.0
+        "p_placebo": 0.9011,
+        "p_placebo_e2e": 0.8182,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "calendar_resonance_v1",
         "status": "OK",
-        "mean_delta_bits": -0.020652,
-        "total_delta_bits": -1.2391,
+        "mean_delta_bits": -0.021873,
+        "total_delta_bits": -1.3124,
         "ci95": [
-          -0.057227,
-          0.014486
+          -0.060614,
+          0.020754
         ],
-        "p_placebo": 0.7059,
-        "fdr_q": 1.0
+        "p_placebo": 0.7173,
+        "p_placebo_e2e": 0.8182,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "temporal_overlay_potential_v1",
         "status": "OK",
-        "mean_delta_bits": -0.00613,
-        "total_delta_bits": -0.3678,
+        "mean_delta_bits": -0.005157,
+        "total_delta_bits": -0.3094,
         "ci95": [
-          -0.042683,
-          0.020766
+          -0.034959,
+          0.03211
         ],
-        "p_placebo": 0.4706,
-        "fdr_q": 1.0
+        "p_placebo": 0.3896,
+        "p_placebo_e2e": 0.3636,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "cooccurrence_network_v1",
         "status": "OK",
-        "mean_delta_bits": -0.039583,
-        "total_delta_bits": -2.375,
+        "mean_delta_bits": -0.041923,
+        "total_delta_bits": -2.5154,
         "ci95": [
-          -0.076598,
-          -0.006046
+          -0.076623,
+          -0.002147
         ],
-        "p_placebo": 0.9804,
-        "fdr_q": 1.0
+        "p_placebo": 0.9251,
+        "p_placebo_e2e": 0.9091,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "tw_draw_order_v1",
         "status": "OK",
-        "mean_delta_bits": 0.007664,
-        "total_delta_bits": 0.4598,
+        "mean_delta_bits": -0.000782,
+        "total_delta_bits": -0.0469,
         "ci95": [
-          -0.028184,
-          0.050995
+          -0.046269,
+          0.037789
         ],
-        "p_placebo": 0.2745,
-        "fdr_q": 1.0
+        "p_placebo": 0.3427,
+        "p_placebo_e2e": 0.3636,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "tuopai_cotrigger_v1",
         "status": "OK",
-        "mean_delta_bits": -0.033035,
-        "total_delta_bits": -1.9821,
+        "mean_delta_bits": -0.038541,
+        "total_delta_bits": -2.3124,
         "ci95": [
-          -0.071632,
-          0.007744
+          -0.078652,
+          0.003964
         ],
-        "p_placebo": 0.902,
-        "fdr_q": 1.0
+        "p_placebo": 0.8931,
+        "p_placebo_e2e": 0.8182,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "banlu_miner_v1",
         "status": "OK",
-        "mean_delta_bits": -0.016347,
-        "total_delta_bits": -0.9808,
+        "mean_delta_bits": -0.016244,
+        "total_delta_bits": -0.9746,
         "ci95": [
-          -0.05376,
-          0.032032
+          -0.056105,
+          0.024888
         ],
-        "p_placebo": 0.6078,
-        "fdr_q": 1.0
+        "p_placebo": 0.5994,
+        "p_placebo_e2e": 0.3636,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "taiwan_carry_diag_v1",
         "status": "OK",
-        "mean_delta_bits": -0.024465,
-        "total_delta_bits": -1.4679,
+        "mean_delta_bits": -0.030432,
+        "total_delta_bits": -1.8259,
         "ci95": [
-          -0.061337,
-          0.017633
+          -0.061804,
+          0.010846
         ],
-        "p_placebo": 0.5882,
-        "fdr_q": 1.0
+        "p_placebo": 0.8432,
+        "p_placebo_e2e": 0.6364,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "bonus_spillover_v1",
         "status": "OK",
-        "mean_delta_bits": -0.043033,
-        "total_delta_bits": -2.582,
+        "mean_delta_bits": -0.036935,
+        "total_delta_bits": -2.2161,
         "ci95": [
-          -0.076977,
-          -0.000354
+          -0.073946,
+          -0.000986
         ],
-        "p_placebo": 0.9216,
-        "fdr_q": 1.0
+        "p_placebo": 0.8991,
+        "p_placebo_e2e": 0.7273,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "tech_indicators_v1",
         "status": "OK",
-        "mean_delta_bits": -0.050807,
-        "total_delta_bits": -3.0484,
+        "mean_delta_bits": -0.042609,
+        "total_delta_bits": -2.5566,
         "ci95": [
-          -0.097364,
-          -0.014633
+          -0.079271,
+          -0.007448
         ],
-        "p_placebo": 0.9804,
-        "fdr_q": 1.0
+        "p_placebo": 0.9371,
+        "p_placebo_e2e": 0.6364,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "recursive_meta_rank_v1",
         "status": "OK",
-        "mean_delta_bits": -0.023805,
-        "total_delta_bits": -1.4283,
+        "mean_delta_bits": -0.022205,
+        "total_delta_bits": -1.3323,
         "ci95": [
-          -0.059141,
-          0.018434
+          -0.058222,
+          0.009344
         ],
-        "p_placebo": 0.8235,
-        "fdr_q": 1.0
+        "p_placebo": 0.7273,
+        "p_placebo_e2e": null,
+        "fdr_q": 0.9371,
+        "fdr_q_per_game": 0.9371,
+        "fdr_q_global_3games": 0.9371
       }
     ],
     "panel_gatekeeper": {
       "status": "OK",
       "game_id": "tw_biglotto649",
       "n_oos_draws": 1335,
-      "mean_delta_bits": -0.003344,
-      "total_delta_bits": -4.4645,
+      "mean_delta_bits": -0.003328,
+      "total_delta_bits": -4.443,
       "delta_bits_ci95": [
-        -0.009973,
-        0.002081
+        -0.009887,
+        0.002105
       ],
       "mean_brier": 0.107465,
-      "ece_10bin": 0.003446,
+      "ece_10bin": 0.003295,
       "verdict": "NO_PREDICTIVE_LIFT_VS_UNIFORM",
       "folds": [
         {
@@ -1005,10 +1091,10 @@
             874,
             1318
           ],
-          "mean_delta_bits": -0.006221,
+          "mean_delta_bits": -0.00598,
           "ci95": [
-            -0.019789,
-            0.007267
+            -0.019447,
+            0.006789
           ]
         },
         {
@@ -1021,10 +1107,10 @@
             1319,
             1763
           ],
-          "mean_delta_bits": -0.003537,
+          "mean_delta_bits": -0.003713,
           "ci95": [
-            -0.013578,
-            0.007025
+            -0.013807,
+            0.006805
           ]
         },
         {
@@ -1037,73 +1123,73 @@
             1764,
             2208
           ],
-          "mean_delta_bits": -0.000275,
+          "mean_delta_bits": -0.000292,
           "ci95": [
-            -0.009143,
-            0.009454
+            -0.009188,
+            0.009551
           ]
         }
       ],
       "ml_permuted_null_guard": {
         "rolling_z_30": {
-          "real_imp": 0.11972,
-          "perm_q95": 0.13748,
-          "adjusted_imp": -0.01776,
+          "real_imp": 0.13462,
+          "perm_q95": 0.15155,
+          "adjusted_imp": -0.01693,
           "tag": "NOISE_IMPORTANCE"
         },
         "rolling_z_100": {
-          "real_imp": 0.1672,
-          "perm_q95": 0.24642,
-          "adjusted_imp": -0.07922,
+          "real_imp": 0.12481,
+          "perm_q95": 0.2232,
+          "adjusted_imp": -0.09839,
           "tag": "NOISE_IMPORTANCE"
         },
         "ema_rate_30": {
-          "real_imp": 0.31667,
-          "perm_q95": 0.40934,
-          "adjusted_imp": -0.09267,
+          "real_imp": 0.3258,
+          "perm_q95": 0.38771,
+          "adjusted_imp": -0.06191,
           "tag": "NOISE_IMPORTANCE"
         },
         "current_gap": {
-          "real_imp": 0.1283,
-          "perm_q95": 0.16772,
-          "adjusted_imp": -0.03942,
+          "real_imp": 0.13176,
+          "perm_q95": 0.20128,
+          "adjusted_imp": -0.06953,
           "tag": "NOISE_IMPORTANCE"
         },
         "delay_ratio": {
-          "real_imp": 0.1133,
-          "perm_q95": 0.1526,
-          "adjusted_imp": -0.0393,
+          "real_imp": 0.10277,
+          "perm_q95": 0.17406,
+          "adjusted_imp": -0.07129,
           "tag": "NOISE_IMPORTANCE"
         },
         "current_streak": {
-          "real_imp": 0.07132,
-          "perm_q95": 0.1007,
-          "adjusted_imp": -0.02937,
-          "tag": "NOISE_IMPORTANCE"
+          "real_imp": 0.07754,
+          "perm_q95": 0.06571,
+          "adjusted_imp": 0.01183,
+          "tag": "SIGNAL_ABOVE_Q95"
         },
         "carryover_lag1": {
-          "real_imp": 0.01042,
-          "perm_q95": 0.01791,
-          "adjusted_imp": -0.00749,
+          "real_imp": 0.00085,
+          "perm_q95": 0.01628,
+          "adjusted_imp": -0.01543,
           "tag": "NOISE_IMPORTANCE"
         },
         "neighbor_lag1": {
-          "real_imp": 0.03135,
-          "perm_q95": 0.05156,
-          "adjusted_imp": -0.02021,
+          "real_imp": 0.03287,
+          "perm_q95": 0.06517,
+          "adjusted_imp": -0.0323,
           "tag": "NOISE_IMPORTANCE"
         },
         "skip_lag2": {
-          "real_imp": 0.01159,
-          "perm_q95": 0.03873,
-          "adjusted_imp": -0.02714,
+          "real_imp": 0.01102,
+          "perm_q95": 0.02075,
+          "adjusted_imp": -0.00972,
           "tag": "NOISE_IMPORTANCE"
         },
         "calendar_day_match": {
-          "real_imp": 0.03013,
-          "perm_q95": 0.03594,
-          "adjusted_imp": -0.0058,
-          "tag": "NOISE_IMPORTANCE"
+          "real_imp": 0.05796,
+          "perm_q95": 0.05027,
+          "adjusted_imp": 0.0077,
+          "tag": "SIGNAL_ABOVE_Q95"
         }
       }
     },
@@ -1135,90 +1221,90 @@
     },
     "recursive_meta_rank_audit": {
       "kendall_tau_stability": {
-        "1": 0.9507,
-        "2": 0.5524,
-        "3": -0.0113
+        "1": 0.9621,
+        "2": 0.297,
+        "3": -0.0984
       },
-      "slot_uniformity_chi2_p": 0.5407691457567446,
-      "slot_uniformity_perm_p": 0.37748344370860926,
+      "slot_uniformity_chi2_p": 0.540043447693479,
+      "slot_uniformity_perm_p": 0.4370860927152318,
       "adr003_verdict": "LEVEL1_NOISE_WARNING (p_perm > 0.05)",
       "sample_lineage_top3": {
         "1": {
           "L1": 44,
-          "L2": 11,
-          "L3": 35,
+          "L2": 14,
+          "L3": 4,
           "consensus_score": 0.6167
         },
         "2": {
-          "L1": 27,
-          "L2": 34,
-          "L3": 34,
-          "consensus_score": 0.4542
+          "L1": 28,
+          "L2": 26,
+          "L3": 17,
+          "consensus_score": 0.475
         },
         "3": {
-          "L1": 13,
-          "L2": 3,
-          "L3": 27,
-          "consensus_score": 0.5208
+          "L1": 14,
+          "L2": 8,
+          "L3": 14,
+          "consensus_score": 0.6375
         }
       }
     },
     "calendar_lift_table": {
       "gregorian_month": {
-        "exposures": 2209,
+        "exposures": 2210,
         "hits": 294,
-        "p_hat": 0.13309,
-        "lift": 1.0869,
-        "p_value": 0.12719
+        "p_hat": 0.13303,
+        "lift": 1.0864,
+        "p_value": 0.13544
       },
       "gregorian_day": {
-        "exposures": 2209,
+        "exposures": 2210,
         "hits": 293,
-        "p_hat": 0.13264,
-        "lift": 1.0832,
-        "p_value": 0.14418
+        "p_hat": 0.13258,
+        "lift": 1.0827,
+        "p_value": 0.15327
       },
       "year_2digit": {
-        "exposures": 2209,
+        "exposures": 2210,
         "hits": 263,
-        "p_hat": 0.11906,
-        "lift": 0.9723,
-        "p_value": 0.64961
+        "p_hat": 0.119,
+        "lift": 0.9719,
+        "p_value": 0.64964
       },
       "month_plus_day": {
-        "exposures": 2209,
+        "exposures": 2210,
         "hits": 269,
-        "p_hat": 0.12177,
-        "lift": 0.9945,
+        "p_hat": 0.12172,
+        "lift": 0.994,
         "p_value": 0.94826
       },
       "abs_month_minus_day": {
-        "exposures": 2130,
+        "exposures": 2131,
         "hits": 269,
-        "p_hat": 0.12629,
-        "lift": 1.0314,
-        "p_value": 0.57434
+        "p_hat": 0.12623,
+        "lift": 1.0309,
+        "p_value": 0.59697
       },
       "iso_week": {
-        "exposures": 2081,
+        "exposures": 2082,
         "hits": 256,
-        "p_hat": 0.12302,
-        "lift": 1.0046,
-        "p_value": 0.92012
+        "p_hat": 0.12296,
+        "lift": 1.0042,
+        "p_value": 0.94669
       },
       "lunar_month": {
-        "exposures": 2209,
+        "exposures": 2210,
         "hits": 252,
-        "p_hat": 0.11408,
-        "lift": 0.9316,
-        "p_value": 0.2426
+        "p_hat": 0.11403,
+        "lift": 0.9312,
+        "p_value": 0.24267
       },
       "lunar_day": {
-        "exposures": 2209,
-        "hits": 260,
-        "p_hat": 0.1177,
-        "lift": 0.9612,
-        "p_value": 0.51631
+        "exposures": 2210,
+        "hits": 261,
+        "p_hat": 0.1181,
+        "lift": 0.9645,
+        "p_value": 0.55917
       }
     },
     "orthogonality_audit": {
@@ -1244,254 +1330,254 @@
       "spearman_matrix": [
         [
           1.0,
-          0.0121,
-          0.0416,
-          -0.007,
-          0.009,
-          0.0119,
+          -0.0023,
           0.0095,
-          0.0137,
-          -0.0109,
-          -0.0681,
-          0.0116,
-          -0.003,
-          -0.0104,
-          -0.003
-        ],
-        [
-          0.0121,
-          1.0,
-          0.0052,
-          -0.0511,
-          -0.0497,
-          0.0314,
-          0.0063,
-          -0.1032,
-          -0.0072,
-          -0.0044,
-          0.032,
-          0.0093,
-          -0.0435,
-          0.0044
-        ],
-        [
-          0.0416,
-          0.0052,
-          1.0,
-          0.0352,
-          0.0525,
-          -0.0483,
-          -0.0068,
-          -0.01,
+          -0.0057,
+          0.0094,
+          0.0114,
+          0.0056,
+          -0.002,
+          -0.0123,
+          -0.079,
           0.0098,
-          -0.0187,
-          -0.0404,
-          -0.0189,
-          0.0384,
-          0.0244
+          -0.003,
+          -0.0087,
+          -0.0035
         ],
         [
-          -0.007,
-          -0.0511,
-          0.0352,
+          -0.0023,
           1.0,
-          0.3256,
-          0.075,
-          0.0237,
-          -0.0021,
-          -0.0093,
-          -0.022,
-          0.021,
-          0.043,
-          0.8376,
-          0.0599
-        ],
-        [
-          0.009,
-          -0.0497,
-          0.0525,
-          0.3256,
-          1.0,
-          -0.3911,
-          -0.0107,
-          0.0373,
-          -0.0504,
-          0.0,
-          -0.2401,
-          -0.2298,
-          0.3009,
-          0.1502
-        ],
-        [
-          0.0119,
-          0.0314,
-          -0.0483,
-          0.075,
-          -0.3911,
-          1.0,
-          0.0082,
-          -0.1285,
-          0.0691,
-          -0.0334,
-          0.8879,
-          0.4368,
-          0.0453,
-          -0.0011
+          0.0128,
+          -0.0532,
+          -0.0535,
+          0.0339,
+          0.0091,
+          -0.095,
+          -0.0061,
+          -0.0019,
+          0.0345,
+          0.0087,
+          -0.0467,
+          0.0052
         ],
         [
           0.0095,
-          0.0063,
-          -0.0068,
-          0.0237,
-          -0.0107,
-          0.0082,
+          0.0128,
           1.0,
-          -0.0046,
-          0.0264,
-          -0.0168,
-          0.0077,
-          0.0138,
-          0.0139,
-          0.0007
+          0.0349,
+          0.0578,
+          -0.0468,
+          -0.0022,
+          -0.002,
+          0.0122,
+          -0.0089,
+          -0.0379,
+          -0.023,
+          0.0364,
+          0.0319
         ],
         [
-          0.0137,
-          -0.1032,
-          -0.01,
-          -0.0021,
-          0.0373,
-          -0.1285,
-          -0.0046,
+          -0.0057,
+          -0.0532,
+          0.0349,
           1.0,
-          0.0151,
-          0.1897,
-          -0.1142,
-          -0.0839,
-          0.0069,
-          0.0329
-        ],
-        [
-          -0.0109,
-          -0.0072,
-          0.0098,
-          -0.0093,
-          -0.0504,
-          0.0691,
-          0.0264,
-          0.0151,
-          1.0,
-          0.1288,
-          0.1059,
-          0.0131,
-          -0.0023,
-          0.0023
-        ],
-        [
-          -0.0681,
-          -0.0044,
-          -0.0187,
-          -0.022,
+          0.3224,
+          0.0749,
+          0.0214,
           0.0,
-          -0.0334,
-          -0.0168,
-          0.1897,
-          0.1288,
-          1.0,
-          -0.0024,
-          -0.1908,
-          -0.0049,
-          0.0002
+          -0.0047,
+          -0.0188,
+          0.0226,
+          0.0481,
+          0.8385,
+          0.0596
         ],
         [
-          0.0116,
-          0.032,
-          -0.0404,
-          0.021,
-          -0.2401,
-          0.8879,
-          0.0077,
-          -0.1142,
-          0.1059,
-          -0.0024,
+          0.0094,
+          -0.0535,
+          0.0578,
+          0.3224,
           1.0,
-          0.4041,
-          0.0077,
-          -0.0214
+          -0.3917,
+          -0.0132,
+          0.0391,
+          -0.0506,
+          0.001,
+          -0.2426,
+          -0.23,
+          0.297,
+          0.1511
+        ],
+        [
+          0.0114,
+          0.0339,
+          -0.0468,
+          0.0749,
+          -0.3917,
+          1.0,
+          0.0111,
+          -0.1285,
+          0.0685,
+          -0.0349,
+          0.8893,
+          0.438,
+          0.0473,
+          0.0003
+        ],
+        [
+          0.0056,
+          0.0091,
+          -0.0022,
+          0.0214,
+          -0.0132,
+          0.0111,
+          1.0,
+          -0.0034,
+          0.0243,
+          -0.0151,
+          0.0078,
+          0.0193,
+          0.0162,
+          -0.0001
+        ],
+        [
+          -0.002,
+          -0.095,
+          -0.002,
+          0.0,
+          0.0391,
+          -0.1285,
+          -0.0034,
+          1.0,
+          0.0156,
+          0.1924,
+          -0.1136,
+          -0.0851,
+          0.01,
+          0.0319
+        ],
+        [
+          -0.0123,
+          -0.0061,
+          0.0122,
+          -0.0047,
+          -0.0506,
+          0.0685,
+          0.0243,
+          0.0156,
+          1.0,
+          0.1223,
+          0.1039,
+          0.0117,
+          -0.0008,
+          -0.006
+        ],
+        [
+          -0.079,
+          -0.0019,
+          -0.0089,
+          -0.0188,
+          0.001,
+          -0.0349,
+          -0.0151,
+          0.1924,
+          0.1223,
+          1.0,
+          -0.0036,
+          -0.1931,
+          -0.0018,
+          0.0017
+        ],
+        [
+          0.0098,
+          0.0345,
+          -0.0379,
+          0.0226,
+          -0.2426,
+          0.8893,
+          0.0078,
+          -0.1136,
+          0.1039,
+          -0.0036,
+          1.0,
+          0.4065,
+          0.011,
+          -0.0177
         ],
         [
           -0.003,
-          0.0093,
-          -0.0189,
-          0.043,
-          -0.2298,
-          0.4368,
-          0.0138,
-          -0.0839,
-          0.0131,
-          -0.1908,
-          0.4041,
+          0.0087,
+          -0.023,
+          0.0481,
+          -0.23,
+          0.438,
+          0.0193,
+          -0.0851,
+          0.0117,
+          -0.1931,
+          0.4065,
           1.0,
-          0.0229,
-          0.0416
+          0.0261,
+          0.0453
         ],
         [
-          -0.0104,
-          -0.0435,
-          0.0384,
-          0.8376,
-          0.3009,
+          -0.0087,
+          -0.0467,
+          0.0364,
+          0.8385,
+          0.297,
+          0.0473,
+          0.0162,
+          0.01,
+          -0.0008,
+          -0.0018,
+          0.011,
+          0.0261,
+          1.0,
+          0.0607
+        ],
+        [
+          -0.0035,
+          0.0052,
+          0.0319,
+          0.0596,
+          0.1511,
+          0.0003,
+          -0.0001,
+          0.0319,
+          -0.006,
+          0.0017,
+          -0.0177,
           0.0453,
-          0.0139,
-          0.0069,
-          -0.0023,
-          -0.0049,
-          0.0077,
-          0.0229,
-          1.0,
-          0.0597
-        ],
-        [
-          -0.003,
-          0.0044,
-          0.0244,
-          0.0599,
-          0.1502,
-          -0.0011,
-          0.0007,
-          0.0329,
-          0.0023,
-          0.0002,
-          -0.0214,
-          0.0416,
-          0.0597,
+          0.0607,
           1.0
         ]
       ],
       "vif": {
-        "banlu_miner_v1": 1.009,
-        "bonus_spillover_v1": 1.016,
-        "calendar_resonance_v1": 1.008,
-        "cooccurrence_network_v1": 3.572,
-        "freq_rolling_v1": 1.627,
-        "record_proximity_v1": 6.391,
+        "banlu_miner_v1": 1.008,
+        "bonus_spillover_v1": 1.015,
+        "calendar_resonance_v1": 1.006,
+        "cooccurrence_network_v1": 3.585,
+        "freq_rolling_v1": 1.619,
+        "record_proximity_v1": 6.421,
         "recursive_meta_rank_v1": 1.002,
-        "streak_transition_v1": 1.068,
-        "survival_hazard_cutoff_v1": 1.035,
-        "taiwan_carry_diag_v1": 1.109,
-        "tech_indicators_v1": 5.484,
-        "temporal_overlay_potential_v1": 1.311,
-        "tuopai_cotrigger_v1": 3.366,
+        "streak_transition_v1": 1.066,
+        "survival_hazard_cutoff_v1": 1.033,
+        "taiwan_carry_diag_v1": 1.11,
+        "tech_indicators_v1": 5.525,
+        "temporal_overlay_potential_v1": 1.316,
+        "tuopai_cotrigger_v1": 3.382,
         "tw_draw_order_v1": 1.044
       },
-      "effective_rank_r_eff": 10.277,
-      "redundancy_ratio": 1.362,
+      "effective_rank_r_eff": 10.271,
+      "redundancy_ratio": 1.363,
       "collinear_warnings": [
         {
           "pair": [
             "cooccurrence_network_v1",
             "tuopai_cotrigger_v1"
           ],
-          "spearman_r": 0.8376,
+          "spearman_r": 0.8385,
           "flag": "COLLINEAR_REDUNDANCY_WARN"
         },
         {
@@ -1499,31 +1585,31 @@
             "record_proximity_v1",
             "tech_indicators_v1"
           ],
-          "spearman_r": 0.8879,
+          "spearman_r": 0.8893,
           "flag": "COLLINEAR_REDUNDANCY_WARN"
         }
       ],
       "inverse_corr_weights": {
-        "banlu_miner_v1": 0.1035,
-        "bonus_spillover_v1": 0.0923,
-        "calendar_resonance_v1": 0.0929,
-        "cooccurrence_network_v1": 0.0499,
-        "freq_rolling_v1": 0.0441,
-        "record_proximity_v1": 0.0396,
-        "recursive_meta_rank_v1": 0.1092,
-        "streak_transition_v1": 0.072,
-        "survival_hazard_cutoff_v1": 0.0865,
-        "taiwan_carry_diag_v1": 0.0747,
-        "tech_indicators_v1": 0.0433,
-        "temporal_overlay_potential_v1": 0.05,
-        "tuopai_cotrigger_v1": 0.0524,
-        "tw_draw_order_v1": 0.0895
+        "banlu_miner_v1": 0.1072,
+        "bonus_spillover_v1": 0.0914,
+        "calendar_resonance_v1": 0.0947,
+        "cooccurrence_network_v1": 0.0497,
+        "freq_rolling_v1": 0.0436,
+        "record_proximity_v1": 0.0392,
+        "recursive_meta_rank_v1": 0.1085,
+        "streak_transition_v1": 0.0725,
+        "survival_hazard_cutoff_v1": 0.0866,
+        "taiwan_carry_diag_v1": 0.0744,
+        "tech_indicators_v1": 0.043,
+        "temporal_overlay_potential_v1": 0.0491,
+        "tuopai_cotrigger_v1": 0.0519,
+        "tw_draw_order_v1": 0.0881
       }
     },
     "exhaustive_filter_waterfall": {
       "status": "OK",
       "universe_rows": 13983816,
-      "final_remaining_combos": 9994869,
+      "final_remaining_combos": 9994618,
       "final_pass_pct": 71.47,
       "waterfall": [
         {
@@ -1595,7 +1681,7 @@
           "mode": "hard_exclude",
           "individual_pass_pct": 95.99,
           "cumulative_pass_pct": 71.47,
-          "remaining_combos": 9994869,
+          "remaining_combos": 9994618,
           "justification_tag": "CROWD_AVOIDANCE_EV"
         },
         {
@@ -1603,7 +1689,7 @@
           "mode": "hard_exclude",
           "individual_pass_pct": 98.47,
           "cumulative_pass_pct": 71.47,
-          "remaining_combos": 9994869,
+          "remaining_combos": 9994618,
           "justification_tag": "USER_PREFERENCE_FILTER"
         }
       ]
@@ -1614,8 +1700,9 @@
     "display_name": "Taiwan Super Lotto (威力彩 6/38 + 1/8)",
     "dev_draws_count": 1674,
     "eval_window": 60,
-    "placebo_runs": 50,
-    "elapsed_sec": 154.27,
+    "placebo_runs": 1000,
+    "e2e_placebo_runs": 10,
+    "elapsed_sec": 248.56,
     "plugin_leaderboard": [
       {
         "plugin_id": "freq_rolling_v1",
@@ -1626,8 +1713,11 @@
           -0.054238,
           0.045077
         ],
-        "p_placebo": 0.4314,
-        "fdr_q": 0.5562
+        "p_placebo": 0.3886,
+        "p_placebo_e2e": 0.3636,
+        "fdr_q": 0.5613,
+        "fdr_q_per_game": 0.5613,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "streak_transition_v1",
@@ -1638,8 +1728,11 @@
           -0.026541,
           0.050876
         ],
-        "p_placebo": 0.1961,
-        "fdr_q": 0.5416
+        "p_placebo": 0.2577,
+        "p_placebo_e2e": 0.5455,
+        "fdr_q": 0.5343,
+        "fdr_q_per_game": 0.5343,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "survival_hazard_cutoff_v1",
@@ -1650,8 +1743,11 @@
           -0.036785,
           0.044937
         ],
-        "p_placebo": 0.2745,
-        "fdr_q": 0.5416
+        "p_placebo": 0.2877,
+        "p_placebo_e2e": 0.5455,
+        "fdr_q": 0.5343,
+        "fdr_q_per_game": 0.5343,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "record_proximity_v1",
@@ -1662,8 +1758,11 @@
           -0.04838,
           0.040924
         ],
-        "p_placebo": 0.451,
-        "fdr_q": 0.5562
+        "p_placebo": 0.4665,
+        "p_placebo_e2e": 0.3636,
+        "fdr_q": 0.6065,
+        "fdr_q_per_game": 0.6065,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "calendar_resonance_v1",
@@ -1674,8 +1773,11 @@
           -0.026702,
           0.064502
         ],
-        "p_placebo": 0.0196,
-        "fdr_q": 0.2548
+        "p_placebo": 0.0699,
+        "p_placebo_e2e": 0.3636,
+        "fdr_q": 0.5343,
+        "fdr_q_per_game": 0.5343,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "temporal_overlay_potential_v1",
@@ -1686,8 +1788,11 @@
           -0.028045,
           0.041297
         ],
-        "p_placebo": 0.2941,
-        "fdr_q": 0.5416
+        "p_placebo": 0.2877,
+        "p_placebo_e2e": 0.2727,
+        "fdr_q": 0.5343,
+        "fdr_q_per_game": 0.5343,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "cooccurrence_network_v1",
@@ -1698,8 +1803,11 @@
           -0.049167,
           0.039913
         ],
-        "p_placebo": 0.2941,
-        "fdr_q": 0.5416
+        "p_placebo": 0.3836,
+        "p_placebo_e2e": 0.5455,
+        "fdr_q": 0.5613,
+        "fdr_q_per_game": 0.5613,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "tw_draw_order_v1",
@@ -1710,8 +1818,11 @@
           -0.025974,
           0.046573
         ],
-        "p_placebo": 0.3333,
-        "fdr_q": 0.5416
+        "p_placebo": 0.2557,
+        "p_placebo_e2e": 0.3636,
+        "fdr_q": 0.5343,
+        "fdr_q_per_game": 0.5343,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "tuopai_cotrigger_v1",
@@ -1722,8 +1833,11 @@
           -0.060958,
           0.031156
         ],
-        "p_placebo": 0.4706,
-        "fdr_q": 0.5562
+        "p_placebo": 0.5574,
+        "p_placebo_e2e": 0.5455,
+        "fdr_q": 0.6587,
+        "fdr_q_per_game": 0.6587,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "banlu_miner_v1",
@@ -1734,8 +1848,11 @@
           -0.035356,
           0.045829
         ],
-        "p_placebo": 0.2157,
-        "fdr_q": 0.5416
+        "p_placebo": 0.2028,
+        "p_placebo_e2e": 0.1818,
+        "fdr_q": 0.5343,
+        "fdr_q_per_game": 0.5343,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "taiwan_carry_diag_v1",
@@ -1746,8 +1863,11 @@
           -0.056148,
           0.017548
         ],
-        "p_placebo": 0.7255,
-        "fdr_q": 0.7255
+        "p_placebo": 0.7592,
+        "p_placebo_e2e": 0.8182,
+        "fdr_q": 0.7592,
+        "fdr_q_per_game": 0.7592,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "bonus_spillover_v1",
@@ -1756,7 +1876,8 @@
           "secondary_same_pool_bonus"
         ],
         "mean_delta_bits": null,
-        "p_placebo": null
+        "p_placebo": null,
+        "p_placebo_e2e": null
       },
       {
         "plugin_id": "tech_indicators_v1",
@@ -1767,8 +1888,11 @@
           -0.053759,
           0.031284
         ],
-        "p_placebo": 0.5686,
-        "fdr_q": 0.616
+        "p_placebo": 0.6444,
+        "p_placebo_e2e": 0.7273,
+        "fdr_q": 0.6981,
+        "fdr_q_per_game": 0.6981,
+        "fdr_q_global_3games": 0.9371
       },
       {
         "plugin_id": "recursive_meta_rank_v1",
@@ -1779,8 +1903,11 @@
           -0.023371,
           0.047487
         ],
-        "p_placebo": 0.1765,
-        "fdr_q": 0.5416
+        "p_placebo": 0.1369,
+        "p_placebo_e2e": null,
+        "fdr_q": 0.5343,
+        "fdr_q_per_game": 0.5343,
+        "fdr_q_global_3games": 0.9371
       }
     ],
     "panel_gatekeeper": {

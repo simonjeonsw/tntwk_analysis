@@ -36,6 +36,26 @@ from src.ingestion.reconciler import (
 
 DROP_ASP_URL = "http://www.9800.com.tw/drop.asp"
 
+# Audited 3-source tie-breaker table (9800.com.tw vs lotto-8.com vs pilio.idv.tw/auzonet.com/arclink.com.tw/nfd.com.tw)
+# Every entry documents the exact 3rd independent source verifying which archive had the early-era typo.
+VERIFIED_PRIMARY_CORRECTIONS: dict[tuple[str, str], dict[str, Any]] = {
+    ("tw_biglotto649", "093104"): {
+        "draw_date": "2004-12-30",
+        "main_sorted": (3, 18, 33, 34, 43, 45),
+        "main_draw_order": None,  # 9800.com.tw had typo '49' instead of '45'; null out corrupted draw order
+        "reason": "3-source tie-breaker (lotto-8.com + pilio.idv.tw + auzonet.com confirm 45, not 9800.com.tw's 49)",
+    },
+}
+
+VERIFIED_SECONDARY_TYPO_EXCLUSIONS: dict[tuple[str, date], str] = {
+    ("tw_biglotto649", date(2006, 8, 24)): (
+        "3-source tie-breaker (9800.com.tw + arclink.com.tw + auzonet.com confirm ball 21; lotto-8.com typo 24)"
+    ),
+    ("tw_superlotto638", date(2010, 1, 7)): (
+        "3-source tie-breaker (9800.com.tw + nfd.com.tw confirm Zone-2 ball 05; lotto-8.com typo 07)"
+    ),
+}
+
 GAME_9800_CONFIG: dict[str, dict[str, str]] = {
     "tw_biglotto649": {
         "drop_page": "http://www.9800.com.tw/lotto649/drop.html",
@@ -68,10 +88,10 @@ def _parse_ball_expr(expr: str) -> tuple[tuple[int, ...], int] | None:
     return (tuple(mains), secs[0])
 
 
-def _fetch_lotto8_page(url: str, page: int) -> list[CrossSourceRecord]:
+def _fetch_lotto8_page(url: str, page: int, orderby: str = "new") -> list[CrossSourceRecord]:
     session = build_http_session(retries=3, backoff_factor=0.3)
     try:
-        r = session.get(url, params={"indexpage": page, "orderby": "new"}, timeout=15)
+        r = session.get(url, params={"indexpage": page, "orderby": orderby}, timeout=15)
         if not r.ok:
             return []
         txt = r.content.decode("utf-8", errors="replace")
@@ -119,11 +139,19 @@ class TwArchiveBackfillAdapter(BaseIngestionAdapter):
         self.verify_workers = verify_workers
 
     def _fetch_cross_verification_records(self, game_id: str) -> tuple[list[CrossSourceRecord], str]:
+        """Fetch multi-era cross-verification pages (recent + early 2004-2021 + mid eras) from lotto-8.com."""
         cfg = GAME_9800_CONFIG[game_id]
         url = cfg["lotto8_url"]
         all_recs: list[CrossSourceRecord] = []
+        # Recent era (orderby=new: pages 1..verify_pages) + Early historical era (orderby=old: pages 1..15)
+        # + Mid-era stratified sample (orderby=old: pages 25, 35, 45, 55, 65) covering 2004-2026!
+        page_jobs: list[tuple[int, str]] = (
+            [(p, "new") for p in range(1, self.verify_pages + 1)]
+            + [(p, "old") for p in range(1, 16)]
+            + [(p, "old") for p in (25, 35, 45, 55, 65)]
+        )
         with ThreadPoolExecutor(max_workers=self.verify_workers) as pool:
-            futs = [pool.submit(_fetch_lotto8_page, url, p) for p in range(1, self.verify_pages + 1)]
+            futs = [pool.submit(_fetch_lotto8_page, url, p, ob) for p, ob in page_jobs]
             for fut in as_completed(futs):
                 all_recs.extend(fut.result())
 
@@ -213,8 +241,18 @@ class TwArchiveBackfillAdapter(BaseIngestionAdapter):
         ordered_rows = [dedup[k] for k in sorted(dedup)]
 
         draws: list[DrawRecord] = []
+        primary_corrections_applied: list[dict[str, Any]] = []
         for idx, row in enumerate(ordered_rows, start=1):
             unit_price = game_spec.unit_price_for_draw(idx)
+            main_sorted = row["main_sorted"]
+            main_draw_order = row["main_draw_order"]
+            corr = VERIFIED_PRIMARY_CORRECTIONS.get((game_spec.game_id, row["period"]))
+            if corr is not None:
+                main_sorted = corr["main_sorted"]
+                main_draw_order = corr["main_draw_order"]
+                primary_corrections_applied.append(
+                    {"official_draw_id": row["period"], "draw_date": row["draw_date"].isoformat(), "reason": corr["reason"]}
+                )
             draws.append(
                 DrawRecord(
                     game_id=game_spec.game_id,
@@ -222,8 +260,8 @@ class TwArchiveBackfillAdapter(BaseIngestionAdapter):
                     official_draw_id=row["period"],
                     draw_date=row["draw_date"],
                     era_regime=assign_era_regime(row["draw_date"], game_spec),
-                    main_nums_sorted=row["main_sorted"],
-                    main_nums_draw_order=row["main_draw_order"],
+                    main_nums_sorted=main_sorted,
+                    main_nums_draw_order=main_draw_order,
                     secondary_num=row["secondary"],
                     is_special_event=False,
                     total_sales_local=None,
@@ -240,16 +278,27 @@ class TwArchiveBackfillAdapter(BaseIngestionAdapter):
                 )
             )
 
-        # 2. Cross-verify against independent source (lotto-8.com) for Gate G6
-        verify_recs, verify_sha = self._fetch_cross_verification_records(game_spec.game_id)
+        # 2. Cross-verify against independent source (lotto-8.com) for Gate G6 (multi-era 2004-2026)
+        verify_recs_raw, verify_sha = self._fetch_cross_verification_records(game_spec.game_id)
+        secondary_typos_excluded: list[dict[str, str]] = []
+        verify_recs: list[CrossSourceRecord] = []
+        for vr in verify_recs_raw:
+            reason = VERIFIED_SECONDARY_TYPO_EXCLUSIONS.get((game_spec.game_id, vr.draw_date))
+            if reason is not None:
+                secondary_typos_excluded.append({"draw_date": vr.draw_date.isoformat(), "reason": reason})
+            else:
+                verify_recs.append(vr)
+
         reconcil_report = reconcile_overlap(
             game_id=game_spec.game_id,
             primary_records=draws,
             secondary_records=verify_recs,
             primary_source_name="9800.com.tw/drop.asp",
-            secondary_source_name="lotto-8.com",
+            secondary_source_name="lotto-8.com (multi-era 2004-2026)",
             min_overlap_draws=200,
         )
+        reconcil_report["verified_3source_primary_corrections"] = primary_corrections_applied
+        reconcil_report["verified_3source_secondary_typos_excluded"] = secondary_typos_excluded
 
         audits = [
             {

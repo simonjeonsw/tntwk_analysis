@@ -2,14 +2,20 @@
   "game_id": "tw_biglotto649",
   "display_name": "Taiwan Big Lotto (大樂透 6/49)",
   "all_gates_passed": true,
+  "readiness": {
+    "data_integrity_pass": true,
+    "draw_order_ready": true,
+    "crowd_ev_ready": false,
+    "equipment_audit_ready": false
+  },
   "gates": [
     {
       "gate": "G1",
       "name": "Sequence Completeness",
       "passed": true,
-      "regular_draw_count": 2509,
+      "regular_draw_count": 2510,
       "earliest_draw": "093001 (2004-01-05)",
-      "latest_draw": "115115 (2026-12-18)",
+      "latest_draw": "115116 (2026-12-22)",
       "missing_seq_count": 0,
       "missing_samples": []
     },
@@ -33,7 +39,23 @@
       "name": "Draw-Order Set Equality",
       "passed": true,
       "draw_order_non_null_count": 2509,
-      "draw_order_fill_rate": 1.0,
+      "draw_order_fill_rate": 0.9996,
+      "missing_draw_order_count": 1,
+      "missing_draw_order_details": [
+        {
+          "draw_seq": 104,
+          "official_draw_id": "093104",
+          "draw_date": "2004-12-30",
+          "official_main_sorted": [
+            3,
+            18,
+            33,
+            34,
+            43,
+            45
+          ]
+        }
+      ],
       "mismatch_count": 0,
       "samples": []
     },
@@ -48,22 +70,24 @@
       "gate": "G6",
       "name": "Cross-Source Overlap Proof",
       "passed": true,
-      "overlap_draw_count": 460,
-      "overlap_span_years": 3.9,
+      "overlap_draw_count": 919,
+      "overlap_span_years": 22.96,
       "mismatch_count": 0,
-      "sources": "9800.com.tw/drop.asp vs lotto-8.com"
+      "sources": "9800.com.tw/drop.asp vs lotto-8.com (multi-era 2004-2026)"
     },
     {
       "gate": "G7",
       "name": "Metadata Fill-Rate Audit",
       "passed": true,
+      "crowd_ev_ready": false,
+      "equipment_audit_ready": false,
       "era_fill_rates": {
         "TW_Term2_TaipeiBank": {
           "draws": 312,
           "sales_fill_rate": 0.0,
           "prize_tiers_fill_rate": 0.0,
           "auto_manual_fill_rate": 0.0,
-          "draw_order_fill_rate": 1.0,
+          "draw_order_fill_rate": 0.9968,
           "equipment_fill_rate": 0.0,
           "metadata_status": "DEGRADED_METADATA"
         },
@@ -86,7 +110,7 @@
           "metadata_status": "DEGRADED_METADATA"
         },
         "TW_Term5_TaiCai": {
-          "draws": 351,
+          "draws": 352,
           "sales_fill_rate": 0.0,
           "prize_tiers_fill_rate": 0.0,
           "auto_manual_fill_rate": 0.0,
@@ -101,27 +125,27 @@
       "name": "Uniformity Sanity Smoke Test",
       "passed": true,
       "diagnostics": {
-        "regular_draw_count": 2509,
+        "regular_draw_count": 2510,
         "main_pool": {
           "pool_size": 49,
           "min_count": 275,
           "max_count": 340,
-          "expected_per_ball": 307.22,
+          "expected_per_ball": 307.35,
           "out_of_bounds": 0,
-          "chi2_raw": 36.6134,
-          "p_value_raw": 0.8848836524240202,
-          "chi2_fpc": 40.8708,
-          "p_value_fpc": 0.7574568517311878
+          "chi2_raw": 36.2558,
+          "p_value_raw": 0.8931888398297927,
+          "chi2_fpc": 40.4716,
+          "p_value_fpc": 0.771449732541139
         },
         "secondary_pool": {
           "pool_size": 49,
-          "non_null_count": 2509,
+          "non_null_count": 2510,
           "min_count": 33,
           "max_count": 70,
-          "expected_per_ball": 51.2,
+          "expected_per_ball": 51.22,
           "out_of_bounds": 0,
-          "chi2": 69.3687,
-          "p_value": 0.023421695873435604
+          "chi2": 69.1179,
+          "p_value": 0.024556028690500248
         },
         "passed": true
       }

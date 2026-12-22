@@ -1,45 +1,69 @@
 {
   "game_id": "tw_biglotto649",
-  "latest_draw": "115115 (2026-12-18)",
-  "total_draws": 2509,
-  "overall_status": "AMBER",
+  "latest_draw": "115116 (2026-12-22)",
+  "total_draws": 2510,
+  "overall_status": "GREEN",
   "main_eprocess": {
-    "t_draws": 2509,
+    "t_draws": 2510,
     "pool_size": 49,
     "p0": 0.122449,
-    "overall_status": "AMBER",
+    "overall_status": "GREEN",
+    "pool_level_alert_status": "GREEN",
+    "historical_pool_alert_status": "GREEN",
+    "pool_mixture_e_current": 0.1607,
+    "pool_mixture_e_historical_sup": 1.1953,
+    "pool_mixture_e_historical_sup_idx": 68,
+    "recent_era_window": 200,
+    "recent_era_pool_mixture_e_current": 1.0451,
+    "recent_era_pool_mixture_e_sup": 1.2695,
+    "bonferroni_amber_threshold": 490.0,
+    "bonferroni_red_threshold": 4900.0,
+    "current_max_e_value": 0.6564,
+    "current_max_e_ball": 9,
     "max_e_value": 17.3404,
     "max_e_ball": 35,
-    "amber_balls": [
-      17,
-      35
-    ],
+    "historical_supremum_e_value": 17.3404,
+    "historical_supremum_e_ball": 35,
+    "amber_balls": [],
     "red_balls": [],
+    "unadjusted_candidate_balls": {
+      "current_e_ge_10": [],
+      "historical_sup_e_10_to_100": [
+        17,
+        35
+      ],
+      "historical_sup_e_ge_100": []
+    },
     "top5_balls": [
       [
         35,
         17.34,
-        0.114
+        0.113,
+        75
       ],
       [
         17,
         16.332,
-        0.572
+        0.514,
+        869
       ],
       [
         47,
         9.873,
-        0.115
+        0.116,
+        68
       ],
       [
         9,
         7.927,
-        0.647
+        0.656,
+        128
       ],
       [
         10,
         5.946,
-        0.121
+        0.116,
+        33
       ]
     ]
   },
@@ -52,9 +76,9 @@
     "alarm": true
   },
   "pettitt_draw_sum": {
-    "K_T": 46488.0,
+    "K_T": 46562.0,
     "change_point_idx": 369,
-    "p_value": 0.880291,
+    "p_value": 0.878856,
     "significant_005": false
   },
   "draw_order_audit": {
@@ -64,19 +88,19 @@
       49,
       6
     ],
-    "chi2": 271.9112,
+    "chi2": 272.1434,
     "dof": 240,
-    "p_value": 0.076836,
-    "cramers_v": 0.0601,
+    "p_value": 0.075439,
+    "cramers_v": 0.06013,
     "min_cell_fdr_q": 0.4581,
     "fdr_sig_cells_005": 0,
     "mean_ball_by_drop_pos": [
-      24.695,
-      25.126,
-      25.117,
+      24.692,
+      25.122,
+      25.116,
       25.154,
-      24.923,
-      25.057
+      24.907,
+      25.058
     ]
   },
   "zone2_audit": {

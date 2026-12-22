@@ -2,7 +2,7 @@
   "game_id": "tw_superlotto638",
   "display_name": "Taiwan Super Lotto (威力彩 6/38 + 1/8)",
   "master_seed": 2026122100,
-  "placebo_runs": 50,
+  "placebo_runs": 200,
   "total_regular_draws": 1974,
   "dev_draws_count": 1674,
   "holdout_locked_draws": 300,
@@ -184,45 +184,71 @@
       "favors": "H0_UNIFORM"
     }
   },
-  "placebo_uniformity_p": 0.3137254901960784,
+  "placebo_uniformity_p": 0.3383084577114428,
   "watchdog_main": {
     "t_draws": 1674,
     "pool_size": 38,
     "p0": 0.157895,
-    "overall_status": "AMBER",
+    "overall_status": "GREEN",
+    "pool_level_alert_status": "GREEN",
+    "historical_pool_alert_status": "GREEN",
+    "pool_mixture_e_current": 0.5597,
+    "pool_mixture_e_historical_sup": 2.0141,
+    "pool_mixture_e_historical_sup_idx": 173,
+    "recent_era_window": 200,
+    "recent_era_pool_mixture_e_current": 1.7816,
+    "recent_era_pool_mixture_e_sup": 3.5736,
+    "bonferroni_amber_threshold": 380.0,
+    "bonferroni_red_threshold": 3800.0,
+    "current_max_e_value": 13.7244,
+    "current_max_e_ball": 9,
     "max_e_value": 35.4141,
     "max_e_ball": 9,
-    "amber_balls": [
-      9,
-      12,
-      24
-    ],
+    "historical_supremum_e_value": 35.4141,
+    "historical_supremum_e_ball": 9,
+    "amber_balls": [],
     "red_balls": [],
+    "unadjusted_candidate_balls": {
+      "current_e_ge_10": [
+        9
+      ],
+      "historical_sup_e_10_to_100": [
+        9,
+        12,
+        24
+      ],
+      "historical_sup_e_ge_100": []
+    },
     "top5_balls": [
       [
         9,
         35.414,
-        13.724
+        13.724,
+        401
       ],
       [
         24,
         32.174,
-        1.333
+        1.333,
+        173
       ],
       [
         12,
         25.573,
-        0.106
+        0.106,
+        175
       ],
       [
         10,
         9.587,
-        0.134
+        0.134,
+        221
       ],
       [
         27,
         8.465,
-        0.106
+        0.106,
+        202
       ]
     ]
   },
@@ -257,28 +283,35 @@
       "fdr_significant_pairs_005": 0
     },
     "dft_spectral_draw_sum": {
-      "n_freqs": 836,
-      "threshold_T": 70.8156,
-      "below_threshold_count": 789,
-      "below_threshold_frac": 0.9438,
-      "d_stat": -1.1663,
-      "p_value": 0.243495
+      "n_freqs": 822,
+      "threshold_T": 70.2422,
+      "below_threshold_count": 774,
+      "below_threshold_frac": 0.9416,
+      "d_stat": -1.5602,
+      "p_value": 0.118708,
+      "calibrated_lottery_null_p": 0.1542,
+      "calib_streams_B": 200
     },
     "approximate_entropy_m2": {
-      "stream_length": 10044,
+      "stream_length": 1647,
+      "bit1_frac": 0.4912,
       "m": 2,
-      "apen": 0.69091,
-      "chi2": 44.9465,
-      "p_value": 0.0
+      "apen": 0.692749,
+      "chi2": 1.313,
+      "p_value": 0.859167,
+      "calibrated_lottery_null_p": 0.8806,
+      "calib_streams_B": 200
     },
     "maurer_universal": {
       "block_L": 6,
       "Q_init": 640,
       "K_test": 1034,
-      "fn_stat": 5.17601,
+      "fn_stat": 5.27925,
       "expected_fn": 5.2177052,
-      "z_stat": -1.3311,
-      "p_value": 0.183166
+      "z_stat": 1.9649,
+      "p_value": 0.04943,
+      "calibrated_lottery_null_p": 0.0896,
+      "calib_streams_B": 200
     },
     "birthday_spacings": {
       "m_draws": 1674,
@@ -452,38 +485,62 @@
       "t_draws": 1674,
       "pool_size": 8,
       "p0": 0.125,
-      "overall_status": "AMBER",
+      "overall_status": "GREEN",
+      "pool_level_alert_status": "GREEN",
+      "historical_pool_alert_status": "GREEN",
+      "pool_mixture_e_current": 0.172,
+      "pool_mixture_e_historical_sup": 3.4819,
+      "pool_mixture_e_historical_sup_idx": 177,
+      "recent_era_window": 200,
+      "recent_era_pool_mixture_e_current": 0.4056,
+      "recent_era_pool_mixture_e_sup": 1.9413,
+      "bonferroni_amber_threshold": 80.0,
+      "bonferroni_red_threshold": 800.0,
+      "current_max_e_value": 0.4395,
+      "current_max_e_ball": 2,
       "max_e_value": 24.547,
       "max_e_ball": 1,
-      "amber_balls": [
-        1
-      ],
+      "historical_supremum_e_value": 24.547,
+      "historical_supremum_e_ball": 1,
+      "amber_balls": [],
       "red_balls": [],
+      "unadjusted_candidate_balls": {
+        "current_e_ge_10": [],
+        "historical_sup_e_10_to_100": [
+          1
+        ],
+        "historical_sup_e_ge_100": []
+      },
       "top5_balls": [
         [
           1,
           24.547,
-          0.114
+          0.114,
+          177
         ],
         [
           5,
           3.125,
-          0.158
+          0.158,
+          21
         ],
         [
           7,
           3.019,
-          0.143
+          0.143,
+          24
         ],
         [
           3,
           2.263,
-          0.105
+          0.105,
+          131
         ],
         [
           8,
           1.341,
-          0.135
+          0.135,
+          94
         ]
       ]
     }
@@ -495,38 +552,122 @@
   "power_test": {
     "game_id": "tw_superlotto638",
     "mode": "zone2_bias",
+    "target_num": 1,
+    "audit_mode": "formal",
     "t_draws": 1674,
-    "n_trials": 20,
+    "n_trials": 1000,
     "alpha": 0.05,
     "power_curve": [
       {
+        "delta_p_realized": 0.05,
         "delta_rel": 0.05,
-        "power_target_unadj": 0.2,
-        "power_target_bonferroni": 0.1,
-        "power_omnibus_chi2": 0.1
+        "sampling_weight_ratio": 1.0576,
+        "delta_weight_injected": 0.0576,
+        "power_target_unadj": 0.111,
+        "power_target_unadj_ci95": [
+          0.093,
+          0.132
+        ],
+        "power_target_bonferroni": 0.021,
+        "power_target_bonferroni_ci95": [
+          0.0138,
+          0.0319
+        ],
+        "power_omnibus_chi2": 0.074,
+        "power_omnibus_chi2_ci95": [
+          0.0594,
+          0.0919
+        ]
       },
       {
+        "delta_p_realized": 0.1,
         "delta_rel": 0.1,
-        "power_target_unadj": 0.25,
-        "power_target_bonferroni": 0.05,
-        "power_omnibus_chi2": 0.15
+        "sampling_weight_ratio": 1.1159,
+        "delta_weight_injected": 0.1159,
+        "power_target_unadj": 0.327,
+        "power_target_unadj_ci95": [
+          0.2986,
+          0.3567
+        ],
+        "power_target_bonferroni": 0.133,
+        "power_target_bonferroni_ci95": [
+          0.1134,
+          0.1555
+        ],
+        "power_omnibus_chi2": 0.165,
+        "power_omnibus_chi2_ci95": [
+          0.1433,
+          0.1893
+        ]
       },
       {
+        "delta_p_realized": 0.15,
         "delta_rel": 0.15,
-        "power_target_unadj": 0.5,
-        "power_target_bonferroni": 0.3,
-        "power_omnibus_chi2": 0.35
+        "sampling_weight_ratio": 1.1752,
+        "delta_weight_injected": 0.1752,
+        "power_target_unadj": 0.596,
+        "power_target_unadj_ci95": [
+          0.5653,
+          0.626
+        ],
+        "power_target_bonferroni": 0.331,
+        "power_target_bonferroni_ci95": [
+          0.3025,
+          0.3608
+        ],
+        "power_omnibus_chi2": 0.342,
+        "power_omnibus_chi2_ci95": [
+          0.3133,
+          0.372
+        ]
       },
       {
+        "delta_p_realized": 0.25,
         "delta_rel": 0.25,
-        "power_target_unadj": 0.95,
-        "power_target_bonferroni": 0.9,
-        "power_omnibus_chi2": 0.7
+        "sampling_weight_ratio": 1.2963,
+        "delta_weight_injected": 0.2963,
+        "power_target_unadj": 0.952,
+        "power_target_unadj_ci95": [
+          0.9369,
+          0.9636
+        ],
+        "power_target_bonferroni": 0.835,
+        "power_target_bonferroni_ci95": [
+          0.8107,
+          0.8567
+        ],
+        "power_omnibus_chi2": 0.787,
+        "power_omnibus_chi2_ci95": [
+          0.7606,
+          0.8113
+        ]
+      },
+      {
+        "delta_p_realized": 0.35,
+        "delta_rel": 0.35,
+        "sampling_weight_ratio": 1.4211,
+        "delta_weight_injected": 0.4211,
+        "power_target_unadj": 0.999,
+        "power_target_unadj_ci95": [
+          0.9944,
+          0.9998
+        ],
+        "power_target_bonferroni": 0.989,
+        "power_target_bonferroni_ci95": [
+          0.9804,
+          0.9938
+        ],
+        "power_omnibus_chi2": 0.983,
+        "power_omnibus_chi2_ci95": [
+          0.9729,
+          0.9894
+        ]
       }
     ],
     "empirical_mde_80_unadj": 0.25,
     "empirical_mde_80_bonferroni": 0.25,
-    "status": "POWERED"
+    "bonferroni_power_at_15pct": 0.331,
+    "status": "UNDERPOWERED_FOR_15PCT"
   },
   "crowd_ev_deconvolution": {
     "status": "SKIPPED_CAPABILITY",

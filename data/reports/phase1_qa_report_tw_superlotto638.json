@@ -2,6 +2,12 @@
   "game_id": "tw_superlotto638",
   "display_name": "Taiwan Super Lotto (威力彩 6/38 + 1/8)",
   "all_gates_passed": true,
+  "readiness": {
+    "data_integrity_pass": true,
+    "draw_order_ready": true,
+    "crowd_ev_ready": false,
+    "equipment_audit_ready": false
+  },
   "gates": [
     {
       "gate": "G1",
@@ -34,6 +40,8 @@
       "passed": true,
       "draw_order_non_null_count": 1974,
       "draw_order_fill_rate": 1.0,
+      "missing_draw_order_count": 0,
+      "missing_draw_order_details": [],
       "mismatch_count": 0,
       "samples": []
     },
@@ -48,15 +56,17 @@
       "gate": "G6",
       "name": "Cross-Source Overlap Proof",
       "passed": true,
-      "overlap_draw_count": 459,
-      "overlap_span_years": 4.4,
+      "overlap_draw_count": 917,
+      "overlap_span_years": 18.91,
       "mismatch_count": 0,
-      "sources": "9800.com.tw/drop.asp vs lotto-8.com"
+      "sources": "9800.com.tw/drop.asp vs lotto-8.com (multi-era 2004-2026)"
     },
     {
       "gate": "G7",
       "name": "Metadata Fill-Rate Audit",
       "passed": true,
+      "crowd_ev_ready": false,
+      "equipment_audit_ready": false,
       "era_fill_rates": {
         "TW_Term3_TaiCai": {
           "draws": 620,

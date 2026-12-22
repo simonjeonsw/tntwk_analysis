@@ -77,6 +77,12 @@ prize_tiers:
 
 draw_weekdays: [1, 4]  # Regular Tue/Fri (plus historical Mon/Thu in Term 2 & CNY daily specials)
 
+draw_cutoff_schedule:
+  timezone: "Asia/Taipei"
+  utc_offset_hours: 8.0
+  cutoff_hour: 20
+  cutoff_minute: 0
+
 metadata:
   verified_earliest_draw_date: "2004-01-05"
   verified_latest_draw_id_at_probe: "115115"

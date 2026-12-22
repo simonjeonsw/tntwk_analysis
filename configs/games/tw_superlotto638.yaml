@@ -77,6 +77,12 @@ prize_tiers:
 
 draw_weekdays: [0, 3]  # Monday / Thursday (ISO 0=Mon..6=Sun)
 
+draw_cutoff_schedule:
+  timezone: "Asia/Taipei"
+  utc_offset_hours: 8.0
+  cutoff_hour: 20
+  cutoff_minute: 0
+
 metadata:
   verified_earliest_draw_date: "2008-01-24"
   verified_latest_draw_date_at_probe: "2026-12-17"

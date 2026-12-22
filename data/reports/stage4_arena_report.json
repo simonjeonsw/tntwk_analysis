@@ -72,6 +72,10 @@
       }
     },
     "counterfactual_4bot_roi": {
+      "status": "OK",
+      "simulation_label": "EMPIRICAL_SALES_AND_PRIZES",
+      "crowd_model_mode": "EMPIRICAL_NB2_GLM_DECONV",
+      "scenario_note": "Tier-1 Jackpot Split Scenario (100k Poisson Co-Winner Bootstrap)",
       "game_id": "kr_lotto645",
       "budget_tickets_per_draw": 5,
       "median_sales_tickets_used": 104741215.5,
@@ -81,12 +85,12 @@
           "n_draws": 40,
           "tickets_played": 200,
           "total_cost_local": 200000.0,
-          "total_payout_local": 75000.0,
-          "net_balance_local": -125000.0,
-          "realized_roi_pct": -62.5,
-          "mean_crowd_multiplier": 1.2503,
+          "total_payout_local": 70000.0,
+          "net_balance_local": -130000.0,
+          "realized_roi_pct": -65.0,
+          "mean_crowd_multiplier": 1.0544,
           "tier_hit_counts": {
-            "5등": 5,
+            "5등": 4,
             "4등": 1
           }
         },
@@ -97,7 +101,7 @@
           "total_payout_local": 10000.0,
           "net_balance_local": -190000.0,
           "realized_roi_pct": -95.0,
-          "mean_crowd_multiplier": 1.0097,
+          "mean_crowd_multiplier": 1.0,
           "tier_hit_counts": {
             "5등": 2
           }
@@ -106,61 +110,109 @@
           "n_draws": 40,
           "tickets_played": 200,
           "total_cost_local": 200000.0,
-          "total_payout_local": 85000.0,
-          "net_balance_local": -115000.0,
-          "realized_roi_pct": -57.5,
-          "mean_crowd_multiplier": 0.7968,
+          "total_payout_local": 30000.0,
+          "net_balance_local": -170000.0,
+          "realized_roi_pct": -85.0,
+          "mean_crowd_multiplier": 0.9345,
           "tier_hit_counts": {
-            "5등": 7,
-            "4등": 1
+            "5등": 6
           }
         },
         "BOT_USER_HYBRID": {
           "n_draws": 40,
           "tickets_played": 200,
           "total_cost_local": 200000.0,
-          "total_payout_local": 65000.0,
-          "net_balance_local": -135000.0,
-          "realized_roi_pct": -67.5,
-          "mean_crowd_multiplier": 0.8967,
+          "total_payout_local": 15000.0,
+          "net_balance_local": -185000.0,
+          "realized_roi_pct": -92.5,
+          "mean_crowd_multiplier": 0.9525,
           "tier_hit_counts": {
-            "5등": 3,
-            "4등": 1
+            "5등": 3
           }
         }
       },
-      "semi_synthetic_100k_bootstrap": {
+      "tier1_jackpot_split_scenario_100k": {
         "BOT_CROWD_MIMIC": {
-          "relative_crowd_multiplier": 1.2384,
-          "expected_co_winners_lam": 15.9246,
-          "jackpot_expected_share_100k_mc": 0.06273,
-          "jackpot_expected_share_exact": 0.0628,
-          "expected_return_per_unit": 0.4537,
-          "expected_roi_pct": -54.63
+          "relative_crowd_multiplier": 1.0544,
+          "expected_co_winners_lam": 13.5591,
+          "jackpot_expected_share_100k_mc": 0.07368,
+          "jackpot_expected_share_exact": 0.07375,
+          "relative_jackpot_share_lift_pct": -5.16,
+          "expected_return_per_unit": 0.4874,
+          "absolute_expected_roi_pct": -51.26,
+          "expected_roi_pct": -51.26
         },
         "BOT_UNIFORM_RANDOM": {
           "relative_crowd_multiplier": 1.0,
           "expected_co_winners_lam": 12.8595,
-          "jackpot_expected_share_100k_mc": 0.07773,
+          "jackpot_expected_share_100k_mc": 0.07772,
           "jackpot_expected_share_exact": 0.07776,
+          "relative_jackpot_share_lift_pct": 0.0,
           "expected_return_per_unit": 0.4999,
+          "absolute_expected_roi_pct": -50.01,
           "expected_roi_pct": -50.01
         },
         "BOT_ANTICROWD_EV": {
-          "relative_crowd_multiplier": 0.7892,
-          "expected_co_winners_lam": 10.1487,
-          "jackpot_expected_share_100k_mc": 0.09858,
-          "jackpot_expected_share_exact": 0.09853,
-          "expected_return_per_unit": 0.5642,
-          "expected_roi_pct": -43.58
+          "relative_crowd_multiplier": 0.9345,
+          "expected_co_winners_lam": 12.0174,
+          "jackpot_expected_share_100k_mc": 0.0833,
+          "jackpot_expected_share_exact": 0.08321,
+          "relative_jackpot_share_lift_pct": 7.01,
+          "expected_return_per_unit": 0.5171,
+          "absolute_expected_roi_pct": -48.29,
+          "expected_roi_pct": -48.29
         },
         "BOT_USER_HYBRID": {
-          "relative_crowd_multiplier": 0.8881,
-          "expected_co_winners_lam": 11.4205,
-          "jackpot_expected_share_100k_mc": 0.08767,
-          "jackpot_expected_share_exact": 0.08756,
-          "expected_return_per_unit": 0.5305,
-          "expected_roi_pct": -46.95
+          "relative_crowd_multiplier": 0.9526,
+          "expected_co_winners_lam": 12.2496,
+          "jackpot_expected_share_100k_mc": 0.08172,
+          "jackpot_expected_share_exact": 0.08163,
+          "relative_jackpot_share_lift_pct": 4.98,
+          "expected_return_per_unit": 0.5122,
+          "absolute_expected_roi_pct": -48.78,
+          "expected_roi_pct": -48.78
+        }
+      },
+      "semi_synthetic_100k_bootstrap": {
+        "BOT_CROWD_MIMIC": {
+          "relative_crowd_multiplier": 1.0544,
+          "expected_co_winners_lam": 13.5591,
+          "jackpot_expected_share_100k_mc": 0.07368,
+          "jackpot_expected_share_exact": 0.07375,
+          "relative_jackpot_share_lift_pct": -5.16,
+          "expected_return_per_unit": 0.4874,
+          "absolute_expected_roi_pct": -51.26,
+          "expected_roi_pct": -51.26
+        },
+        "BOT_UNIFORM_RANDOM": {
+          "relative_crowd_multiplier": 1.0,
+          "expected_co_winners_lam": 12.8595,
+          "jackpot_expected_share_100k_mc": 0.07772,
+          "jackpot_expected_share_exact": 0.07776,
+          "relative_jackpot_share_lift_pct": 0.0,
+          "expected_return_per_unit": 0.4999,
+          "absolute_expected_roi_pct": -50.01,
+          "expected_roi_pct": -50.01
+        },
+        "BOT_ANTICROWD_EV": {
+          "relative_crowd_multiplier": 0.9345,
+          "expected_co_winners_lam": 12.0174,
+          "jackpot_expected_share_100k_mc": 0.0833,
+          "jackpot_expected_share_exact": 0.08321,
+          "relative_jackpot_share_lift_pct": 7.01,
+          "expected_return_per_unit": 0.5171,
+          "absolute_expected_roi_pct": -48.29,
+          "expected_roi_pct": -48.29
+        },
+        "BOT_USER_HYBRID": {
+          "relative_crowd_multiplier": 0.9526,
+          "expected_co_winners_lam": 12.2496,
+          "jackpot_expected_share_100k_mc": 0.08172,
+          "jackpot_expected_share_exact": 0.08163,
+          "relative_jackpot_share_lift_pct": 4.98,
+          "expected_return_per_unit": 0.5122,
+          "absolute_expected_roi_pct": -48.78,
+          "expected_roi_pct": -48.78
         }
       }
     }
@@ -168,7 +220,7 @@
   "tw_biglotto649": {
     "game_id": "tw_biglotto649",
     "display_name": "Taiwan Big Lotto (大樂透 6/49)",
-    "dev_draws_count": 2209,
+    "dev_draws_count": 2210,
     "eval_window": 40,
     "holdout_vault_opened": false,
     "preset_leaderboard": {
@@ -178,35 +230,35 @@
           "survival_hazard_cutoff_v1",
           "record_proximity_v1"
         ],
-        "mean_delta_bits": -0.055917,
+        "mean_delta_bits": -0.063719,
         "ci95": [
-          -0.096303,
-          -0.013609
+          -0.105062,
+          -0.015933
         ],
-        "mean_brier": 0.107627
+        "mean_brier": 0.107651
       },
       "preset_spatial_and_graph": {
         "active_plugins": [
           "temporal_overlay_potential_v1",
           "cooccurrence_network_v1"
         ],
-        "mean_delta_bits": -0.010734,
+        "mean_delta_bits": -0.015809,
         "ci95": [
-          -0.055702,
-          0.030254
+          -0.054904,
+          0.035019
         ],
-        "mean_brier": 0.10749
+        "mean_brier": 0.107505
       },
       "preset_3x_twist_meta": {
         "active_plugins": [
           "recursive_meta_rank_v1"
         ],
-        "mean_delta_bits": 0.002113,
+        "mean_delta_bits": -0.006496,
         "ci95": [
-          -0.044231,
-          0.045061
+          -0.049765,
+          0.043937
         ],
-        "mean_brier": 0.107451
+        "mean_brier": 0.107477
       },
       "preset_taiwan_specialized": {
         "active_plugins": [
@@ -214,12 +266,12 @@
           "tuopai_cotrigger_v1",
           "taiwan_carry_diag_v1"
         ],
-        "mean_delta_bits": -0.019157,
+        "mean_delta_bits": -0.024964,
         "ci95": [
-          -0.067597,
-          0.034393
+          -0.079115,
+          0.029397
         ],
-        "mean_brier": 0.107514
+        "mean_brier": 0.107532
       },
       "preset_hybrid_all": {
         "active_plugins": [
@@ -229,109 +281,22 @@
           "cooccurrence_network_v1",
           "tech_indicators_v1"
         ],
-        "mean_delta_bits": -0.038196,
+        "mean_delta_bits": -0.046128,
         "ci95": [
-          -0.082087,
-          0.001195
+          -0.085833,
+          0.000316
         ],
-        "mean_brier": 0.107573
+        "mean_brier": 0.107597
       }
     },
     "counterfactual_4bot_roi": {
+      "status": "CROWD_EV_UNAVAILABLE_DEGRADED_METADATA",
       "game_id": "tw_biglotto649",
+      "reason": "tw_biglotto649 lacks empirical sales/multi-tier winner data (sales fill-rate=0%). Synthetic sales fallback blocked per v1.2 P0-01.",
       "budget_tickets_per_draw": 5,
-      "median_sales_tickets_used": 34959540.0,
-      "lam_unif_used": 2.5,
-      "realized_historical_replay": {
-        "BOT_CROWD_MIMIC": {
-          "n_draws": 40,
-          "tickets_played": 200,
-          "total_cost_local": 10000.0,
-          "total_payout_local": 2000.0,
-          "net_balance_local": -8000.0,
-          "realized_roi_pct": -80.0,
-          "mean_crowd_multiplier": 1.1346,
-          "tier_hit_counts": {
-            "普獎": 4,
-            "柒獎": 1
-          }
-        },
-        "BOT_UNIFORM_RANDOM": {
-          "n_draws": 40,
-          "tickets_played": 200,
-          "total_cost_local": 10000.0,
-          "total_payout_local": 1200.0,
-          "net_balance_local": -8800.0,
-          "realized_roi_pct": -88.0,
-          "mean_crowd_multiplier": 1.0031,
-          "tier_hit_counts": {
-            "普獎": 2,
-            "柒獎": 1
-          }
-        },
-        "BOT_ANTICROWD_EV": {
-          "n_draws": 40,
-          "tickets_played": 200,
-          "total_cost_local": 10000.0,
-          "total_payout_local": 4800.0,
-          "net_balance_local": -5200.0,
-          "realized_roi_pct": -52.0,
-          "mean_crowd_multiplier": 0.9238,
-          "tier_hit_counts": {
-            "普獎": 5,
-            "柒獎": 2,
-            "伍獎": 1
-          }
-        },
-        "BOT_USER_HYBRID": {
-          "n_draws": 40,
-          "tickets_played": 200,
-          "total_cost_local": 10000.0,
-          "total_payout_local": 5400.0,
-          "net_balance_local": -4600.0,
-          "realized_roi_pct": -46.0,
-          "mean_crowd_multiplier": 0.9504,
-          "tier_hit_counts": {
-            "柒獎": 4,
-            "普獎": 7,
-            "陸獎": 1
-          }
-        }
-      },
-      "semi_synthetic_100k_bootstrap": {
-        "BOT_CROWD_MIMIC": {
-          "relative_crowd_multiplier": 1.131,
-          "expected_co_winners_lam": 2.8276,
-          "jackpot_expected_share_100k_mc": 0.33189,
-          "jackpot_expected_share_exact": 0.33274,
-          "expected_return_per_unit": 0.5225,
-          "expected_roi_pct": -47.75
-        },
-        "BOT_UNIFORM_RANDOM": {
-          "relative_crowd_multiplier": 1.0,
-          "expected_co_winners_lam": 2.5,
-          "jackpot_expected_share_100k_mc": 0.36655,
-          "jackpot_expected_share_exact": 0.36717,
-          "expected_return_per_unit": 0.5416,
-          "expected_roi_pct": -45.84
-        },
-        "BOT_ANTICROWD_EV": {
-          "relative_crowd_multiplier": 0.9209,
-          "expected_co_winners_lam": 2.3024,
-          "jackpot_expected_share_100k_mc": 0.39119,
-          "jackpot_expected_share_exact": 0.39089,
-          "expected_return_per_unit": 0.5551,
-          "expected_roi_pct": -44.49
-        },
-        "BOT_USER_HYBRID": {
-          "relative_crowd_multiplier": 0.9474,
-          "expected_co_winners_lam": 2.3685,
-          "jackpot_expected_share_100k_mc": 0.38284,
-          "jackpot_expected_share_exact": 0.38268,
-          "expected_return_per_unit": 0.5506,
-          "expected_roi_pct": -44.94
-        }
-      }
+      "realized_historical_replay": null,
+      "tier1_jackpot_split_scenario_100k": null,
+      "semi_synthetic_100k_bootstrap": null
     }
   },
   "tw_superlotto638": {
@@ -407,108 +372,13 @@
       }
     },
     "counterfactual_4bot_roi": {
+      "status": "CROWD_EV_UNAVAILABLE_DEGRADED_METADATA",
       "game_id": "tw_superlotto638",
+      "reason": "tw_superlotto638 lacks empirical sales/multi-tier winner data (sales fill-rate=0%). Synthetic sales fallback blocked per v1.2 P0-01.",
       "budget_tickets_per_draw": 5,
-      "median_sales_tickets_used": 55213620.0,
-      "lam_unif_used": 2.5,
-      "realized_historical_replay": {
-        "BOT_CROWD_MIMIC": {
-          "n_draws": 40,
-          "tickets_played": 200,
-          "total_cost_local": 20000.0,
-          "total_payout_local": 3900.0,
-          "net_balance_local": -16100.0,
-          "realized_roi_pct": -80.5,
-          "mean_crowd_multiplier": 1.0856,
-          "tier_hit_counts": {
-            "普獎": 11,
-            "捌獎": 3,
-            "玖獎": 6,
-            "陸獎": 2
-          }
-        },
-        "BOT_UNIFORM_RANDOM": {
-          "n_draws": 40,
-          "tickets_played": 200,
-          "total_cost_local": 20000.0,
-          "total_payout_local": 4800.0,
-          "net_balance_local": -15200.0,
-          "realized_roi_pct": -76.0,
-          "mean_crowd_multiplier": 1.0064,
-          "tier_hit_counts": {
-            "玖獎": 10,
-            "普獎": 12,
-            "捌獎": 5,
-            "陸獎": 1,
-            "柒獎": 2
-          }
-        },
-        "BOT_ANTICROWD_EV": {
-          "n_draws": 40,
-          "tickets_played": 200,
-          "total_cost_local": 20000.0,
-          "total_payout_local": 2500.0,
-          "net_balance_local": -17500.0,
-          "realized_roi_pct": -87.5,
-          "mean_crowd_multiplier": 0.9233,
-          "tier_hit_counts": {
-            "柒獎": 1,
-            "普獎": 10,
-            "玖獎": 5,
-            "捌獎": 3
-          }
-        },
-        "BOT_USER_HYBRID": {
-          "n_draws": 40,
-          "tickets_played": 200,
-          "total_cost_local": 20000.0,
-          "total_payout_local": 3600.0,
-          "net_balance_local": -16400.0,
-          "realized_roi_pct": -82.0,
-          "mean_crowd_multiplier": 0.9602,
-          "tier_hit_counts": {
-            "普獎": 7,
-            "捌獎": 5,
-            "玖獎": 7,
-            "陸獎": 1,
-            "柒獎": 1
-          }
-        }
-      },
-      "semi_synthetic_100k_bootstrap": {
-        "BOT_CROWD_MIMIC": {
-          "relative_crowd_multiplier": 1.0787,
-          "expected_co_winners_lam": 2.6968,
-          "jackpot_expected_share_100k_mc": 0.34647,
-          "jackpot_expected_share_exact": 0.34581,
-          "expected_return_per_unit": 0.5096,
-          "expected_roi_pct": -49.04
-        },
-        "BOT_UNIFORM_RANDOM": {
-          "relative_crowd_multiplier": 1.0,
-          "expected_co_winners_lam": 2.5,
-          "jackpot_expected_share_100k_mc": 0.36617,
-          "jackpot_expected_share_exact": 0.36717,
-          "expected_return_per_unit": 0.5244,
-          "expected_roi_pct": -47.56
-        },
-        "BOT_ANTICROWD_EV": {
-          "relative_crowd_multiplier": 0.9175,
-          "expected_co_winners_lam": 2.2936,
-          "jackpot_expected_share_100k_mc": 0.39034,
-          "jackpot_expected_share_exact": 0.392,
-          "expected_return_per_unit": 0.5427,
-          "expected_roi_pct": -45.73
-        },
-        "BOT_USER_HYBRID": {
-          "relative_crowd_multiplier": 0.9541,
-          "expected_co_winners_lam": 2.3852,
-          "jackpot_expected_share_100k_mc": 0.38173,
-          "jackpot_expected_share_exact": 0.38065,
-          "expected_return_per_unit": 0.5362,
-          "expected_roi_pct": -46.38
-        }
-      }
+      "realized_historical_replay": null,
+      "tier1_jackpot_split_scenario_100k": null,
+      "semi_synthetic_100k_bootstrap": null
     }
   }
 }

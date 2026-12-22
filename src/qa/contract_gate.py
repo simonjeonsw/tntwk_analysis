@@ -103,6 +103,7 @@ def evaluate_contract_gates(
     # G4: Draw-Order Set Equality (100.0% exact match whenever non-null)
     order_checked = 0
     order_errors: list[dict[str, Any]] = []
+    missing_draw_order: list[dict[str, Any]] = []
     for d in regular:
         if d.main_nums_draw_order is not None:
             order_checked += 1
@@ -115,12 +116,45 @@ def evaluate_contract_gates(
                         "draw_order": list(d.main_nums_draw_order),
                     }
                 )
+        else:
+            missing_draw_order.append(
+                {
+                    "draw_seq": d.draw_seq,
+                    "official_draw_id": d.official_draw_id,
+                    "draw_date": d.draw_date.isoformat(),
+                    "official_main_sorted": list(d.main_nums_sorted),
+                }
+            )
+
+    # Enrich missing KR draw-order entries with exact upstream mismatch diagnostics if raw cache exists
+    if game_spec.game_id == "kr_lotto645" and missing_draw_order:
+        raw_lp = Path("data/raw/kr_lotto645/lottoplay_draw_order.json")
+        if raw_lp.exists():
+            try:
+                lp_cache = json.loads(raw_lp.read_text(encoding="utf-8"))
+                for item in missing_draw_order:
+                    rec = lp_cache.get(str(item["official_draw_id"]))
+                    if rec is None:
+                        item["reason"] = "MISSING_IN_UPSTREAM_CACHE"
+                    else:
+                        up_main = rec.get("order") or rec.get("main_draw_order")
+                        if up_main and sorted(up_main) != item["official_main_sorted"]:
+                            item["reason"] = "REJECTED_UPSTREAM_TYPO_SET_MISMATCH"
+                            item["upstream_draw_order"] = up_main
+                        else:
+                            item["reason"] = "UPSTREAM_EMPTY_OR_UNPARSED"
+            except Exception:
+                pass
+
+    g4_fill_rate = round(order_checked / t_count, 4) if t_count else 0.0
     g4 = {
         "gate": "G4",
         "name": "Draw-Order Set Equality",
         "passed": len(order_errors) == 0,
         "draw_order_non_null_count": order_checked,
-        "draw_order_fill_rate": round(order_checked / t_count, 4) if t_count else 0.0,
+        "draw_order_fill_rate": g4_fill_rate,
+        "missing_draw_order_count": len(missing_draw_order),
+        "missing_draw_order_details": missing_draw_order[:25],
         "mismatch_count": len(order_errors),
         "samples": order_errors[:10],
     }
@@ -176,8 +210,11 @@ def evaluate_contract_gates(
     for d in regular:
         by_era[d.era_regime].append(d)
 
+    # Sort eras chronologically by first draw_seq
+    sorted_eras = sorted(by_era.items(), key=lambda kv: min(r.draw_seq for r in kv[1]))
     era_fill_rates: dict[str, dict[str, Any]] = {}
-    for era_id, rows in by_era.items():
+    latest_era_stats: dict[str, Any] = {}
+    for era_id, rows in sorted_eras:
         n_era = len(rows)
         sales_pct = round(sum(1 for r in rows if r.total_sales_local is not None) / n_era, 4)
         tiers_pct = round(sum(1 for r in rows if tiers_by_seq[r.draw_seq] > 0) / n_era, 4)
@@ -198,10 +235,21 @@ def evaluate_contract_gates(
             "equipment_fill_rate": equip_pct,
             "metadata_status": status,
         }
+        latest_era_stats = era_fill_rates[era_id]
+
+    crowd_ev_ready = bool(
+        latest_era_stats.get("sales_fill_rate", 0.0) >= 0.80
+        and latest_era_stats.get("prize_tiers_fill_rate", 0.0) >= 0.80
+    )
+    equipment_audit_ready = bool(latest_era_stats.get("equipment_fill_rate", 0.0) >= 0.80)
+    draw_order_ready = bool(g4["passed"] and g4_fill_rate >= 0.95)
+
     g7 = {
         "gate": "G7",
         "name": "Metadata Fill-Rate Audit",
-        "passed": True,  # Informational & tagging gate per docs/02 §5
+        "passed": True,  # Informational & capability-tagging gate; readiness split below
+        "crowd_ev_ready": crowd_ev_ready,
+        "equipment_audit_ready": equipment_audit_ready,
         "era_fill_rates": era_fill_rates,
     }
 
@@ -215,7 +263,8 @@ def evaluate_contract_gates(
     }
 
     gates = [g1, g2, g3, g4, g5, g6, g7, g8]
-    all_passed = all(g["passed"] for g in gates)
+    integrity_gates = [g1, g2, g3, g4, g5, g6, g8]
+    data_integrity_pass = all(g["passed"] for g in integrity_gates)
 
     exhaustive_check = None
     if exhaustive_row_count is not None:
@@ -224,22 +273,33 @@ def evaluate_contract_gates(
             "expected_main_combinations": game_spec.main_combinations,
             "exact_match": exhaustive_row_count == game_spec.main_combinations,
         }
-        all_passed = all_passed and exhaustive_check["exact_match"]
+        data_integrity_pass = data_integrity_pass and exhaustive_check["exact_match"]
+
+    readiness = {
+        "data_integrity_pass": data_integrity_pass,
+        "draw_order_ready": draw_order_ready,
+        "crowd_ev_ready": crowd_ev_ready,
+        "equipment_audit_ready": equipment_audit_ready,
+    }
 
     return {
         "game_id": game_spec.game_id,
         "display_name": game_spec.display_name,
-        "all_gates_passed": all_passed,
+        "all_gates_passed": data_integrity_pass,
+        "readiness": readiness,
         "gates": gates,
         "exhaustive_parquet_check": exhaustive_check,
     }
 
 
 def render_qa_markdown(report: dict[str, Any]) -> str:
+    r = report.get("readiness", {})
     lines = [
         f"# Phase 1 Data QA Contract Report — `{report['game_id']}`",
         f"**Game:** {report['display_name']}  ",
-        f"**Overall Status:** `{'PASS' if report['all_gates_passed'] else 'FAIL'}`",
+        f"**Data Integrity (G1–G6, G8):** `{'PASS' if r.get('data_integrity_pass', report['all_gates_passed']) else 'FAIL'}`  ",
+        f"**Purpose-Split Readiness:** `draw_order_ready={r.get('draw_order_ready')}` | "
+        f"`crowd_ev_ready={r.get('crowd_ev_ready')}` | `equipment_audit_ready={r.get('equipment_audit_ready')}`",
         "",
         "## 1. Contract Gate Summary (G1–G8)",
         "| Gate | Name | Status | Key Metrics |",
@@ -255,7 +315,10 @@ def render_qa_markdown(report: dict[str, Any]) -> str:
         elif gate_id == "G3":
             detail = f"domain_errors={g['error_count']}"
         elif gate_id == "G4":
-            detail = f"draw_order={g['draw_order_non_null_count']} ({g['draw_order_fill_rate']*100:.1f}%), mismatches={g['mismatch_count']}"
+            detail = (
+                f"draw_order={g['draw_order_non_null_count']} ({g['draw_order_fill_rate']*100:.1f}%), "
+                f"missing={g.get('missing_draw_order_count', 0)}, mismatches={g['mismatch_count']}"
+            )
         elif gate_id == "G5":
             detail = f"isolated_special={g['isolated_special_event_count']}, leaks={g['contaminated_regular_count']}"
         elif gate_id == "G6":
@@ -283,6 +346,17 @@ def render_qa_markdown(report: dict[str, Any]) -> str:
             f"{stats['draw_order_fill_rate']*100:.1f}% | {stats['equipment_fill_rate']*100:.1f}% | "
             f"`{stats['metadata_status']}` |"
         )
+
+    g4 = next(g for g in report["gates"] if g["gate"] == "G4")
+    if g4.get("missing_draw_order_details"):
+        lines.extend(["", "## 2b. Missing / Rejected Draw-Order Audit Log (G4)"])
+        lines.append("| Draw ID | Date | Official Sorted | Reason | Upstream Draw-Order |")
+        lines.append("| :--- | :---: | :--- | :--- | :--- |")
+        for m in g4["missing_draw_order_details"]:
+            lines.append(
+                f"| `{m['official_draw_id']}` | {m['draw_date']} | `{m['official_main_sorted']}` | "
+                f"`{m.get('reason', 'NULL')}` | `{m.get('upstream_draw_order', '-')}` |"
+            )
 
     if report.get("exhaustive_parquet_check"):
         ec = report["exhaustive_parquet_check"]
@@ -339,11 +413,16 @@ def run_all_qa_gates(
         md_path.write_text(render_qa_markdown(rep), encoding="utf-8")
         summary[game_id] = {
             "all_gates_passed": rep["all_gates_passed"],
+            "data_integrity_pass": rep["readiness"]["data_integrity_pass"],
+            "draw_order_ready": rep["readiness"]["draw_order_ready"],
+            "crowd_ev_ready": rep["readiness"]["crowd_ev_ready"],
+            "equipment_audit_ready": rep["readiness"]["equipment_audit_ready"],
             "json_report": str(json_path),
             "md_report": str(md_path),
         }
         print(
-            f"[contract_gate] {game_id}: {'PASS' if rep['all_gates_passed'] else 'FAIL'} -> {md_path}"
+            f"[contract_gate] {game_id}: integrity={'PASS' if rep['readiness']['data_integrity_pass'] else 'FAIL'} "
+            f"(crowd_ev_ready={rep['readiness']['crowd_ev_ready']}, draw_order_ready={rep['readiness']['draw_order_ready']}) -> {md_path}"
         )
     return summary
 

@@ -179,7 +179,7 @@ def optimize_diversified_portfolio(
                 predicted_crowd_multiplier=round(cm, 4),
                 predicted_lambda_co_winners=round(lam_c, 4),
                 predicted_jackpot_lift_ratio=round(jp_lift, 4),
-                predicted_ev_lift_pct=round((jp_lift - 1.0) * 100.0, 2),
+                relative_jackpot_share_lift_pct=round((jp_lift - 1.0) * 100.0, 2),
                 hybrid_score=round(float(p_mix[idx]), 10),
                 metadata={
                     "num_sum": int(pool["num_sum"][idx]),
@@ -339,3 +339,119 @@ def build_covering_wheel(
         "tickets": [list(t) for t in wheel_tickets],
         "overlap_matrix": ov_m,
     }
+
+
+def build_wheel_portfolio(
+    wheel_cert: dict[str, Any],
+    game: GameSpec,
+    lam_unif: float,
+    effective_pool_size: float | None = None,
+    deconv_gamma: dict[int, float] | None = None,
+    fitted_glm_betas: dict[str, float] | None = None,
+    mean_m_norm: float = 1.0,
+    crowd_model_mode: str = "EMPIRICAL_NB2_GLM_DECONV",
+    zone2_probs: dict[int, float] | None = None,
+    seed: int = 2026122100,
+) -> PortfolioResult:
+    """Convert covering wheel ticket tuples into a full PortfolioResult with calibrated Crowd-EV metadata."""
+    from src.features.grid_projector import get_official_slip_projection
+    from src.truth_core.crowd_ev.poisson_crowd_model import evaluate_empirical_crowd_log_mult
+
+    raw_tickets = [tuple(int(x) for x in tk) for tk in wheel_cert["tickets"]]
+    b = len(raw_tickets)
+    _, _, k = game.pool_bounds("main")
+    proj = get_official_slip_projection(game, "main")
+    b_lo, b_hi = game.cultural_crowd_priors.birthday_range
+    lucky = set(game.cultural_crowd_priors.lucky_numbers)
+    unlucky = set(game.cultural_crowd_priors.unlucky_numbers)
+
+    # Build minimal batch_dict so wheel tickets use the EXACT same Crowd-EV evaluator!
+    cols: dict[str, np.ndarray] = {f"n{i}": np.array([t[i - 1] for t in raw_tickets], dtype=np.uint8) for i in range(1, k + 1)}
+    cols["num_sum"] = np.array([sum(t) for t in raw_tickets], dtype=np.uint16)
+    cols["birthday_count_1_31"] = np.array([sum(1 for x in t if b_lo <= x <= b_hi) for t in raw_tickets], dtype=np.uint8)
+    cols["lucky_count"] = np.array([sum(1 for x in t if x in lucky) for t in raw_tickets], dtype=np.uint8)
+    cols["unlucky_count"] = np.array([sum(1 for x in t if x in unlucky) for t in raw_tickets], dtype=np.uint8)
+    cols["consec_pair_count"] = np.array(
+        [sum(1 for a, c in zip(t[:-1], t[1:]) if c - a == 1) for t in raw_tickets], dtype=np.uint8
+    )
+    cols["same_last_digit_max"] = np.array(
+        [int(np.bincount([x % 10 for x in t], minlength=10).max()) for t in raw_tickets], dtype=np.uint8
+    )
+    max_cols = []
+    for t in raw_tickets:
+        rc = [proj.coords[x] for x in t]
+        rm: dict[int, int] = {}
+        cm: dict[int, int] = {}
+        d1: dict[int, int] = {}
+        d2: dict[int, int] = {}
+        for r_i, c_i in rc:
+            rm[r_i] = rm.get(r_i, 0) + 1
+            cm[c_i] = cm.get(c_i, 0) + 1
+            d1[r_i - c_i] = d1.get(r_i - c_i, 0) + 1
+            d2[r_i + c_i] = d2.get(r_i + c_i, 0) + 1
+        max_cols.append(max(max(rm.values()), max(cm.values()), max(d1.values()), max(d2.values())))
+    cols["slip_max_collinear"] = np.array(max_cols, dtype=np.uint8)
+
+    if crowd_model_mode in ("EMPIRICAL_NB2_GLM_DECONV", "EMPIRICAL_DECONV_ONLY"):
+        log_m = evaluate_empirical_crowd_log_mult(cols, game, deconv_gamma, fitted_glm_betas)
+        mults = np.exp(log_m) / max(1e-9, mean_m_norm)
+    else:
+        mults = np.ones(b, dtype=np.float64)
+
+    rng = make_rng(seed, game.game_id, "wheel_zone2_assign")
+    sec_picks: list[int | None] = [None] * b
+    if game.pools.secondary.enabled and game.pools.secondary.mode == "independent_pool":
+        min_s, max_s, _ = game.pool_bounds("secondary")
+        s_vals = list(range(min_s, max_s + 1))
+        if zone2_probs:
+            p_arr = np.array([max(1e-6, zone2_probs.get(x, 1.0 / len(s_vals))) for x in s_vals])
+            p_arr /= p_arr.sum()
+        else:
+            p_arr = np.full(len(s_vals), 1.0 / len(s_vals))
+        sec_picks = [int(x) for x in rng.choice(s_vals, size=b, replace=(b > len(s_vals)), p=p_arr)]
+
+    tickets: list[Ticket] = []
+    for i, tk in enumerate(raw_tickets):
+        cm_val = float(mults[i])
+        lam_c = lam_unif * cm_val
+        jp_lift = float(jackpot_lift_ratio(lam_c, lam_unif))
+        diffs = {abs(a - c) for a, c in itertools.combinations(tk, 2)}
+        ac_val = len(diffs) - (k - 1)
+        tickets.append(
+            Ticket(
+                ticket_idx=i + 1,
+                main=tk,
+                secondary=sec_picks[i],
+                predicted_crowd_multiplier=round(cm_val, 4),
+                predicted_lambda_co_winners=round(lam_c, 4),
+                predicted_jackpot_lift_ratio=round(jp_lift, 4),
+                relative_jackpot_share_lift_pct=round((jp_lift - 1.0) * 100.0, 2),
+                metadata={
+                    "num_sum": int(sum(tk)),
+                    "ac_value": int(ac_val),
+                    "odd_count": int(sum(1 for x in tk if x % 2 == 1)),
+                    "lz_norm": None,
+                    "source": "COVERING_WHEEL_REPLACE_PORTFOLIO",
+                },
+            )
+        )
+
+    ov_m, td_m, hm_m, jc_m = _pairwise_distance_matrices(raw_tickets)
+    return PortfolioResult(
+        tickets=tickets,
+        effective_pool_size=effective_pool_size,
+        overlap_matrix=ov_m,
+        ticket_distance_matrix=td_m,
+        binary_hamming_matrix=hm_m,
+        jaccard_matrix=jc_m,
+        coverage_certificate=wheel_cert,
+        expected_split_summary={
+            "mean_crowd_multiplier": round(float(np.mean([t.predicted_crowd_multiplier or 1.0 for t in tickets])), 4),
+            "mean_jackpot_lift_ratio": round(float(np.mean([t.predicted_jackpot_lift_ratio or 1.0 for t in tickets])), 4),
+            "lam_unif": round(lam_unif, 4),
+            "crowd_model_mode": crowd_model_mode,
+        },
+        status=StatusFlag.OK,
+        justification_tag=JustificationTag.VARIANCE_SHAPING_ONLY,
+        diagnostics={"wheel_mode": "replace_portfolio", "wheel_spec": wheel_cert["wheel_spec"]},
+    )

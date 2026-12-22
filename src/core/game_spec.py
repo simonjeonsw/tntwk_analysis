@@ -136,6 +136,15 @@ class PrizeTierRuleSpec(BaseModel):
     pari_mutuel_share_pct: Optional[float] = None
 
 
+class DrawCutoffScheduleSpec(BaseModel):
+    """Official sales cutoff timezone & local close time for pre-draw commit validation."""
+
+    timezone: str = "UTC"
+    utc_offset_hours: float = 0.0
+    cutoff_hour: int = Field(default=20, ge=0, le=23)
+    cutoff_minute: int = Field(default=0, ge=0, le=59)
+
+
 class GameSpec(BaseModel):
     """Canonical GameSpec loaded strictly from configs/games/*.yaml."""
 
@@ -157,6 +166,9 @@ class GameSpec(BaseModel):
     draw_weekdays: list[int] = Field(
         default_factory=list,
         description="ISO weekday numbers (0=Mon .. 6=Sun) for regular draws",
+    )
+    draw_cutoff_schedule: DrawCutoffScheduleSpec = Field(
+        default_factory=DrawCutoffScheduleSpec
     )
     metadata: dict[str, Any] = Field(default_factory=dict)
 
@@ -228,6 +240,54 @@ class GameSpec(BaseModel):
                 raise ValueError(f"Secondary pool not enabled for {self.game_id}")
             return (s.min_num, s.max_num, s.pick_count)
         raise ValueError(f"Unsupported zone '{zone}'")
+
+    def next_draw_schedule(
+        self, latest_official_draw_id: str, latest_draw_date: Any
+    ) -> tuple[str, Any, Any]:
+        """Compute exact next (official_draw_id, draw_date_est, draw_cutoff_utc) per GameSpec (BUG-01 fix)."""
+        from datetime import date, datetime, timedelta, timezone
+
+        if isinstance(latest_draw_date, str):
+            last_dt = date.fromisoformat(latest_draw_date)
+        else:
+            last_dt = latest_draw_date
+
+        # Next scheduled weekday strictly after latest_draw_date
+        weekdays = set(self.draw_weekdays) if self.draw_weekdays else {5}
+        next_dt = last_dt + timedelta(days=1)
+        while next_dt.weekday() not in weekdays:
+            next_dt += timedelta(days=1)
+
+        # Compute exact next official_draw_id matching native format
+        raw_id = str(latest_official_draw_id).strip()
+        if self.country_code == "TW" and len(raw_id) >= 6 and raw_id.isdigit():
+            # ROC format: YYYNNN (e.g. 115115 -> ROC 115, draw 115; resets to 001 on new Gregorian year)
+            roc_next = next_dt.year - 1911
+            roc_prev = int(raw_id[:3])
+            seq_len = len(raw_id) - 3
+            if roc_next > roc_prev:
+                next_id = f"{roc_next:03d}{1:0{seq_len}d}"
+            else:
+                prev_num = int(raw_id[3:])
+                next_id = f"{roc_prev:03d}{prev_num + 1:0{seq_len}d}"
+        elif raw_id.isdigit():
+            next_id = str(int(raw_id) + 1)
+        else:
+            next_id = f"{raw_id}_next"
+
+        sched = self.draw_cutoff_schedule
+        local_tz = timezone(timedelta(hours=sched.utc_offset_hours))
+        cutoff_local = datetime(
+            next_dt.year,
+            next_dt.month,
+            next_dt.day,
+            sched.cutoff_hour,
+            sched.cutoff_minute,
+            0,
+            tzinfo=local_tz,
+        )
+        cutoff_utc = cutoff_local.astimezone(timezone.utc)
+        return next_id, next_dt, cutoff_utc
 
 
 def load_game_spec(path: str | Path) -> GameSpec:

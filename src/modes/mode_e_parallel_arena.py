@@ -1,4 +1,4 @@
-"""MODE_E: Parallel Strategy Arena (4-Bot Counterfactual ROI + Placebo Benchmark + Orthogonality) (docs/01 §2)."""
+"""MODE_E: Parallel Strategy Arena (4-Bot Counterfactual ROI + Placebo Benchmark + ParallelRunner) (docs/01 §2, v1.2)."""
 
 from __future__ import annotations
 
@@ -17,10 +17,13 @@ from src.core.canonical_models import (
 )
 from src.core.game_spec import GameSpec
 from src.core.historical_view import HistoricalView
+from src.core.parallel_runner import ParallelRunner
+from src.core.provenance import compute_data_snapshot_sha256, compute_env_hash, get_git_commit_sha
 from src.core.registry import PluginRegistry, register_mode
 from src.core.storage import StorageManager
 from src.generator.commit_ledger import sha256_canonical
 from src.modes.base_mode import BaseExecutionMode
+from src.truth_core.crowd_ev.poisson_crowd_model import fit_tier1_crowd_glm
 from src.truth_core.crowd_ev.popularity_deconv import fit_tier_deconvolution
 from src.truth_core.null_lab.multiple_testing import HoldoutVaultGuard
 
@@ -56,8 +59,18 @@ class ModeEParallelArena(BaseExecutionMode):
         reg.discover()
         vault = HoldoutVaultGuard("configs/holdout_vault.yaml")
         cfg_sha = sha256_canonical(experiment_config.model_dump())
+        git_sha = get_git_commit_sha()
+        data_sha = compute_data_snapshot_sha256(storage.db_path)
+        env_sha = compute_env_hash()
 
         eval_window = int(experiment_config.extra.get("eval_window", 40))
+        allow_synth = bool(
+            experiment_config.allow_synthetic_ev_simulation
+            or experiment_config.extra.get("allow_synthetic_ev_simulation", False)
+        )
+        n_workers = int(experiment_config.extra.get("max_workers", 4))
+        runner = ParallelRunner(max_workers=n_workers, backend="thread")
+
         arena_all: dict[str, Any] = {}
         artifacts: list[ModeRunArtifact] = []
 
@@ -66,7 +79,6 @@ class ModeEParallelArena(BaseExecutionMode):
             all_tiers = storage.load_prize_tiers(game.game_id)
             total_t = len(all_draws)
 
-            # Strictly respect Holdout Vault lock unless explicitly authorized!
             if not experiment_config.allow_holdout_vault:
                 dev_max = vault.dev_cutoff_draw_seq(game.game_id, total_t)
                 vault.assert_dev_only(game.game_id, dev_max, total_t)
@@ -75,23 +87,23 @@ class ModeEParallelArena(BaseExecutionMode):
                 draws = all_draws
 
             eval_cutoffs = [d.draw_seq for d in draws[-eval_window:]]
-            dev_view = HistoricalView(
-                game, draws, cutoff_draw_seq=draws[-1].draw_seq + 1, prize_tiers=all_tiers
-            )
 
-            # Fit point-in-time deconvolution BEFORE eval window so ROI replay has zero leakage
+            # Fit strictly pre-eval deconvolution & leak-free Tier-1 NB2 GLM (BUG-02 & BUG-03 fix)
             pre_eval_view = HistoricalView(
                 game, draws, cutoff_draw_seq=eval_cutoffs[0], prize_tiers=all_tiers
             )
             deconv_gamma = None
+            fitted_glm_betas = None
             if game.capabilities.has_multi_tier_winners:
                 d_res = fit_tier_deconvolution(pre_eval_view, game, tier_rank=5)
-                if d_res.get("status") == "OK":
+                if d_res.get("status") == StatusFlag.OK.value:
                     deconv_gamma = d_res["gamma_by_number"]
+                glm_res = fit_tier1_crowd_glm(pre_eval_view, game, use_strict_oot_deconv=True)
+                if glm_res.get("status") == StatusFlag.OK.value:
+                    fitted_glm_betas = glm_res.get("raw_betas")
 
-            # 1. Strategy Preset Walk-Forward Log-Loss Leaderboard
-            preset_board: dict[str, Any] = {}
-            for pname, pids in ARENA_PRESETS.items():
+            # 1. Strategy Preset Walk-Forward Log-Loss Leaderboard via ParallelRunner (P2-01 wired!)
+            def _eval_one_preset(pids: list[str], task_seed: int) -> dict[str, Any]:
                 ev = evaluate_plugin_ensemble_walk_forward(
                     game=game,
                     draws=draws,
@@ -100,14 +112,21 @@ class ModeEParallelArena(BaseExecutionMode):
                     registry=reg,
                     master_seed=experiment_config.master_seed,
                 )
-                preset_board[pname] = {
+                return {
                     "active_plugins": ev["active_plugins"],
                     "mean_delta_bits": round(ev["mean_delta_bits"], 6),
                     "ci95": [round(x, 6) for x in ev["delta_bits_ci95"]],
                     "mean_brier": round(ev["mean_brier"], 6),
                 }
 
-            # 2. 4-Bot Counterfactual Real-Payout ROI + 100k Semi-Synthetic Split-EV Bootstrap
+            preset_board = runner.map_seeded(
+                _eval_one_preset,
+                list(ARENA_PRESETS.items()),
+                master_seed=experiment_config.master_seed,
+                scope=f"arena_presets_{game.game_id}",
+            )
+
+            # 2. 4-Bot Counterfactual Real-Payout ROI + 100k Tier-1 Jackpot Split Scenario
             tiers_by_seq: dict[int, list[Any]] = defaultdict(list)
             for pt in all_tiers:
                 tiers_by_seq[pt.draw_seq].append(pt)
@@ -118,8 +137,10 @@ class ModeEParallelArena(BaseExecutionMode):
                 prize_tiers_by_seq=tiers_by_seq,
                 budget_tickets_per_draw=experiment_config.budget_tickets,
                 deconv_gamma=deconv_gamma,
+                fitted_glm_betas=fitted_glm_betas,
                 master_seed=experiment_config.master_seed,
                 semi_synthetic_draws=100_000,
+                allow_synthetic_ev_simulation=allow_synth,
             )
 
             game_summary = {
@@ -141,6 +162,9 @@ class ModeEParallelArena(BaseExecutionMode):
                         game_id=game.game_id,
                         master_seed=experiment_config.master_seed,
                         config_sha256=cfg_sha,
+                        data_snapshot_sha256=data_sha,
+                        git_commit_sha=git_sha,
+                        env_hash=env_sha,
                     ),
                     metrics=game_summary,
                     report_markdown_path="data/reports/stage4_arena_report.md",
@@ -162,7 +186,7 @@ class ModeEParallelArena(BaseExecutionMode):
 
 def _render_arena_markdown(arena_all: dict[str, Any]) -> str:
     lines = [
-        "# Stage 4 Parallel Strategy Arena & 4-Bot Counterfactual ROI Report",
+        "# Stage 4 Parallel Strategy Arena & 4-Bot Counterfactual ROI Report (v1.2)",
         "**Holdout Vault Status:** Strictly Locked (`holdout_vault_opened: false`)",
         "",
     ]
@@ -184,22 +208,29 @@ def _render_arena_markdown(arena_all: dict[str, Any]) -> str:
             )
 
         roi = g["counterfactual_4bot_roi"]
+        lines.extend(["", "### 2. 4-Bot Counterfactual Historical Replay & Tier-1 Jackpot Split Scenario (100k MC)"])
+        if roi.get("status") != StatusFlag.OK.value:
+            lines.append(
+                f"> [!WARNING]\n> **`{roi.get('status')}`** — {roi.get('reason')}"
+            )
+            lines.append("")
+            continue
+
         lines.extend(
             [
-                "",
-                "### 2. 4-Bot Counterfactual Historical Replay & 100k Semi-Synthetic Split-EV",
-                f"- Budget: `{roi['budget_tickets_per_draw']}` tickets/draw | Median Sales: `{roi['median_sales_tickets_used']:,.0f}` tickets (`λ_unif={roi['lam_unif_used']}`)",
-                "| Bot | Rel. Crowd Mult ($M$) | Expected $\\lambda$ | 100k MC Jackpot Share | Expected Return/Unit | Expected ROI % | Realized Replay ROI % |",
+                f"- **Data Basis:** `{roi['simulation_label']}` | **Crowd Model:** `{roi['crowd_model_mode']}`",
+                f"- **Budget:** `{roi['budget_tickets_per_draw']}` tickets/draw | Median Sales: `{roi['median_sales_tickets_used']:,.0f}` tickets (`λ_unif={roi['lam_unif_used']}`)",
+                "| Bot | Rel. Crowd Mult ($M$) | Expected $\\lambda$ | 100k MC Jackpot Share | Rel. Jackpot Share Lift | Abs. Expected ROI % | Realized Replay ROI % |",
                 "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
             ]
         )
         for bot in ("BOT_CROWD_MIMIC", "BOT_UNIFORM_RANDOM", "BOT_ANTICROWD_EV", "BOT_USER_HYBRID"):
-            ss = roi["semi_synthetic_100k_bootstrap"][bot]
+            ss = roi["tier1_jackpot_split_scenario_100k"][bot]
             rr = roi["realized_historical_replay"][bot]
             lines.append(
                 f"| **`{bot}`** | `{ss['relative_crowd_multiplier']:.3f}x` | `{ss['expected_co_winners_lam']:.2f}` | "
-                f"`{ss['jackpot_expected_share_100k_mc']:.4f}` | `{ss['expected_return_per_unit']:.4f}` | "
-                f"`{ss['expected_roi_pct']:+.2f}%` | `{rr['realized_roi_pct']:+.2f}%` |"
+                f"`{ss['jackpot_expected_share_100k_mc']:.4f}` | `{ss['relative_jackpot_share_lift_pct']:+.2f}%` | "
+                f"`{ss['absolute_expected_roi_pct']:+.2f}%` | `{rr['realized_roi_pct']:+.2f}%` |"
             )
         lines.append("")
     return "\n".join(lines)

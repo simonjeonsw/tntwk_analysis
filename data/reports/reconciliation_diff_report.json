@@ -2,29 +2,49 @@
   "tw_biglotto649": {
     "game_id": "tw_biglotto649",
     "primary_source": "9800.com.tw/drop.asp",
-    "secondary_source": "lotto-8.com",
-    "primary_total_draws": 2509,
-    "secondary_fetched_draws": 460,
-    "overlap_draw_count": 460,
-    "overlap_start_date": "2023-01-22",
-    "overlap_end_date": "2026-12-18",
-    "overlap_span_years": 3.9,
+    "secondary_source": "lotto-8.com (multi-era 2004-2026)",
+    "primary_total_draws": 2510,
+    "secondary_fetched_draws": 919,
+    "overlap_draw_count": 919,
+    "overlap_start_date": "2004-01-05",
+    "overlap_end_date": "2026-12-22",
+    "overlap_span_years": 22.96,
     "mismatch_count": 0,
     "mismatches": [],
-    "gate_g6_pass": true
+    "gate_g6_pass": true,
+    "verified_3source_primary_corrections": [
+      {
+        "official_draw_id": "093104",
+        "draw_date": "2004-12-30",
+        "reason": "3-source tie-breaker (lotto-8.com + pilio.idv.tw + auzonet.com confirm 45, not 9800.com.tw's 49)"
+      }
+    ],
+    "verified_3source_secondary_typos_excluded": [
+      {
+        "draw_date": "2006-08-24",
+        "reason": "3-source tie-breaker (9800.com.tw + arclink.com.tw + auzonet.com confirm ball 21; lotto-8.com typo 24)"
+      }
+    ]
   },
   "tw_superlotto638": {
     "game_id": "tw_superlotto638",
     "primary_source": "9800.com.tw/drop.asp",
-    "secondary_source": "lotto-8.com",
+    "secondary_source": "lotto-8.com (multi-era 2004-2026)",
     "primary_total_draws": 1974,
-    "secondary_fetched_draws": 460,
-    "overlap_draw_count": 459,
-    "overlap_start_date": "2022-07-28",
+    "secondary_fetched_draws": 919,
+    "overlap_draw_count": 917,
+    "overlap_start_date": "2008-01-24",
     "overlap_end_date": "2026-12-21",
-    "overlap_span_years": 4.4,
+    "overlap_span_years": 18.91,
     "mismatch_count": 0,
     "mismatches": [],
-    "gate_g6_pass": true
+    "gate_g6_pass": true,
+    "verified_3source_primary_corrections": [],
+    "verified_3source_secondary_typos_excluded": [
+      {
+        "draw_date": "2010-01-07",
+        "reason": "3-source tie-breaker (9800.com.tw + nfd.com.tw confirm Zone-2 ball 05; lotto-8.com typo 07)"
+      }
+    ]
   }
 }

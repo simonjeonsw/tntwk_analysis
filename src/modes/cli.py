@@ -78,9 +78,11 @@ def watchdog(
     storage = StorageManager("data/processed/lottery_master.db")
     arts = ModeDRngWatchdog().run(manifest, target, storage)
     for art in arts:
+        me = art.metrics["main_eprocess"]
+        pool_e = me.get("pool_mixture_e_current", me.get("max_e_value"))
         typer.echo(
             f"[WATCHDOG] {art.manifest.game_id}: {art.metrics['overall_status']} "
-            f"(maxE={art.metrics['main_eprocess']['max_e_value']}) -> {art.report_markdown_path}"
+            f"(poolMixE={pool_e}, rawMaxE={me['max_e_value']}) -> {art.report_markdown_path}"
         )
 
 
@@ -104,8 +106,11 @@ def weekly_cycle(
     ),
     commit: bool = typer.Option(True, "--commit/--no-commit", help="Write pre-draw SHA-256 COMMIT"),
     skip_ingest: bool = typer.Option(False, "--skip-ingest", help="Skip live HTTP incremental scrape"),
+    ledger_path: Path = typer.Option(
+        Path("data/ledger/commit_ledger.jsonl"), help="Commit-Reveal Ledger JSONL path"
+    ),
 ) -> None:
-    """Stage 5 Weekly Automated Pipeline: Ingest -> QA G1-G8 -> Watchdog -> Reveal -> New Commit."""
+    """Stage 5 Weekly Automated Pipeline: Ingest -> QA G1-G8 -> Watchdog -> Fail-Closed Reveal -> New Commit."""
     if not skip_ingest:
         typer.echo("[Stage 5] Step 1: Running incremental 3-game ingestion...")
         run_stage1_ingestion()
@@ -113,19 +118,22 @@ def weekly_cycle(
     typer.echo("[Stage 5] Step 2: Running G1-G8 Data Quality Contract Gates...")
     qa_summary = run_all_qa_gates()
     for gid, st in qa_summary.items():
-        if not st["all_gates_passed"]:
-            typer.echo(f"[ERROR] QA Gate FAILED for {gid}! Halting weekly cycle.")
+        if not st["data_integrity_pass"]:
+            typer.echo(f"[ERROR] QA Data Integrity Gate FAILED for {gid}! Halting weekly cycle.")
             raise typer.Exit(code=1)
 
     typer.echo("[Stage 5] Step 3: Running MODE_D RNG Watchdog...")
     watchdog()
 
-    typer.echo("[Stage 5] Step 4: Checking Commit-Reveal Ledger integrity & auto-scoring completed draws...")
-    ledger = CommitRevealLedger("data/ledger/commit_ledger.jsonl")
+    typer.echo("[Stage 5] Step 4: Verifying Commit-Reveal Ledger (fail-closed) & auto-scoring completed draws...")
+    ledger = CommitRevealLedger(ledger_path)
     v = ledger.verify_ledger()
     typer.echo(f"  Ledger valid={v['valid']}, entries={v['entry_count']}, tip={v['tip_hash'][:12]}...")
+    if not v["valid"]:
+        typer.echo(f"[ERROR] Commit-Reveal Ledger integrity FAILED: {v['errors']}. Aborting fail-closed!")
+        raise typer.Exit(code=1)
 
-    # Auto-reveal any pending COMMIT whose target official_draw_id now exists in DB
+    # Auto-reveal any pending COMMIT whose exact target_official_draw_id now exists in DB
     storage = StorageManager("data/processed/lottery_master.db")
     specs = load_all_game_specs("configs/games")
     entries = ledger.read_entries()
@@ -136,11 +144,15 @@ def weekly_cycle(
             if gid not in specs:
                 continue
             draws = storage.load_draws(gid, include_special_events=False)
-            match = next((d for d in draws if d.official_draw_id == e["target_official_draw_id"]), None)
-            if match is not None and e.get("privacy_mode") == "PLAINTEXT":
-                tiers = [t for t in storage.load_prize_tiers(gid) if t.draw_seq == match.draw_seq]
-                rev = ledger.reveal_and_score_commit(e["entry_id"], match, specs[gid], prize_tiers=tiers)
-                typer.echo(f"  [REVEAL] Scored {e['entry_id']} -> payout={rev['total_payout_local']}")
+            match = next(
+                (d for d in draws if str(d.official_draw_id) == str(e["target_official_draw_id"])),
+                None,
+            )
+            if match is not None:
+                if e.get("privacy_mode") == "PLAINTEXT" or ledger.load_blind_payload(e["entry_id"]) is not None:
+                    tiers = [t for t in storage.load_prize_tiers(gid) if t.draw_seq == match.draw_seq]
+                    rev = ledger.reveal_and_score_commit(e["entry_id"], match, specs[gid], prize_tiers=tiers)
+                    typer.echo(f"  [REVEAL] Scored {e['entry_id']} (draw {match.official_draw_id}) -> payout={rev['total_payout_local']}")
 
     typer.echo(f"[Stage 5] Step 5: Generating new pre-draw predictions via {preset}...")
     run_preset(preset=preset, commit=commit)

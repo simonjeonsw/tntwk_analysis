@@ -1,33 +1,33 @@
-# Stage 3 Core 2 Plugin Benchmark & Orthogonality Report (All 3 Games)
+# Stage 3 Core 2 Plugin Benchmark & Orthogonality Report (All 3 Games, v1.2)
 **Holdout Vault Status:** Strictly Locked (`holdout_vault_opened: false` — evaluated on Dev spans only)
 
 ## Game: `kr_lotto645` (South Korea Lotto 6/45 (로또 6/45))
-- Dev Span: `1..1055` | Walk-Forward Window: `60` draws | Placebo Streams: `B=50`
+- Dev Span: `1..1055` | Walk-Forward Window: `60` draws | Target-Rand Placebo: `B=1000` | End-to-End Placebo: `B_e2e=10`
 
-### 1. Per-Plugin Walk-Forward Log-Loss $\Delta\text{Bits}$ vs. Placebo
-| Plugin ID | Status | Mean $\Delta\text{Bits}$ | 95% CI | $p_{\text{placebo}}$ | FDR-$q$ |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `freq_rolling_v1` | `OK` | `-0.017082` | `[-0.05097, +0.01741]` | `0.6863` | `0.7813` |
-| `streak_transition_v1` | `OK` | `-0.014216` | `[-0.05176, +0.02105]` | `0.7059` | `0.7813` |
-| `survival_hazard_cutoff_v1` | `OK` | `-0.015964` | `[-0.05732, +0.02492]` | `0.6863` | `0.7813` |
-| `record_proximity_v1` | `OK` | `+0.012262` | `[-0.02273, +0.04349]` | `0.0980` | `0.6860` |
-| `calendar_resonance_v1` | `OK` | `-0.026098` | `[-0.06433, +0.01396]` | `0.7843` | `0.7843` |
-| `temporal_overlay_potential_v1` | `OK` | `-0.006022` | `[-0.04734, +0.02804]` | `0.3137` | `0.7320` |
-| `cooccurrence_network_v1` | `OK` | `-0.010658` | `[-0.04775, +0.02896]` | `0.4314` | `0.7813` |
-| `tw_draw_order_v1` | `OK` | `+0.007058` | `[-0.03097, +0.04688]` | `0.1961` | `0.6864` |
-| `tuopai_cotrigger_v1` | `OK` | `-0.002610` | `[-0.04341, +0.03977]` | `0.2941` | `0.7320` |
-| `banlu_miner_v1` | `OK` | `-0.029367` | `[-0.06138, +0.00767]` | `0.7255` | `0.7813` |
-| `taiwan_carry_diag_v1` | `OK` | `-0.014840` | `[-0.05764, +0.01794]` | `0.6471` | `0.7813` |
-| `bonus_spillover_v1` | `OK` | `-0.021332` | `[-0.06767, +0.01983]` | `0.5294` | `0.7813` |
-| `tech_indicators_v1` | `OK` | `+0.005568` | `[-0.02854, +0.03275]` | `0.1765` | `0.6864` |
-| `recursive_meta_rank_v1` | `OK` | `+0.037159` | `[-0.00154, +0.07253]` | `0.0196` | `0.2744` |
+### 1. Per-Plugin Walk-Forward Log-Loss $\Delta\text{Bits}$ vs. Placebo (Per-Game & Global 3-Game FDR)
+| Plugin ID | Status | Mean $\Delta\text{Bits}$ | 95% CI | $p_{\text{plac}}$ | $p_{\text{E2E}}$ | Game FDR-$q$ | Global FDR-$q$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `freq_rolling_v1` | `OK` | `-0.017082` | `[-0.05097, +0.01741]` | `0.6224` | `0.8182` | `0.7852` | `0.9371` |
+| `streak_transition_v1` | `OK` | `-0.014216` | `[-0.05176, +0.02105]` | `0.5744` | `0.4545` | `0.7852` | `0.9371` |
+| `survival_hazard_cutoff_v1` | `OK` | `-0.015964` | `[-0.05732, +0.02492]` | `0.6414` | `0.5455` | `0.7852` | `0.9371` |
+| `record_proximity_v1` | `OK` | `+0.012262` | `[-0.02273, +0.04349]` | `0.1419` | `0.3636` | `0.7852` | `0.9371` |
+| `calendar_resonance_v1` | `OK` | `-0.026098` | `[-0.06433, +0.01396]` | `0.7662` | `0.6364` | `0.7852` | `0.9371` |
+| `temporal_overlay_potential_v1` | `OK` | `-0.006022` | `[-0.04734, +0.02804]` | `0.4306` | `0.7273` | `0.7852` | `0.9371` |
+| `cooccurrence_network_v1` | `OK` | `-0.010658` | `[-0.04775, +0.02896]` | `0.5005` | `0.6364` | `0.7852` | `0.9371` |
+| `tw_draw_order_v1` | `OK` | `+0.007058` | `[-0.03097, +0.04688]` | `0.2058` | `0.3636` | `0.7852` | `0.9371` |
+| `tuopai_cotrigger_v1` | `OK` | `-0.002610` | `[-0.04341, +0.03977]` | `0.3726` | `0.6364` | `0.7852` | `0.9371` |
+| `banlu_miner_v1` | `OK` | `-0.029367` | `[-0.06138, +0.00767]` | `0.7852` | `0.7273` | `0.7852` | `0.9371` |
+| `taiwan_carry_diag_v1` | `OK` | `-0.014840` | `[-0.05764, +0.01794]` | `0.6294` | `0.4545` | `0.7852` | `0.9371` |
+| `bonus_spillover_v1` | `OK` | `-0.021332` | `[-0.06767, +0.01983]` | `0.7313` | `0.5455` | `0.7852` | `0.9371` |
+| `tech_indicators_v1` | `OK` | `+0.005568` | `[-0.02854, +0.03275]` | `0.2338` | `0.5455` | `0.7852` | `0.9371` |
+| `recursive_meta_rank_v1` | `OK` | `+0.037159` | `[-0.00154, +0.07253]` | `0.0210` | — | `0.2940` | `0.8610` |
 
 ### 2. Unified Panel Logistic Gatekeeper & ML Permuted-Null Guard
 - **Purged OOS Mean $\Delta\text{Bits}$:** `-0.020528` (95% CI `[-0.043803, 0.003226]`, `n=585` draws) -> **`NO_PREDICTIVE_LIFT_VS_UNIFORM`**
 - **ML Permuted-Null Guard (`R=15`):** Features above Q95 noise = `['current_gap']` (remaining stamped `NOISE_IMPORTANCE`)
 
 ### 3. Recursive Meta-Rank ("3x Twist") & ADR-003 Level-1 Slot Diagnostic
-- **Kendall's $\tau$ Stability by Level:** `{'1': 0.975, '2': 0.187, '3': 0.1336}`
+- **Kendall's $\tau$ Stability by Level:** `{1: 0.975, 2: 0.187, 3: 0.1336}`
 - **Level-1 Slot Uniformity:** Chi2 `p=0.7404866694161212`, Perm `p=0.6291390728476821` -> **`LEVEL1_NOISE_WARNING (p_perm > 0.05)`**
 
 ### 4. Record-Proximity Episode Bounce Audit (Deduplicated, Right-Censored Excluded)
@@ -66,33 +66,33 @@
 | `complexity_entropy_band` | `98.02%` | `70.23%` | `5,720,466` | `USER_PREFERENCE_FILTER` |
 
 ## Game: `tw_biglotto649` (Taiwan Big Lotto (大樂透 6/49))
-- Dev Span: `1..2209` | Walk-Forward Window: `60` draws | Placebo Streams: `B=50`
+- Dev Span: `1..2210` | Walk-Forward Window: `60` draws | Target-Rand Placebo: `B=1000` | End-to-End Placebo: `B_e2e=10`
 
-### 1. Per-Plugin Walk-Forward Log-Loss $\Delta\text{Bits}$ vs. Placebo
-| Plugin ID | Status | Mean $\Delta\text{Bits}$ | 95% CI | $p_{\text{placebo}}$ | FDR-$q$ |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `freq_rolling_v1` | `OK` | `-0.009388` | `[-0.04767, +0.03854]` | `0.4118` | `1.0000` |
-| `streak_transition_v1` | `OK` | `-0.013290` | `[-0.05690, +0.03665]` | `0.5686` | `1.0000` |
-| `survival_hazard_cutoff_v1` | `OK` | `-0.029022` | `[-0.06991, +0.01353]` | `0.8039` | `1.0000` |
-| `record_proximity_v1` | `OK` | `-0.041057` | `[-0.08462, -0.00122]` | `1.0000` | `1.0000` |
-| `calendar_resonance_v1` | `OK` | `-0.020652` | `[-0.05723, +0.01449]` | `0.7059` | `1.0000` |
-| `temporal_overlay_potential_v1` | `OK` | `-0.006130` | `[-0.04268, +0.02077]` | `0.4706` | `1.0000` |
-| `cooccurrence_network_v1` | `OK` | `-0.039583` | `[-0.07660, -0.00605]` | `0.9804` | `1.0000` |
-| `tw_draw_order_v1` | `OK` | `+0.007664` | `[-0.02818, +0.05099]` | `0.2745` | `1.0000` |
-| `tuopai_cotrigger_v1` | `OK` | `-0.033035` | `[-0.07163, +0.00774]` | `0.9020` | `1.0000` |
-| `banlu_miner_v1` | `OK` | `-0.016347` | `[-0.05376, +0.03203]` | `0.6078` | `1.0000` |
-| `taiwan_carry_diag_v1` | `OK` | `-0.024465` | `[-0.06134, +0.01763]` | `0.5882` | `1.0000` |
-| `bonus_spillover_v1` | `OK` | `-0.043033` | `[-0.07698, -0.00035]` | `0.9216` | `1.0000` |
-| `tech_indicators_v1` | `OK` | `-0.050807` | `[-0.09736, -0.01463]` | `0.9804` | `1.0000` |
-| `recursive_meta_rank_v1` | `OK` | `-0.023805` | `[-0.05914, +0.01843]` | `0.8235` | `1.0000` |
+### 1. Per-Plugin Walk-Forward Log-Loss $\Delta\text{Bits}$ vs. Placebo (Per-Game & Global 3-Game FDR)
+| Plugin ID | Status | Mean $\Delta\text{Bits}$ | 95% CI | $p_{\text{plac}}$ | $p_{\text{E2E}}$ | Game FDR-$q$ | Global FDR-$q$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `freq_rolling_v1` | `OK` | `-0.011149` | `[-0.05752, +0.02943]` | `0.5265` | `0.5455` | `0.9371` | `0.9371` |
+| `streak_transition_v1` | `OK` | `-0.019517` | `[-0.05458, +0.02682]` | `0.6593` | `0.7273` | `0.9371` | `0.9371` |
+| `survival_hazard_cutoff_v1` | `OK` | `-0.029480` | `[-0.07177, +0.01201]` | `0.8072` | `0.5455` | `0.9371` | `0.9371` |
+| `record_proximity_v1` | `OK` | `-0.038074` | `[-0.06901, -0.00537]` | `0.9011` | `0.8182` | `0.9371` | `0.9371` |
+| `calendar_resonance_v1` | `OK` | `-0.021873` | `[-0.06061, +0.02075]` | `0.7173` | `0.8182` | `0.9371` | `0.9371` |
+| `temporal_overlay_potential_v1` | `OK` | `-0.005157` | `[-0.03496, +0.03211]` | `0.3896` | `0.3636` | `0.9371` | `0.9371` |
+| `cooccurrence_network_v1` | `OK` | `-0.041923` | `[-0.07662, -0.00215]` | `0.9251` | `0.9091` | `0.9371` | `0.9371` |
+| `tw_draw_order_v1` | `OK` | `-0.000782` | `[-0.04627, +0.03779]` | `0.3427` | `0.3636` | `0.9371` | `0.9371` |
+| `tuopai_cotrigger_v1` | `OK` | `-0.038541` | `[-0.07865, +0.00396]` | `0.8931` | `0.8182` | `0.9371` | `0.9371` |
+| `banlu_miner_v1` | `OK` | `-0.016244` | `[-0.05611, +0.02489]` | `0.5994` | `0.3636` | `0.9371` | `0.9371` |
+| `taiwan_carry_diag_v1` | `OK` | `-0.030432` | `[-0.06180, +0.01085]` | `0.8432` | `0.6364` | `0.9371` | `0.9371` |
+| `bonus_spillover_v1` | `OK` | `-0.036935` | `[-0.07395, -0.00099]` | `0.8991` | `0.7273` | `0.9371` | `0.9371` |
+| `tech_indicators_v1` | `OK` | `-0.042609` | `[-0.07927, -0.00745]` | `0.9371` | `0.6364` | `0.9371` | `0.9371` |
+| `recursive_meta_rank_v1` | `OK` | `-0.022205` | `[-0.05822, +0.00934]` | `0.7273` | — | `0.9371` | `0.9371` |
 
 ### 2. Unified Panel Logistic Gatekeeper & ML Permuted-Null Guard
-- **Purged OOS Mean $\Delta\text{Bits}$:** `-0.003344` (95% CI `[-0.009973, 0.002081]`, `n=1335` draws) -> **`NO_PREDICTIVE_LIFT_VS_UNIFORM`**
-- **ML Permuted-Null Guard (`R=15`):** Features above Q95 noise = `[]` (remaining stamped `NOISE_IMPORTANCE`)
+- **Purged OOS Mean $\Delta\text{Bits}$:** `-0.003328` (95% CI `[-0.009887, 0.002105]`, `n=1335` draws) -> **`NO_PREDICTIVE_LIFT_VS_UNIFORM`**
+- **ML Permuted-Null Guard (`R=15`):** Features above Q95 noise = `['current_streak', 'calendar_day_match']` (remaining stamped `NOISE_IMPORTANCE`)
 
 ### 3. Recursive Meta-Rank ("3x Twist") & ADR-003 Level-1 Slot Diagnostic
-- **Kendall's $\tau$ Stability by Level:** `{'1': 0.9507, '2': 0.5524, '3': -0.0113}`
-- **Level-1 Slot Uniformity:** Chi2 `p=0.5407691457567446`, Perm `p=0.37748344370860926` -> **`LEVEL1_NOISE_WARNING (p_perm > 0.05)`**
+- **Kendall's $\tau$ Stability by Level:** `{1: 0.9621, 2: 0.297, 3: -0.0984}`
+- **Level-1 Slot Uniformity:** Chi2 `p=0.540043447693479`, Perm `p=0.4370860927152318` -> **`LEVEL1_NOISE_WARNING (p_perm > 0.05)`**
 
 ### 4. Record-Proximity Episode Bounce Audit (Deduplicated, Right-Censored Excluded)
 | Band | Resolved Ep. | Right-Censored | Obs Bounce | Geom Null | $z$ | $p$ |
@@ -104,18 +104,18 @@
 ### 5. Calendar & Lunar Exposure-Normalized Lift
 | Rule | Exposures | Hits | Lift | $p$ |
 | :--- | :---: | :---: | :---: | :---: |
-| `gregorian_month` | `2209` | `294` | `1.087x` | `0.1272` |
-| `gregorian_day` | `2209` | `293` | `1.083x` | `0.1442` |
-| `year_2digit` | `2209` | `263` | `0.972x` | `0.6496` |
-| `month_plus_day` | `2209` | `269` | `0.995x` | `0.9483` |
-| `abs_month_minus_day` | `2130` | `269` | `1.031x` | `0.5743` |
-| `iso_week` | `2081` | `256` | `1.005x` | `0.9201` |
-| `lunar_month` | `2209` | `252` | `0.932x` | `0.2426` |
-| `lunar_day` | `2209` | `260` | `0.961x` | `0.5163` |
+| `gregorian_month` | `2210` | `294` | `1.086x` | `0.1354` |
+| `gregorian_day` | `2210` | `293` | `1.083x` | `0.1533` |
+| `year_2digit` | `2210` | `263` | `0.972x` | `0.6496` |
+| `month_plus_day` | `2210` | `269` | `0.994x` | `0.9483` |
+| `abs_month_minus_day` | `2131` | `269` | `1.031x` | `0.5970` |
+| `iso_week` | `2082` | `256` | `1.004x` | `0.9467` |
+| `lunar_month` | `2210` | `252` | `0.931x` | `0.2427` |
+| `lunar_day` | `2210` | `261` | `0.965x` | `0.5592` |
 
 ### 6. Strategy Orthogonality & Exact Exhaustive Filter Waterfall
-- **PCA Effective Rank ($r_{\text{eff}}$):** **`10.277`** out of `14` active plugins (redundancy ratio `1.362x`, collinear `|r|>0.70` warnings: `2`)
-- **Exhaustive Universe Filter Survival:** `9,994,869` / `13,983,816` (**`71.47%`**)
+- **PCA Effective Rank ($r_{\text{eff}}$):** **`10.271`** out of `14` active plugins (redundancy ratio `1.363x`, collinear `|r|>0.70` warnings: `2`)
+- **Exhaustive Universe Filter Survival:** `9,994,618` / `13,983,816` (**`71.47%`**)
 | Filter | Individual Pass % | Cumulative Pass % | Remaining Combos | Tag |
 | :--- | :---: | :---: | :---: | :--- |
 | `generalized_ap_filter` | `93.59%` | `93.59%` | `13,087,983` | `CROWD_AVOIDANCE_EV` |
@@ -126,36 +126,36 @@
 | `decade_section_cap` | `94.52%` | `82.83%` | `11,582,309` | `USER_PREFERENCE_FILTER` |
 | `same_last_digit_cap` | `90.78%` | `75.16%` | `10,510,269` | `CROWD_AVOIDANCE_EV` |
 | `number_theory_caps` | `98.49%` | `74.47%` | `10,413,308` | `USER_PREFERENCE_FILTER` |
-| `historical_match_exclude` | `95.99%` | `71.47%` | `9,994,869` | `CROWD_AVOIDANCE_EV` |
-| `complexity_entropy_band` | `98.47%` | `71.47%` | `9,994,869` | `USER_PREFERENCE_FILTER` |
+| `historical_match_exclude` | `95.99%` | `71.47%` | `9,994,618` | `CROWD_AVOIDANCE_EV` |
+| `complexity_entropy_band` | `98.47%` | `71.47%` | `9,994,618` | `USER_PREFERENCE_FILTER` |
 
 ## Game: `tw_superlotto638` (Taiwan Super Lotto (威力彩 6/38 + 1/8))
-- Dev Span: `1..1674` | Walk-Forward Window: `60` draws | Placebo Streams: `B=50`
+- Dev Span: `1..1674` | Walk-Forward Window: `60` draws | Target-Rand Placebo: `B=1000` | End-to-End Placebo: `B_e2e=10`
 
-### 1. Per-Plugin Walk-Forward Log-Loss $\Delta\text{Bits}$ vs. Placebo
-| Plugin ID | Status | Mean $\Delta\text{Bits}$ | 95% CI | $p_{\text{placebo}}$ | FDR-$q$ |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `freq_rolling_v1` | `OK` | `-0.003089` | `[-0.05424, +0.04508]` | `0.4314` | `0.5562` |
-| `streak_transition_v1` | `OK` | `+0.004825` | `[-0.02654, +0.05088]` | `0.1961` | `0.5416` |
-| `survival_hazard_cutoff_v1` | `OK` | `+0.004322` | `[-0.03678, +0.04494]` | `0.2745` | `0.5416` |
-| `record_proximity_v1` | `OK` | `-0.007358` | `[-0.04838, +0.04092]` | `0.4510` | `0.5562` |
-| `calendar_resonance_v1` | `OK` | `+0.020184` | `[-0.02670, +0.06450]` | `0.0196` | `0.2548` |
-| `temporal_overlay_potential_v1` | `OK` | `+0.003369` | `[-0.02805, +0.04130]` | `0.2941` | `0.5416` |
-| `cooccurrence_network_v1` | `OK` | `-0.002416` | `[-0.04917, +0.03991]` | `0.2941` | `0.5416` |
-| `tw_draw_order_v1` | `OK` | `+0.004193` | `[-0.02597, +0.04657]` | `0.3333` | `0.5416` |
-| `tuopai_cotrigger_v1` | `OK` | `-0.011870` | `[-0.06096, +0.03116]` | `0.4706` | `0.5562` |
-| `banlu_miner_v1` | `OK` | `+0.007020` | `[-0.03536, +0.04583]` | `0.2157` | `0.5416` |
-| `taiwan_carry_diag_v1` | `OK` | `-0.023712` | `[-0.05615, +0.01755]` | `0.7255` | `0.7255` |
-| `bonus_spillover_v1` | `SKIPPED_CAPABILITY` | — | — | — | — |
-| `tech_indicators_v1` | `OK` | `-0.016302` | `[-0.05376, +0.03128]` | `0.5686` | `0.6160` |
-| `recursive_meta_rank_v1` | `OK` | `+0.014445` | `[-0.02337, +0.04749]` | `0.1765` | `0.5416` |
+### 1. Per-Plugin Walk-Forward Log-Loss $\Delta\text{Bits}$ vs. Placebo (Per-Game & Global 3-Game FDR)
+| Plugin ID | Status | Mean $\Delta\text{Bits}$ | 95% CI | $p_{\text{plac}}$ | $p_{\text{E2E}}$ | Game FDR-$q$ | Global FDR-$q$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `freq_rolling_v1` | `OK` | `-0.003089` | `[-0.05424, +0.04508]` | `0.3886` | `0.3636` | `0.5613` | `0.9371` |
+| `streak_transition_v1` | `OK` | `+0.004825` | `[-0.02654, +0.05088]` | `0.2577` | `0.5455` | `0.5343` | `0.9371` |
+| `survival_hazard_cutoff_v1` | `OK` | `+0.004322` | `[-0.03678, +0.04494]` | `0.2877` | `0.5455` | `0.5343` | `0.9371` |
+| `record_proximity_v1` | `OK` | `-0.007358` | `[-0.04838, +0.04092]` | `0.4665` | `0.3636` | `0.6065` | `0.9371` |
+| `calendar_resonance_v1` | `OK` | `+0.020184` | `[-0.02670, +0.06450]` | `0.0699` | `0.3636` | `0.5343` | `0.9371` |
+| `temporal_overlay_potential_v1` | `OK` | `+0.003369` | `[-0.02805, +0.04130]` | `0.2877` | `0.2727` | `0.5343` | `0.9371` |
+| `cooccurrence_network_v1` | `OK` | `-0.002416` | `[-0.04917, +0.03991]` | `0.3836` | `0.5455` | `0.5613` | `0.9371` |
+| `tw_draw_order_v1` | `OK` | `+0.004193` | `[-0.02597, +0.04657]` | `0.2557` | `0.3636` | `0.5343` | `0.9371` |
+| `tuopai_cotrigger_v1` | `OK` | `-0.011870` | `[-0.06096, +0.03116]` | `0.5574` | `0.5455` | `0.6587` | `0.9371` |
+| `banlu_miner_v1` | `OK` | `+0.007020` | `[-0.03536, +0.04583]` | `0.2028` | `0.1818` | `0.5343` | `0.9371` |
+| `taiwan_carry_diag_v1` | `OK` | `-0.023712` | `[-0.05615, +0.01755]` | `0.7592` | `0.8182` | `0.7592` | `0.9371` |
+| `bonus_spillover_v1` | `SKIPPED_CAPABILITY` | — | — | — | — | — | — |
+| `tech_indicators_v1` | `OK` | `-0.016302` | `[-0.05376, +0.03128]` | `0.6444` | `0.7273` | `0.6981` | `0.9371` |
+| `recursive_meta_rank_v1` | `OK` | `+0.014445` | `[-0.02337, +0.04749]` | `0.1369` | — | `0.5343` | `0.9371` |
 
 ### 2. Unified Panel Logistic Gatekeeper & ML Permuted-Null Guard
 - **Purged OOS Mean $\Delta\text{Bits}$:** `-0.007365` (95% CI `[-0.014439, -0.000831]`, `n=987` draws) -> **`NO_PREDICTIVE_LIFT_VS_UNIFORM`**
 - **ML Permuted-Null Guard (`R=15`):** Features above Q95 noise = `[]` (remaining stamped `NOISE_IMPORTANCE`)
 
 ### 3. Recursive Meta-Rank ("3x Twist") & ADR-003 Level-1 Slot Diagnostic
-- **Kendall's $\tau$ Stability by Level:** `{'1': 0.9461, '2': 0.4191, '3': 0.2527}`
+- **Kendall's $\tau$ Stability by Level:** `{1: 0.9461, 2: 0.4191, 3: 0.2527}`
 - **Level-1 Slot Uniformity:** Chi2 `p=0.19020942557021836`, Perm `p=0.1390728476821192` -> **`LEVEL1_NOISE_WARNING (p_perm > 0.05)`**
 
 ### 4. Record-Proximity Episode Bounce Audit (Deduplicated, Right-Censored Excluded)

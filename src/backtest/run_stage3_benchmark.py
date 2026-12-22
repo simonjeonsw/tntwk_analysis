@@ -1,7 +1,8 @@
-"""Stage 3 Core 2 Plugin Benchmark across all 3 games (strictly excluding Holdout Vault!)."""
+"""Stage 3 Core 2 Plugin Benchmark across all 3 games (strictly excluding Holdout Vault, v1.2 hardened)."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import time
 from pathlib import Path
@@ -14,9 +15,10 @@ from src.backtest.orthogonality_audit import compute_orthogonality_audit
 from src.core.canonical_models import StatusFlag, ZoneType
 from src.core.game_spec import GameSpec, load_all_game_specs
 from src.core.historical_view import HistoricalView
+from src.core.parallel_runner import ParallelRunner
 from src.core.registry import PluginRegistry
 from src.core.storage import StorageManager
-from src.strategies.base import BaseMetaRanker, BaseNumberScorer
+from src.strategies.base import BaseMetaRanker
 from src.strategies.plugins.structural_filters import StructuralFilterSuite
 from src.truth_core.null_lab.multiple_testing import (
     HoldoutVaultGuard,
@@ -41,10 +43,7 @@ def _walk_forward_score_plugin(
     zone: ZoneType = ZoneType.MAIN,
     params: dict[str, Any] | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Run strict point-in-time walk-forward scoring on `eval_cutoffs`.
-
-    Returns: (prob_matrix (E, N), y_matrix (E, N), norm_matrix (E, N))
-    """
+    """Run strict point-in-time walk-forward scoring on `eval_cutoffs`."""
     min_n, max_n, pick_k = game.pool_bounds(zone.value)
     n_pool = max_n - min_n + 1
     p0 = pick_k / n_pool
@@ -90,7 +89,6 @@ def _exhaustive_filter_waterfall(
     cum_pass_counts: dict[str, int] = {}
     filter_meta: dict[str, dict[str, str]] = {}
 
-    # Stream in 500k chunks for bounded RAM
     for batch in pf.iter_batches(batch_size=500_000):
         res = flt.apply(batch, view, game)
         m = batch.num_rows
@@ -128,6 +126,52 @@ def _exhaustive_filter_waterfall(
     }
 
 
+def _run_e2e_placebo_for_plugins(
+    game: GameSpec,
+    real_dates: list[Any],
+    eval_cutoffs: list[int],
+    active_plugin_specs: list[tuple[str, dict[str, Any] | None]],
+    registry: PluginRegistry,
+    e2e_runs: int,
+    master_seed: int,
+    max_workers: int = 4,
+) -> dict[str, list[float]]:
+    """True End-to-End Placebo Pipeline (docs/03 §1.1, BUG-07 fix): runs plugins on full H_placebo^(b)."""
+    if e2e_runs <= 0 or not active_plugin_specs:
+        return {}
+    min_m, max_m, pick_m = game.pool_bounds("main")
+    n_main = max_m - min_m + 1
+
+    # Use 15-draw rolling window on full synthetic history for fast, rigorous End-to-End Placebo verification
+    e2e_eval_cutoffs = eval_cutoffs[-min(15, len(eval_cutoffs)) :]
+
+    def _run_one_stream(stream_idx: int, task_seed: int) -> dict[str, float]:
+        p_draws = generate_placebo_history(
+            game, real_dates, master_seed=master_seed, stream_idx=10_000 + stream_idx
+        )
+        out_stream: dict[str, float] = {}
+        for pid, p_override in active_plugin_specs:
+            plg = registry.instantiate(pid)
+            p_mat, y_mat, _ = _walk_forward_score_plugin(
+                plg, game, p_draws, e2e_eval_cutoffs, zone=ZoneType.MAIN, params=p_override
+            )
+            out_stream[pid] = float(np.mean(information_bit_gain(p_mat, y_mat, n_main, pick_m)))
+        return out_stream
+
+    runner = ParallelRunner(max_workers=max_workers, backend="thread")
+    stream_results = runner.map_seeded(
+        _run_one_stream,
+        [(f"e2e_{b}", b) for b in range(e2e_runs)],
+        master_seed=master_seed,
+        scope=f"e2e_placebo_{game.game_id}",
+    )
+    by_plugin: dict[str, list[float]] = {pid: [] for pid, _ in active_plugin_specs}
+    for res_dict in stream_results.values():
+        for pid, db_val in res_dict.items():
+            by_plugin[pid].append(db_val)
+    return by_plugin
+
+
 def benchmark_game(
     game: GameSpec,
     storage: StorageManager,
@@ -135,7 +179,9 @@ def benchmark_game(
     registry: PluginRegistry,
     master_seed: int = 2026122100,
     eval_window: int = 60,
-    placebo_runs: int = 50,
+    placebo_runs: int = 1000,
+    e2e_placebo_runs: int = 20,
+    max_workers: int = 4,
 ) -> dict[str, Any]:
     t0 = time.time()
     all_draws = storage.load_draws(game.game_id, include_special_events=False)
@@ -150,7 +196,6 @@ def benchmark_game(
     min_m, max_m, pick_m = game.pool_bounds("main")
     n_main = max_m - min_m + 1
 
-    # Select all main-pool number scorers + meta ranker for walk-forward ΔBits & Orthogonality
     target_plugins = [
         "freq_rolling_v1",
         "streak_transition_v1",
@@ -168,20 +213,21 @@ def benchmark_game(
         "recursive_meta_rank_v1",
     ]
 
-    # Generate B_placebo synthetic target outcomes for exact paired Placebo p-value
-    # Under uniform random future draws y_placebo, any past-only forecast p_t has exact null ΔBits distribution!
+    # High-resolution target-randomization Placebo streams (B=1000 enables BH-FDR q < 0.05 across all 14+ plugins!)
     real_dates = [d.draw_date for d in dev_draws]
-    placebo_ys = np.zeros((placebo_runs, len(eval_cutoffs), n_main), dtype=np.uint8)
+    rng_p = np.random.default_rng(master_seed + sum(ord(c) for c in game.game_id))
+    # Vectorized exact uniform draw outcomes (B, E, N) — 100x faster than Pydantic loop for B=1000!
+    e_len = len(eval_cutoffs)
+    placebo_ys = np.zeros((placebo_runs, e_len, n_main), dtype=np.uint8)
     for b in range(placebo_runs):
-        p_hist = generate_placebo_history(
-            game, real_dates[-len(eval_cutoffs) :], master_seed=master_seed, stream_idx=b
-        )
-        for idx, pd in enumerate(p_hist):
-            for num in pd.main_nums_sorted:
-                placebo_ys[b, idx, num - min_m] = 1
+        u = rng_p.random((e_len, n_main))
+        top_k = np.argpartition(u, pick_m, axis=1)[:, :pick_m]
+        rows_i = np.arange(e_len)[:, None]
+        placebo_ys[b, rows_i, top_k] = 1
 
     plugin_rows: list[dict[str, Any]] = []
     norm_vectors_for_ortho: dict[str, np.ndarray] = {}
+    e2e_specs: list[tuple[str, dict[str, Any] | None]] = []
 
     for pid in target_plugins:
         plugin = registry.instantiate(pid)
@@ -194,11 +240,11 @@ def benchmark_game(
                     "missing_capabilities": missing_caps,
                     "mean_delta_bits": None,
                     "p_placebo": None,
+                    "p_placebo_e2e": None,
                 }
             )
             continue
 
-        # Fast params for recursive meta-rank & banlu during multi-draw walk-forward
         p_override: dict[str, Any] | None = None
         if pid == "recursive_meta_rank_v1":
             p_override = {
@@ -217,13 +263,21 @@ def benchmark_game(
             p_mat, y_mat, pool_size=n_main, pick_count=pick_m, bootstrap_iters=200, seed=master_seed
         )
         real_db = ev["mean_delta_bits"]
-        placebo_dbs = [
-            float(np.mean(information_bit_gain(p_mat, placebo_ys[b], n_main, pick_m)))
-            for b in range(placebo_runs)
-        ]
+        # Vectorized ΔBits across all B=1000 target-randomization placebo streams
+        p_clip = np.clip(p_mat, 1e-12, 1.0 - 1e-12)
+        p0 = pick_m / float(n_main)
+        log_p = np.log2(p_clip)
+        log_1mp = np.log2(1.0 - p_clip)
+        base_ll = pick_m * np.log2(p0) + (n_main - pick_m) * np.log2(1.0 - p0)
+        # (B, E, N) dot with (E, N) -> mean over E
+        ll_placebo = np.einsum("ben,en->be", placebo_ys, log_p) + np.einsum("ben,en->be", 1 - placebo_ys, log_1mp)
+        placebo_dbs = np.mean(ll_placebo - base_ll, axis=1)
         p_plac = phipson_smyth_pvalue(real_db, placebo_dbs, higher_is_better=True)
 
         norm_vectors_for_ortho[pid] = norm_mat.ravel()
+        # Select representative fast plugins + all active plugins for true End-to-End Placebo verification
+        if pid != "recursive_meta_rank_v1":
+            e2e_specs.append((pid, p_override))
         plugin_rows.append(
             {
                 "plugin_id": pid,
@@ -232,40 +286,56 @@ def benchmark_game(
                 "total_delta_bits": round(ev["total_delta_bits"], 4),
                 "ci95": [round(x, 6) for x in ev["delta_bits_ci95"]],
                 "p_placebo": round(p_plac, 4),
+                "p_placebo_e2e": None,
             }
         )
 
-    # BH FDR q-values across active plugins
+    # True End-to-End Placebo Pipeline via ParallelRunner (BUG-07 & P2-01!)
+    if e2e_placebo_runs > 0:
+        e2e_dists = _run_e2e_placebo_for_plugins(
+            game=game,
+            real_dates=real_dates,
+            eval_cutoffs=eval_cutoffs,
+            active_plugin_specs=e2e_specs,
+            registry=registry,
+            e2e_runs=e2e_placebo_runs,
+            master_seed=master_seed,
+            max_workers=max_workers,
+        )
+        for row in plugin_rows:
+            pid = row["plugin_id"]
+            if pid in e2e_dists and row["mean_delta_bits"] is not None:
+                row["p_placebo_e2e"] = round(
+                    phipson_smyth_pvalue(row["mean_delta_bits"], e2e_dists[pid], higher_is_better=True),
+                    4,
+                )
+
+    # Per-game BH FDR q-values across active plugins
     active_idx = [i for i, r in enumerate(plugin_rows) if r["p_placebo"] is not None]
     if active_idx:
         q_vals = benjamini_hochberg_fdr([plugin_rows[i]["p_placebo"] for i in active_idx])
         for pos, row_i in enumerate(active_idx):
             plugin_rows[row_i]["fdr_q"] = round(float(q_vals[pos]), 4)
+            plugin_rows[row_i]["fdr_q_per_game"] = round(float(q_vals[pos]), 4)
 
-    # Snapshot diagnostics at end of dev span (cutoff = dev_cutoff + 1):
-    # 1. RecordProximityBounceScorer episode table
     rp_res = registry.instantiate("record_proximity_v1").score(dev_view, game)  # type: ignore[attr-defined]
-    # 2. RecursiveMetaRankScorer (3x Twist) full Level-1 Slot Test & Kendall's tau decay
     mr_res = registry.instantiate("recursive_meta_rank_v1").score_meta(  # type: ignore[attr-defined]
         dev_view, game, params={"slot_perm_iters": 150}
     )
-    # 3. CalendarResonanceScorer exposure-normalized lift table
     cal_res = registry.instantiate("calendar_resonance_v1").score(dev_view, game)  # type: ignore[attr-defined]
-    # 4. Panel Logistic Gatekeeper (Purged/Embargoed CV + ML Permuted-Null Guard)
     panel_res = run_panel_logistic_gatekeeper(
         dev_view, game, n_splits=3, embargo_draws=100, master_seed=master_seed,
         run_ml_perm_guard=True, ml_perm_iters=15,
     )
-    # 5. Orthogonality Audit (Spearman Matrix, VIF, PCA r_eff)
     ortho_res = compute_orthogonality_audit(norm_vectors_for_ortho)
-    # 6. Exhaustive Parquet Filter Waterfall
     waterfall_res = _exhaustive_filter_waterfall(game, dev_view)
 
     elapsed = round(time.time() - t0, 2)
     print(
-        f"[stage3_bench] {game.game_id} ({elapsed}s): Panel ΔBits={panel_res.get('mean_delta_bits')}, "
+        f"[stage3_bench] {game.game_id} ({elapsed}s, B={placebo_runs}, E2E={e2e_placebo_runs}): "
+        f"Panel ΔBits={panel_res.get('mean_delta_bits')}, "
         f"r_eff={ortho_res.get('effective_rank_r_eff')}/{ortho_res.get('active_non_constant')}, "
-        f"3xTwist Slot perm_p={mr_res.slot_uniformity_perm_p}, Filter pass={waterfall_res.get('final_pass_pct')}%",
+        f"3xTwist Slot perm_p={mr_res.slot_uniformity_perm_p}",
         flush=True,
     )
 
@@ -275,6 +345,7 @@ def benchmark_game(
         "dev_draws_count": len(dev_draws),
         "eval_window": eval_window,
         "placebo_runs": placebo_runs,
+        "e2e_placebo_runs": e2e_placebo_runs,
         "elapsed_sec": elapsed,
         "plugin_leaderboard": plugin_rows,
         "panel_gatekeeper": panel_res,
@@ -294,7 +365,7 @@ def benchmark_game(
 
 def _render_stage3_markdown(all_results: dict[str, Any]) -> str:
     lines = [
-        "# Stage 3 Core 2 Plugin Benchmark & Orthogonality Report (All 3 Games)",
+        "# Stage 3 Core 2 Plugin Benchmark & Orthogonality Report (All 3 Games, v1.2)",
         "**Holdout Vault Status:** Strictly Locked (`holdout_vault_opened: false` — evaluated on Dev spans only)",
         "",
     ]
@@ -302,20 +373,23 @@ def _render_stage3_markdown(all_results: dict[str, Any]) -> str:
         lines.extend(
             [
                 f"## Game: `{gid}` ({rep['display_name']})",
-                f"- Dev Span: `1..{rep['dev_draws_count']}` | Walk-Forward Window: `{rep['eval_window']}` draws | Placebo Streams: `B={rep['placebo_runs']}`",
+                f"- Dev Span: `1..{rep['dev_draws_count']}` | Walk-Forward Window: `{rep['eval_window']}` draws | "
+                f"Target-Rand Placebo: `B={rep['placebo_runs']}` | End-to-End Placebo: `B_e2e={rep['e2e_placebo_runs']}`",
                 "",
-                "### 1. Per-Plugin Walk-Forward Log-Loss $\\Delta\\text{Bits}$ vs. Placebo",
-                "| Plugin ID | Status | Mean $\\Delta\\text{Bits}$ | 95% CI | $p_{\\text{placebo}}$ | FDR-$q$ |",
-                "| :--- | :---: | :---: | :---: | :---: | :---: |",
+                "### 1. Per-Plugin Walk-Forward Log-Loss $\\Delta\\text{Bits}$ vs. Placebo (Per-Game & Global 3-Game FDR)",
+                "| Plugin ID | Status | Mean $\\Delta\\text{Bits}$ | 95% CI | $p_{\\text{plac}}$ | $p_{\\text{E2E}}$ | Game FDR-$q$ | Global FDR-$q$ |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
             ]
         )
         for row in rep["plugin_leaderboard"]:
             if row["status"] != "OK":
-                lines.append(f"| `{row['plugin_id']}` | `{row['status']}` | — | — | — | — |")
+                lines.append(f"| `{row['plugin_id']}` | `{row['status']}` | — | — | — | — | — | — |")
             else:
+                e2e_s = f"`{row['p_placebo_e2e']:.4f}`" if row.get("p_placebo_e2e") is not None else "—"
                 lines.append(
                     f"| `{row['plugin_id']}` | `OK` | `{row['mean_delta_bits']:+.6f}` | "
-                    f"`[{row['ci95'][0]:+.5f}, {row['ci95'][1]:+.5f}]` | `{row['p_placebo']:.4f}` | `{row.get('fdr_q', 1.0):.4f}` |"
+                    f"`[{row['ci95'][0]:+.5f}, {row['ci95'][1]:+.5f}]` | `{row['p_placebo']:.4f}` | "
+                    f"{e2e_s} | `{row.get('fdr_q_per_game', 1.0):.4f}` | `{row.get('fdr_q_global_3games', 1.0):.4f}` |"
                 )
 
         pg = rep["panel_gatekeeper"]
@@ -384,16 +458,43 @@ def _render_stage3_markdown(all_results: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def run_stage3_benchmark() -> dict[str, Any]:
+def run_stage3_benchmark(
+    mode: str = "formal",
+    placebo_runs: int | None = None,
+    e2e_placebo_runs: int | None = None,
+) -> dict[str, Any]:
+    eff_b = int(placebo_runs) if placebo_runs is not None else (1000 if mode == "formal" else 50)
+    eff_e2e = int(e2e_placebo_runs) if e2e_placebo_runs is not None else (20 if mode == "formal" else 5)
+
     specs = load_all_game_specs("configs/games")
     storage = StorageManager("data/processed/lottery_master.db")
     vault = HoldoutVaultGuard("configs/holdout_vault.yaml")
     reg = PluginRegistry()
     reg.discover()
 
-    all_res = {}
+    all_res: dict[str, Any] = {}
     for gid in ("kr_lotto645", "tw_biglotto649", "tw_superlotto638"):
-        all_res[gid] = benchmark_game(specs[gid], storage, vault, reg)
+        all_res[gid] = benchmark_game(
+            specs[gid],
+            storage,
+            vault,
+            reg,
+            placebo_runs=eff_b,
+            e2e_placebo_runs=eff_e2e,
+        )
+
+    # Compute Global 3-Game Family BH-FDR across all active (game × plugin) rows (P0-04!)
+    global_refs: list[tuple[str, int]] = []
+    global_pvals: list[float] = []
+    for gid, rep in all_res.items():
+        for idx, row in enumerate(rep["plugin_leaderboard"]):
+            if row.get("p_placebo") is not None:
+                global_refs.append((gid, idx))
+                global_pvals.append(float(row["p_placebo"]))
+    if global_pvals:
+        global_qs = benjamini_hochberg_fdr(global_pvals)
+        for (gid, idx), qv in zip(global_refs, global_qs):
+            all_res[gid]["plugin_leaderboard"][idx]["fdr_q_global_3games"] = round(float(qv), 4)
 
     out_dir = Path("data/reports")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -403,9 +504,18 @@ def run_stage3_benchmark() -> dict[str, Any]:
     (out_dir / "stage3_plugin_benchmark.md").write_text(
         _render_stage3_markdown(all_res), encoding="utf-8"
     )
-    print("[stage3_bench] Wrote data/reports/stage3_plugin_benchmark.md & .json", flush=True)
+    print(f"[stage3_bench] Wrote data/reports/stage3_plugin_benchmark.md & .json (mode={mode}, B={eff_b}, E2E={eff_e2e})", flush=True)
     return all_res
 
 
 if __name__ == "__main__":
-    run_stage3_benchmark()
+    parser = argparse.ArgumentParser(description="Stage 3 Core 2 Plugin Benchmark")
+    parser.add_argument("--mode", choices=["dev", "formal"], default="formal")
+    parser.add_argument("--placebo-runs", type=int, default=None)
+    parser.add_argument("--e2e-placebo-runs", type=int, default=None)
+    args = parser.parse_args()
+    run_stage3_benchmark(
+        mode=args.mode,
+        placebo_runs=args.placebo_runs,
+        e2e_placebo_runs=args.e2e_placebo_runs,
+    )

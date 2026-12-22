@@ -1,0 +1,824 @@
+{
+  "section_1_provenance_and_baseline": {
+    "game_id": "kr_lotto645",
+    "display_name": "South Korea Lotto 6/45 (로또 6/45)",
+    "target_draw": "1256",
+    "mode_id": "MODE_C",
+    "master_seed": 2026122100,
+    "config_sha256": "3fbf9ff43ec8d39d3884c1f26ac5da541a1a167243e895cf5f224bd76761c8d1",
+    "commit_entry_hash": "816869f44b361a531effc8f8cba6a85b83addf7ea868a6fef640fdcd25bdde4d",
+    "rng_watchdog_status": "GREEN",
+    "noise_baseline_main": {
+      "label": "main",
+      "pool_size": 45,
+      "pick_count": 6,
+      "t_draws": 1255,
+      "p0": 0.133333,
+      "single_ball_hits": {
+        "mean": 167.3,
+        "sd": 12.0,
+        "band_2sd": [
+          143,
+          191
+        ]
+      },
+      "rolling_100_hits": {
+        "mean": 13.3,
+        "sd": 3.4,
+        "band_2sd": [
+          7,
+          20
+        ]
+      },
+      "pairs": {
+        "count": 990,
+        "p2": 0.015151515151515152,
+        "expected_cohits": 19.02,
+        "sd_cohits": 4.33,
+        "expected_false_z_gt_2": 45.0
+      },
+      "triplets": {
+        "count": 14190,
+        "p3": 0.0014094432699083862,
+        "expected_cohits": 1.77
+      },
+      "lag1_overlap_pmf": {
+        "0": 0.4006,
+        "1": 0.4241,
+        "2": 0.1515,
+        "3+": 0.0238
+      },
+      "absence_gaps": {
+        "mean_gap": 6.5,
+        "expected_max_gap_single": 39.3,
+        "expected_max_gap_all": 65.9,
+        "completed_episodes_ge_30": 102.9,
+        "pooled_state_exposures_ge_30": 771.6,
+        "se_pooled_ge_30_pp": 1.22,
+        "se_exact_g30_pp": 3.35
+      },
+      "mde_80_power": {
+        "unadjusted_abs_pp": 2.69,
+        "unadjusted_rel_pct": 20.2,
+        "bonferroni_abs_pp": 3.94,
+        "bonferroni_rel_pct": 29.5
+      }
+    }
+  },
+  "section_2_executive_portfolio": [
+    {
+      "ticket_idx": 1,
+      "main": [
+        13,
+        14,
+        15,
+        29,
+        34,
+        35
+      ],
+      "secondary": null,
+      "predicted_crowd_multiplier": 0.8356,
+      "predicted_lambda_co_winners": 12.1824,
+      "predicted_jackpot_lift_ratio": 1.1968,
+      "relative_jackpot_share_lift_pct": 19.68,
+      "absolute_expected_roi_pct": null,
+      "hybrid_score": null,
+      "metadata": {
+        "num_sum": 140,
+        "ac_value": 6,
+        "odd_count": 4,
+        "lz_norm": null,
+        "source": "COVERING_WHEEL_REPLACE_PORTFOLIO"
+      }
+    },
+    {
+      "ticket_idx": 2,
+      "main": [
+        13,
+        14,
+        36,
+        37,
+        41,
+        42
+      ],
+      "secondary": null,
+      "predicted_crowd_multiplier": 0.8672,
+      "predicted_lambda_co_winners": 12.6438,
+      "predicted_jackpot_lift_ratio": 1.1531,
+      "relative_jackpot_share_lift_pct": 15.31,
+      "absolute_expected_roi_pct": null,
+      "hybrid_score": null,
+      "metadata": {
+        "num_sum": 183,
+        "ac_value": 5,
+        "odd_count": 3,
+        "lz_norm": null,
+        "source": "COVERING_WHEEL_REPLACE_PORTFOLIO"
+      }
+    },
+    {
+      "ticket_idx": 3,
+      "main": [
+        15,
+        29,
+        34,
+        36,
+        37,
+        41
+      ],
+      "secondary": null,
+      "predicted_crowd_multiplier": 0.8962,
+      "predicted_lambda_co_winners": 13.0661,
+      "predicted_jackpot_lift_ratio": 1.1159,
+      "relative_jackpot_share_lift_pct": 11.59,
+      "absolute_expected_roi_pct": null,
+      "hybrid_score": null,
+      "metadata": {
+        "num_sum": 192,
+        "ac_value": 8,
+        "odd_count": 4,
+        "lz_norm": null,
+        "source": "COVERING_WHEEL_REPLACE_PORTFOLIO"
+      }
+    },
+    {
+      "ticket_idx": 4,
+      "main": [
+        13,
+        15,
+        29,
+        35,
+        36,
+        42
+      ],
+      "secondary": null,
+      "predicted_crowd_multiplier": 0.8641,
+      "predicted_lambda_co_winners": 12.5991,
+      "predicted_jackpot_lift_ratio": 1.1572,
+      "relative_jackpot_share_lift_pct": 15.72,
+      "absolute_expected_roi_pct": null,
+      "hybrid_score": null,
+      "metadata": {
+        "num_sum": 170,
+        "ac_value": 8,
+        "odd_count": 4,
+        "lz_norm": null,
+        "source": "COVERING_WHEEL_REPLACE_PORTFOLIO"
+      }
+    },
+    {
+      "ticket_idx": 5,
+      "main": [
+        14,
+        34,
+        35,
+        37,
+        41,
+        42
+      ],
+      "secondary": null,
+      "predicted_crowd_multiplier": 0.9826,
+      "predicted_lambda_co_winners": 14.3262,
+      "predicted_jackpot_lift_ratio": 1.0177,
+      "relative_jackpot_share_lift_pct": 1.77,
+      "absolute_expected_roi_pct": null,
+      "hybrid_score": null,
+      "metadata": {
+        "num_sum": 203,
+        "ac_value": 8,
+        "odd_count": 3,
+        "lz_norm": null,
+        "source": "COVERING_WHEEL_REPLACE_PORTFOLIO"
+      }
+    }
+  ],
+  "section_3_diversity_and_wheeling": {
+    "effective_pool_size_n_eff": 5679422.2,
+    "overlap_matrix": [
+      [
+        6,
+        2,
+        3,
+        4,
+        3
+      ],
+      [
+        2,
+        6,
+        3,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        6,
+        3,
+        3
+      ],
+      [
+        4,
+        3,
+        3,
+        6,
+        2
+      ],
+      [
+        3,
+        4,
+        3,
+        2,
+        6
+      ]
+    ],
+    "ticket_distance_matrix": [
+      [
+        0,
+        4,
+        3,
+        2,
+        3
+      ],
+      [
+        4,
+        0,
+        3,
+        3,
+        2
+      ],
+      [
+        3,
+        3,
+        0,
+        3,
+        3
+      ],
+      [
+        2,
+        3,
+        3,
+        0,
+        4
+      ],
+      [
+        3,
+        2,
+        3,
+        4,
+        0
+      ]
+    ],
+    "binary_hamming_matrix": [
+      [
+        0,
+        8,
+        6,
+        4,
+        6
+      ],
+      [
+        8,
+        0,
+        6,
+        6,
+        4
+      ],
+      [
+        6,
+        6,
+        0,
+        6,
+        6
+      ],
+      [
+        4,
+        6,
+        6,
+        0,
+        8
+      ],
+      [
+        6,
+        4,
+        6,
+        8,
+        0
+      ]
+    ],
+    "jaccard_matrix": [
+      [
+        1.0,
+        0.2,
+        0.3333,
+        0.5,
+        0.3333
+      ],
+      [
+        0.2,
+        1.0,
+        0.3333,
+        0.3333,
+        0.5
+      ],
+      [
+        0.3333,
+        0.3333,
+        1.0,
+        0.3333,
+        0.3333
+      ],
+      [
+        0.5,
+        0.3333,
+        0.3333,
+        1.0,
+        0.2
+      ],
+      [
+        0.3333,
+        0.5,
+        0.3333,
+        0.2,
+        1.0
+      ]
+    ],
+    "wheel_certificate": {
+      "wheel_spec": "L(v=10, k=6, 3-if-3)",
+      "candidate_numbers": [
+        13,
+        14,
+        15,
+        29,
+        34,
+        35,
+        36,
+        37,
+        41,
+        42
+      ],
+      "schoenheim_lower_bound": 7,
+      "budget_requested": 5,
+      "tickets_generated": 5,
+      "budget_below_lower_bound_warn": true,
+      "total_m_subsets": 120,
+      "covered_m_subsets": 86,
+      "coverage_pct": 71.6667,
+      "exact_100pct_guarantee": false,
+      "justification_tag": "VARIANCE_SHAPING_ONLY",
+      "certificate_text": "Wheel: v=10, k=6, target=3-if-3, B=5 tickets -> 3-subset coverage = 71.67% (86/120) | Note: VARIANCE_SHAPING_ONLY",
+      "tickets": [
+        [
+          13,
+          14,
+          15,
+          29,
+          34,
+          35
+        ],
+        [
+          13,
+          14,
+          36,
+          37,
+          41,
+          42
+        ],
+        [
+          15,
+          29,
+          34,
+          36,
+          37,
+          41
+        ],
+        [
+          13,
+          15,
+          29,
+          35,
+          36,
+          42
+        ],
+        [
+          14,
+          34,
+          35,
+          37,
+          41,
+          42
+        ]
+      ],
+      "overlap_matrix": [
+        [
+          6,
+          2,
+          3,
+          4,
+          3
+        ],
+        [
+          2,
+          6,
+          3,
+          3,
+          4
+        ],
+        [
+          3,
+          3,
+          6,
+          3,
+          3
+        ],
+        [
+          4,
+          3,
+          3,
+          6,
+          2
+        ],
+        [
+          3,
+          4,
+          3,
+          2,
+          6
+        ]
+      ]
+    },
+    "justification_tag": "VARIANCE_SHAPING_ONLY"
+  },
+  "section_4_per_number_attribution": {
+    "13": {
+      "deconv_gamma": 0.0044,
+      "plugins": {
+        "freq_rolling_v1": 0.9545,
+        "survival_hazard_cutoff_v1": 0.5795,
+        "record_proximity_v1": 0.8523,
+        "temporal_overlay_potential_v1": 0.7273,
+        "cooccurrence_network_v1": 0.9091,
+        "recursive_meta_rank_v1": 0.0,
+        "tw_draw_order_v1": 0.5909
+      }
+    },
+    "14": {
+      "deconv_gamma": -0.01013,
+      "plugins": {
+        "freq_rolling_v1": 0.5455,
+        "survival_hazard_cutoff_v1": 0.6705,
+        "record_proximity_v1": 0.0568,
+        "temporal_overlay_potential_v1": 0.6364,
+        "cooccurrence_network_v1": 0.7045,
+        "recursive_meta_rank_v1": 0.3636,
+        "tw_draw_order_v1": 0.7159
+      }
+    },
+    "15": {
+      "deconv_gamma": -0.01358,
+      "plugins": {
+        "freq_rolling_v1": 0.6364,
+        "survival_hazard_cutoff_v1": 0.0455,
+        "record_proximity_v1": 0.9318,
+        "temporal_overlay_potential_v1": 0.4545,
+        "cooccurrence_network_v1": 0.5,
+        "recursive_meta_rank_v1": 0.5795,
+        "tw_draw_order_v1": 0.5455
+      }
+    },
+    "29": {
+      "deconv_gamma": -0.03116,
+      "plugins": {
+        "freq_rolling_v1": 0.25,
+        "survival_hazard_cutoff_v1": 0.5227,
+        "record_proximity_v1": 0.5682,
+        "temporal_overlay_potential_v1": 0.4773,
+        "cooccurrence_network_v1": 0.1364,
+        "recursive_meta_rank_v1": 0.6932,
+        "tw_draw_order_v1": 0.8409
+      }
+    },
+    "34": {
+      "deconv_gamma": -0.00383,
+      "plugins": {
+        "freq_rolling_v1": 0.7727,
+        "survival_hazard_cutoff_v1": 0.8182,
+        "record_proximity_v1": 0.6364,
+        "temporal_overlay_potential_v1": 0.3864,
+        "cooccurrence_network_v1": 1.0,
+        "recursive_meta_rank_v1": 0.8864,
+        "tw_draw_order_v1": 0.5227
+      }
+    },
+    "35": {
+      "deconv_gamma": -0.01261,
+      "plugins": {
+        "freq_rolling_v1": 0.4545,
+        "survival_hazard_cutoff_v1": 0.8182,
+        "record_proximity_v1": 0.7273,
+        "temporal_overlay_potential_v1": 0.5682,
+        "cooccurrence_network_v1": 0.2273,
+        "recursive_meta_rank_v1": 0.9773,
+        "tw_draw_order_v1": 0.2273
+      }
+    },
+    "36": {
+      "deconv_gamma": -0.02756,
+      "plugins": {
+        "freq_rolling_v1": 0.5682,
+        "survival_hazard_cutoff_v1": 0.9432,
+        "record_proximity_v1": 0.2273,
+        "temporal_overlay_potential_v1": 0.5227,
+        "cooccurrence_network_v1": 0.3864,
+        "recursive_meta_rank_v1": 0.6932,
+        "tw_draw_order_v1": 0.2727
+      }
+    },
+    "37": {
+      "deconv_gamma": -0.00768,
+      "plugins": {
+        "freq_rolling_v1": 0.3636,
+        "survival_hazard_cutoff_v1": 0.4091,
+        "record_proximity_v1": 0.9091,
+        "temporal_overlay_potential_v1": 0.4091,
+        "cooccurrence_network_v1": 0.5682,
+        "recursive_meta_rank_v1": 0.2955,
+        "tw_draw_order_v1": 0.7727
+      }
+    },
+    "41": {
+      "deconv_gamma": -0.02016,
+      "plugins": {
+        "freq_rolling_v1": 0.2727,
+        "survival_hazard_cutoff_v1": 0.9432,
+        "record_proximity_v1": 0.25,
+        "temporal_overlay_potential_v1": 0.1364,
+        "cooccurrence_network_v1": 0.0227,
+        "recursive_meta_rank_v1": 1.0,
+        "tw_draw_order_v1": 1.0
+      }
+    },
+    "42": {
+      "deconv_gamma": -0.01649,
+      "plugins": {
+        "freq_rolling_v1": 0.6591,
+        "survival_hazard_cutoff_v1": 0.3068,
+        "record_proximity_v1": 0.7045,
+        "temporal_overlay_potential_v1": 0.4318,
+        "cooccurrence_network_v1": 0.2045,
+        "recursive_meta_rank_v1": 0.6477,
+        "tw_draw_order_v1": 0.9773
+      }
+    }
+  },
+  "section_5_recursive_meta_rank_lineage": {
+    "kendall_tau_stability": {
+      "1": 0.9636,
+      "2": 0.0817,
+      "3": -0.0235
+    },
+    "slot_uniformity_chi2_p": 0.37338478681758724,
+    "slot_uniformity_perm_p": 0.17647058823529413,
+    "selected_lineage": {
+      "13": {
+        "L1": 6,
+        "L2": 35,
+        "L3": 44,
+        "consensus_score": 0.2909
+      },
+      "14": {
+        "L1": 42,
+        "L2": 6,
+        "L3": 28,
+        "consensus_score": 0.4909
+      },
+      "15": {
+        "L1": 15,
+        "L2": 21,
+        "L3": 1,
+        "consensus_score": 0.5455
+      },
+      "29": {
+        "L1": 21,
+        "L2": 1,
+        "L3": 18,
+        "consensus_score": 0.5773
+      },
+      "34": {
+        "L1": 36,
+        "L2": 30,
+        "L3": 2,
+        "consensus_score": 0.6455
+      },
+      "35": {
+        "L1": 36,
+        "L2": 30,
+        "L3": 2,
+        "consensus_score": 0.7318
+      },
+      "36": {
+        "L1": 21,
+        "L2": 1,
+        "L3": 18,
+        "consensus_score": 0.5773
+      },
+      "37": {
+        "L1": 29,
+        "L2": 36,
+        "L3": 13,
+        "consensus_score": 0.4773
+      },
+      "41": {
+        "L1": 21,
+        "L2": 1,
+        "L3": 18,
+        "consensus_score": 0.7409
+      },
+      "42": {
+        "L1": 9,
+        "L2": 15,
+        "L3": 12,
+        "consensus_score": 0.5727
+      }
+    }
+  },
+  "section_6_lifecycle_and_record_proximity": {
+    "geom_mean_gap": 6.5,
+    "empirical_mean_gap": 6.458,
+    "empirical_median_gap": 4.0,
+    "weibull_kappa": 0.9874,
+    "weibull_eta": 6.9529,
+    "cold_cutoff_threshold": 30.0,
+    "strata_chi2_p": 0.886468,
+    "strata_hazard_wilson": {
+      "0..4": {
+        "exposures": 28675,
+        "hits": 3838,
+        "hazard": 0.13384,
+        "wilson_ci95": [
+          0.12995,
+          0.13783
+        ],
+        "reliable": true
+      },
+      "5..10": {
+        "exposures": 15810,
+        "hits": 2116,
+        "hazard": 0.13384,
+        "wilson_ci95": [
+          0.12862,
+          0.13924
+        ],
+        "reliable": true
+      },
+      "11..20": {
+        "exposures": 8719,
+        "hits": 1161,
+        "hazard": 0.13316,
+        "wilson_ci95": [
+          0.12619,
+          0.14045
+        ],
+        "reliable": true
+      },
+      "21..29": {
+        "exposures": 2063,
+        "hits": 260,
+        "hazard": 0.12603,
+        "wilson_ci95": [
+          0.1124,
+          0.14105
+        ],
+        "reliable": true
+      },
+      "30+": {
+        "exposures": 848,
+        "hits": 110,
+        "hazard": 0.12972,
+        "wilson_ci95": [
+          0.10876,
+          0.15401
+        ],
+        "reliable": true
+      }
+    }
+  },
+  "section_7_2d_slip_overlay": {
+    "ascii_grid": " 01H   02H   03H   04S   05H   06S   07H\n 08H   09S   10H   11H   12S  [13H] [14C]\n[15H]  16C   17H   18S   19C   20S   21H\n 22H   23C   24S   25H   26H   27H   28S\n[29S]  30H   31S   32S   33C  [34H] [35H]\n[36S] [37H]  38H   39S   40S  [41C] [42H]\n 43S   44S   45C    .     .     .     .",
+    "overlay_chi2_p": 0.982072,
+    "overlay_state_rates": {
+      "overlap_core": {
+        "exposures": 7634,
+        "hits": 1028,
+        "rate": 0.13466,
+        "lift": 1.01
+      },
+      "single_hit": {
+        "exposures": 20987,
+        "hits": 2801,
+        "rate": 0.13346,
+        "lift": 1.001
+      },
+      "void_boundary": {
+        "exposures": 27095,
+        "hits": 3600,
+        "rate": 0.13287,
+        "lift": 0.9965
+      },
+      "deep_void": {
+        "exposures": 534,
+        "hits": 71,
+        "rate": 0.13296,
+        "lift": 0.9972
+      }
+    }
+  },
+  "section_8_filter_waterfall": [
+    {
+      "filter_name": "generalized_ap_filter",
+      "mode": "hard_exclude",
+      "individual_pass_pct": 92.37,
+      "cumulative_pass_pct": 92.37,
+      "remaining_combos": 7523715,
+      "justification_tag": "CROWD_AVOIDANCE_EV"
+    },
+    {
+      "filter_name": "consecutive_run_filter",
+      "mode": "hard_exclude",
+      "individual_pass_pct": 98.74,
+      "cumulative_pass_pct": 91.59,
+      "remaining_combos": 7459666,
+      "justification_tag": "CROWD_AVOIDANCE_EV"
+    },
+    {
+      "filter_name": "ac_value_band",
+      "mode": "hard_exclude",
+      "individual_pass_pct": 95.35,
+      "cumulative_pass_pct": 88.52,
+      "remaining_combos": 7209690,
+      "justification_tag": "USER_PREFERENCE_FILTER"
+    },
+    {
+      "filter_name": "sum_band",
+      "mode": "hard_exclude",
+      "individual_pass_pct": 95.88,
+      "cumulative_pass_pct": 85.64,
+      "remaining_combos": 6975392,
+      "justification_tag": "USER_PREFERENCE_FILTER"
+    },
+    {
+      "filter_name": "parity_highlow_exclude",
+      "mode": "hard_exclude",
+      "individual_pass_pct": 95.72,
+      "cumulative_pass_pct": 84.06,
+      "remaining_combos": 6846425,
+      "justification_tag": "USER_PREFERENCE_FILTER"
+    },
+    {
+      "filter_name": "decade_section_cap",
+      "mode": "hard_exclude",
+      "individual_pass_pct": 93.37,
+      "cumulative_pass_pct": 80.58,
+      "remaining_combos": 6563379,
+      "justification_tag": "USER_PREFERENCE_FILTER"
+    },
+    {
+      "filter_name": "same_last_digit_cap",
+      "mode": "hard_exclude",
+      "individual_pass_pct": 91.05,
+      "cumulative_pass_pct": 73.23,
+      "remaining_combos": 5964306,
+      "justification_tag": "CROWD_AVOIDANCE_EV"
+    },
+    {
+      "filter_name": "number_theory_caps",
+      "mode": "hard_exclude",
+      "individual_pass_pct": 98.17,
+      "cumulative_pass_pct": 72.41,
+      "remaining_combos": 5897615,
+      "justification_tag": "USER_PREFERENCE_FILTER"
+    },
+    {
+      "filter_name": "historical_match_exclude",
+      "mode": "hard_exclude",
+      "individual_pass_pct": 96.44,
+      "cumulative_pass_pct": 69.83,
+      "remaining_combos": 5687933,
+      "justification_tag": "CROWD_AVOIDANCE_EV"
+    },
+    {
+      "filter_name": "complexity_entropy_band",
+      "mode": "hard_exclude",
+      "individual_pass_pct": 98.02,
+      "cumulative_pass_pct": 69.83,
+      "remaining_combos": 5687933,
+      "justification_tag": "USER_PREFERENCE_FILTER"
+    }
+  ],
+  "section_9_reality_check_footer": {
+    "degraded_ev_banner": null,
+    "target_draw_date_est": "2026-12-26",
+    "draw_cutoff_utc": "2026-12-26T11:00:00+00:00",
+    "crowd_model_mode": "EMPIRICAL_NB2_GLM_DECONV",
+    "summary_note": "Core 1 Null Lab confirms historical draws are consistent with uniform randomness; Anti-Crowd EV improves conditional payout share upon winning without altering raw hit odds."
+  }
+}

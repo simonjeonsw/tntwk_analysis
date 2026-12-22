@@ -1,4 +1,4 @@
-"""Anytime-Valid Sequential Monitors: Beta-Binomial e-process, Betting Martingale, SPRT, CUSUM, Pettitt (docs/03 §3.1-3.2, ADR-005)."""
+"""Anytime-Valid Sequential Monitors: Pool-Adjusted Beta-Binomial e-process, SPRT, CUSUM, Pettitt (v1.2 hardened)."""
 
 from __future__ import annotations
 
@@ -9,14 +9,13 @@ import numpy as np
 from scipy.special import betaln
 
 
-def beta_binomial_eprocess(
+def beta_binomial_eprocess_series(
     y_seq: np.ndarray, p0: float, kappa: float = 20.0
-) -> dict[str, Any]:
-    """Closed-form Beta-Binomial Universal Mixture e-process (default per ADR-005).
-
-    Strictly positive, exact test martingale under H0: E[E_tau] <= 1 at any stopping time tau.
-    """
+) -> np.ndarray:
+    """Return full time-series of Beta-Binomial Universal Mixture e-values E_1..E_T."""
     y = np.asarray(y_seq, dtype=np.float64)
+    if y.size == 0:
+        return np.ones(1, dtype=np.float64)
     t_arr = np.arange(1, y.size + 1, dtype=np.float64)
     c_arr = np.cumsum(y)
 
@@ -26,16 +25,26 @@ def beta_binomial_eprocess(
     log_num = betaln(a + c_arr, b + (t_arr - c_arr)) - log_b0
     log_den = c_arr * math.log(p0) + (t_arr - c_arr) * math.log(1.0 - p0)
     log_e = np.clip(log_num - log_den, -500.0, 500.0)
-    e_vals = np.exp(log_e)
+    return np.exp(log_e)
 
-    current_e = float(e_vals[-1]) if e_vals.size else 1.0
-    max_e = float(np.max(e_vals)) if e_vals.size else 1.0
-    max_t = int(np.argmax(e_vals) + 1) if e_vals.size else 0
+
+def beta_binomial_eprocess(
+    y_seq: np.ndarray, p0: float, kappa: float = 20.0
+) -> dict[str, Any]:
+    """Closed-form Beta-Binomial Universal Mixture e-process (default per ADR-005).
+
+    Strictly positive, exact test martingale under H0: E[E_tau] <= 1 at any stopping time tau.
+    """
+    e_vals = beta_binomial_eprocess_series(y_seq, p0=p0, kappa=kappa)
+    current_e = float(e_vals[-1])
+    max_e = float(np.max(e_vals))
+    max_t = int(np.argmax(e_vals) + 1)
     return {
         "current_e": current_e,
         "max_e": max_e,
         "max_e_draw_idx": max_t,
-        "status": _watchdog_status(max_e),
+        "status": _watchdog_status(current_e),
+        "historical_status": _watchdog_status(max_e),
     }
 
 
@@ -44,37 +53,32 @@ def bounded_betting_martingale_eprocess(
     p0: float,
     n_grid: int = 11,
 ) -> dict[str, Any]:
-    """Bounded Betting Martingale with strict non-negativity domain lambda in [-0.5*p0, +0.5*p0].
-
-    Since [-0.5*p0, +0.5*p0] is strictly inside [-p0, 1 - p0], every factor
-    1 + lambda * (y - p0) / (p0 * (1 - p0)) is strictly > 0.
-    """
+    """Bounded Betting Martingale with strict non-negativity domain lambda in [-0.5*p0, +0.5*p0]."""
     y = np.asarray(y_seq, dtype=np.float64)
     if y.size == 0:
         return {"current_e": 1.0, "max_e": 1.0, "status": "GREEN"}
     lam_max = min(0.5 * p0, 0.5 * (1.0 - p0))
     lambdas = np.linspace(-lam_max, lam_max, n_grid)
     denom = p0 * (1.0 - p0)
-    # shape (n_grid, T)
     factors = 1.0 + lambdas[:, None] * ((y[None, :] - p0) / denom)
     if np.any(factors <= 0.0):
         raise ValueError("Non-negativity violation in bounded betting martingale.")
     log_cum = np.cumsum(np.log(factors), axis=1)
-    # Log-mean-exp over uniform prior across grid
     m_shift = np.max(log_cum, axis=0)
     e_vals = np.exp(m_shift) * np.mean(np.exp(log_cum - m_shift[None, :]), axis=0)
     max_e = float(np.max(e_vals))
     return {
         "current_e": float(e_vals[-1]),
         "max_e": max_e,
-        "status": _watchdog_status(max_e),
+        "status": _watchdog_status(float(e_vals[-1])),
+        "historical_status": _watchdog_status(max_e),
     }
 
 
-def _watchdog_status(max_e: float) -> str:
-    if max_e >= 100.0:
+def _watchdog_status(e_val: float, amber_thresh: float = 10.0, red_thresh: float = 100.0) -> str:
+    if e_val >= red_thresh:
         return "RED"
-    if max_e >= 10.0:
+    if e_val >= amber_thresh:
         return "AMBER"
     return "GREEN"
 
@@ -84,39 +88,113 @@ def run_pool_eprocess_watchdog(
     min_num: int,
     pick_count: int,
     kappa: float = 20.0,
+    recent_window: int = 200,
 ) -> dict[str, Any]:
-    """Run anytime-valid Beta-Binomial e-process across every ball in a pool."""
-    t_draws, n_pool = y_matrix.shape
-    p0 = pick_count / n_pool
-    per_ball: dict[int, dict[str, Any]] = {}
-    max_all_e = 1.0
-    worst_ball = min_num
-    amber_balls: list[int] = []
-    red_balls: list[int] = []
+    """Pool-level multiplicity-controlled Beta-Binomial e-process Watchdog (P0-03 & BUG-06 fixed!).
 
+    Key v1.2 guarantees:
+      1. Exact Global Pool Mixture e-process: E_bar_t = (1/N) * sum_{n=1}^N E_t^(n), preserving
+         E_{H0}[E_bar_tau] <= 1 at AMBER >= 10 (alpha=0.10) and RED >= 100 (alpha=0.01) across all N balls.
+      2. Bonferroni-scaled single-ball thresholds: AMBER >= 10*N, RED >= 100*N.
+      3. Eliminates Sticky Alarm (BUG-06): tracks `current_e` at latest draw T, `historical_supremum_e`
+         over 1..T, AND a rolling `recent_era_eprocess` over the latest `recent_window` draws.
+      4. Separates `unadjusted_candidate_balls` (single-ball E >= 10) from `pool_level_alert_status`.
+    """
+    t_draws, n_pool = y_matrix.shape
+    p0 = pick_count / float(n_pool)
+
+    e_mat = np.zeros((t_draws, n_pool), dtype=np.float64)
+    per_ball: dict[int, dict[str, Any]] = {}
     for idx in range(n_pool):
         ball = min_num + idx
-        res = beta_binomial_eprocess(y_matrix[:, idx], p0=p0, kappa=kappa)
-        per_ball[ball] = res
-        if res["max_e"] > max_all_e:
-            max_all_e = res["max_e"]
-            worst_ball = ball
-        if res["status"] == "RED":
-            red_balls.append(ball)
-        elif res["status"] == "AMBER":
-            amber_balls.append(ball)
+        e_series = beta_binomial_eprocess_series(y_matrix[:, idx], p0=p0, kappa=kappa)
+        e_mat[:, idx] = e_series
+        per_ball[ball] = {
+            "current_e": float(e_series[-1]),
+            "max_e": float(np.max(e_series)),
+            "max_e_draw_idx": int(np.argmax(e_series) + 1),
+        }
+
+    # Global Pool Mixture e-process: exact anytime-valid multiplicity control across all N balls!
+    pool_mix_series = np.mean(e_mat, axis=1)
+    pool_mix_current = float(pool_mix_series[-1]) if t_draws > 0 else 1.0
+    pool_mix_sup = float(np.max(pool_mix_series)) if t_draws > 0 else 1.0
+    pool_mix_sup_idx = int(np.argmax(pool_mix_series) + 1) if t_draws > 0 else 0
+
+    # Recent-era rolling e-process (last `recent_window` draws) to detect active physical machine drift
+    rec_slice = y_matrix[-recent_window:] if t_draws > recent_window else y_matrix
+    rec_t = rec_slice.shape[0]
+    rec_e_mat = np.column_stack(
+        [beta_binomial_eprocess_series(rec_slice[:, idx], p0=p0, kappa=kappa) for idx in range(n_pool)]
+    ) if rec_t > 0 else np.ones((1, n_pool))
+    rec_mix_series = np.mean(rec_e_mat, axis=1)
+    rec_mix_current = float(rec_mix_series[-1])
+    rec_mix_sup = float(np.max(rec_mix_series))
+
+    # Max single-ball current and historical supremum
+    max_hist_ball = max(per_ball.keys(), key=lambda b: per_ball[b]["max_e"])
+    max_hist_e = per_ball[max_hist_ball]["max_e"]
+    max_curr_ball = max(per_ball.keys(), key=lambda b: per_ball[b]["current_e"])
+    max_curr_e = per_ball[max_curr_ball]["current_e"]
+
+    # Pool-level alert thresholds:
+    # - Mixture e-process >= 10 (AMBER) / >= 100 (RED)
+    # - OR Bonferroni-scaled max single ball >= 10*N (AMBER) / >= 100*N (RED)
+    bonf_amber = 10.0 * n_pool
+    bonf_red = 100.0 * n_pool
+
+    def _pool_status_from_metrics(mix_e: float, max_ball_e: float) -> str:
+        if mix_e >= 100.0 or max_ball_e >= bonf_red:
+            return "RED"
+        if mix_e >= 10.0 or max_ball_e >= bonf_amber:
+            return "AMBER"
+        return "GREEN"
+
+    # Live status uses CURRENT pool mixture + RECENT-ERA pool mixture (no 20-year-old sticky alarm!)
+    live_mix_e = max(pool_mix_current, rec_mix_current)
+    pool_level_alert_status = _pool_status_from_metrics(live_mix_e, max_curr_e)
+    historical_pool_alert_status = _pool_status_from_metrics(pool_mix_sup, max_hist_e)
+
+    # Separate unadjusted single-ball candidates from Bonferroni-adjusted pool alerts
+    unadj_amber_hist = [b for b, v in per_ball.items() if 10.0 <= v["max_e"] < 100.0]
+    unadj_red_hist = [b for b, v in per_ball.items() if v["max_e"] >= 100.0]
+    unadj_amber_curr = [b for b, v in per_ball.items() if v["current_e"] >= 10.0]
+    pool_adj_amber = [b for b, v in per_ball.items() if bonf_amber <= v["current_e"] < bonf_red]
+    pool_adj_red = [b for b, v in per_ball.items() if v["current_e"] >= bonf_red]
 
     return {
         "t_draws": t_draws,
         "pool_size": n_pool,
         "p0": round(p0, 6),
-        "overall_status": _watchdog_status(max_all_e),
-        "max_e_value": round(max_all_e, 4),
-        "max_e_ball": worst_ball,
-        "amber_balls": amber_balls,
-        "red_balls": red_balls,
+        "overall_status": pool_level_alert_status,
+        "pool_level_alert_status": pool_level_alert_status,
+        "historical_pool_alert_status": historical_pool_alert_status,
+        "pool_mixture_e_current": round(pool_mix_current, 4),
+        "pool_mixture_e_historical_sup": round(pool_mix_sup, 4),
+        "pool_mixture_e_historical_sup_idx": pool_mix_sup_idx,
+        "recent_era_window": int(rec_t),
+        "recent_era_pool_mixture_e_current": round(rec_mix_current, 4),
+        "recent_era_pool_mixture_e_sup": round(rec_mix_sup, 4),
+        "bonferroni_amber_threshold": round(bonf_amber, 1),
+        "bonferroni_red_threshold": round(bonf_red, 1),
+        "current_max_e_value": round(max_curr_e, 4),
+        "current_max_e_ball": max_curr_ball,
+        "max_e_value": round(max_hist_e, 4),
+        "max_e_ball": max_hist_ball,
+        "historical_supremum_e_value": round(max_hist_e, 4),
+        "historical_supremum_e_ball": max_hist_ball,
+        "amber_balls": pool_adj_amber,
+        "red_balls": pool_adj_red,
+        "unadjusted_candidate_balls": {
+            "current_e_ge_10": unadj_amber_curr,
+            "historical_sup_e_10_to_100": unadj_amber_hist,
+            "historical_sup_e_ge_100": unadj_red_hist,
+        },
         "top5_balls": sorted(
-            [(b, round(v["max_e"], 3), round(v["current_e"], 3)) for b, v in per_ball.items()],
+            [
+                (b, round(v["max_e"], 3), round(v["current_e"], 3), v["max_e_draw_idx"])
+                for b, v in per_ball.items()
+            ],
             key=lambda x: x[1],
             reverse=True,
         )[:5],
@@ -197,8 +275,6 @@ def pettitt_change_point_test(series: np.ndarray) -> dict[str, Any]:
     t = x.size
     if t < 5:
         return {"K_T": 0.0, "change_point_idx": 0, "p_value": 1.0}
-    # O(T log T) exact calculation using average ranks:
-    # U_{k,T} = 2 * sum_{i=1}^k R_i - k * (T + 1), mathematically identical to sum_{i<=k} sum_{j>k} sgn(x_i - x_j)
     from scipy.stats import rankdata
 
     ranks = rankdata(x, method="average")
@@ -210,7 +286,7 @@ def pettitt_change_point_test(series: np.ndarray) -> dict[str, Any]:
     p_val = min(1.0, 2.0 * math.exp((-6.0 * (k_stat ** 2)) / (float(t ** 3) + float(t ** 2))))
     return {
         "K_T": round(k_stat, 2),
-        "change_point_idx": best_idx + 1,  # 1-based draw index
+        "change_point_idx": best_idx + 1,
         "p_value": round(p_val, 6),
         "significant_005": bool(p_val < 0.05),
     }

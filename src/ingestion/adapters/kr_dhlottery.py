@@ -90,7 +90,7 @@ class KrDhlotteryAdapter(BaseIngestionAdapter):
 
     def _load_or_fetch_draw_orders(
         self, game_id: str, draw_ids: list[int]
-    ) -> tuple[dict[str, tuple[tuple[int, ...], int | None]], str | None]:
+    ) -> tuple[dict[str, tuple[tuple[int, ...], int | None]], dict[str, tuple[int, ...]], str | None]:
         cache_path = self.raw_dir / game_id / "lottoplay_draw_order.json"
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cached: dict[str, Any] = {}
@@ -136,10 +136,14 @@ class KrDhlotteryAdapter(BaseIngestionAdapter):
             sha = save_raw_snapshot(cache_path, cache_path.read_bytes())
 
         order_map: dict[str, tuple[tuple[int, ...], int | None]] = {}
+        rehearsal_map: dict[str, tuple[int, ...]] = {}
         for k, v in cached.items():
-            if isinstance(v, dict) and v.get("order"):
-                order_map[str(k)] = (tuple(int(x) for x in v["order"]), v.get("bonus"))
-        return order_map, sha
+            if isinstance(v, dict):
+                if v.get("order"):
+                    order_map[str(k)] = (tuple(int(x) for x in v["order"]), v.get("bonus"))
+                if v.get("rehearsal"):
+                    rehearsal_map[str(k)] = tuple(int(x) for x in v["rehearsal"])
+        return order_map, rehearsal_map, sha
 
     def ingest(self, game_spec: GameSpec) -> IngestionBundle:
         resp = self.session.get(
@@ -270,12 +274,27 @@ class KrDhlotteryAdapter(BaseIngestionAdapter):
             }
         ]
 
-        # Enrich with LottoPlay draw order (strictly validated against official main_nums_sorted)
+        # Enrich with LottoPlay draw order + rehearsal draws (strictly validated against official main_nums_sorted)
         if self.fetch_draw_order and game_spec.capabilities.has_draw_order:
-            order_map, lp_sha = self._load_or_fetch_draw_orders(
+            order_map, rehearsal_map, lp_sha = self._load_or_fetch_draw_orders(
                 game_spec.game_id, [int(d.official_draw_id) for d in draws]
             )
             draws, enrich_stats = enrich_draw_order(draws, order_map)
+            rehearsal_attached = 0
+            if rehearsal_map:
+                enriched_reh: list[DrawRecord] = []
+                for d in draws:
+                    reh = rehearsal_map.get(str(d.official_draw_id))
+                    if reh is not None:
+                        rehearsal_attached += 1
+                        enriched_reh.append(d.model_copy(update={"rehearsal_nums": reh}))
+                    else:
+                        enriched_reh.append(d)
+                draws = enriched_reh
+            enrich_stats["rehearsal_draws_attached"] = rehearsal_attached
+            enrich_stats["missing_draw_order_ids"] = [
+                d.official_draw_id for d in draws if d.main_nums_draw_order is None
+            ]
             audits.append(
                 {
                     "audit_id": f"{game_spec.game_id}_lottoplay_draw_order",

@@ -79,6 +79,12 @@ prize_tiers:
 
 draw_weekdays: [5]  # Saturday (ISO 0=Mon..6=Sun)
 
+draw_cutoff_schedule:
+  timezone: "Asia/Seoul"
+  utc_offset_hours: 9.0
+  cutoff_hour: 20
+  cutoff_minute: 0
+
 metadata:
   verified_source_url: "https://www.dhlottery.co.kr/lt645/selectPstLt645Info.do?srchLtEpsd=all"
   verified_earliest_draw_id: "1"

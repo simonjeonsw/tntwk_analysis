@@ -185,11 +185,14 @@ def test_counterfactual_4bot_roi_anticrowd_beats_crowd_mimic() -> None:
         )
         for i in range(15)
     ]
+    # Supply empirical deconvolved gamma (popular 1..15, unpopular 31..45) to verify empirical Crowd-EV path
+    deconv_gamma = {n: (0.04 if n <= 15 else (-0.04 if n >= 31 else 0.0)) for n in range(1, 46)}
     res = run_counterfactual_4bot_roi(
         kr,
         eval_draws=draws,
         prize_tiers_by_seq={},
         budget_tickets_per_draw=3,
+        deconv_gamma=deconv_gamma,
         master_seed=42,
         semi_synthetic_draws=20_000,
     )

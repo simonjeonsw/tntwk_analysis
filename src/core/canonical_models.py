@@ -37,6 +37,8 @@ class StatusFlag(str, Enum):
     SKIPPED_CAPABILITY = "SKIPPED_CAPABILITY"
     BURN_IN_PENDING = "BURN_IN_PENDING"
     DEGRADED_METADATA = "DEGRADED_METADATA"
+    CROWD_EV_UNAVAILABLE_DEGRADED_METADATA = "CROWD_EV_UNAVAILABLE_DEGRADED_METADATA"
+    MODEL_FIT_FAILED = "MODEL_FIT_FAILED"
     STARVATION_WARN = "STARVATION_WARN"
 
 
@@ -52,6 +54,7 @@ class DrawRecord(BaseModel):
     era_regime: str = "UNKNOWN"
     main_nums_sorted: tuple[int, ...]
     main_nums_draw_order: Optional[tuple[int, ...]] = None
+    rehearsal_nums: Optional[tuple[int, ...]] = None
     secondary_num: Optional[int] = None
     is_special_event: bool = False
     total_sales_local: Optional[float] = None
@@ -170,7 +173,8 @@ class Ticket(BaseModel):
     predicted_crowd_multiplier: Optional[float] = None
     predicted_lambda_co_winners: Optional[float] = None
     predicted_jackpot_lift_ratio: Optional[float] = None
-    predicted_ev_lift_pct: Optional[float] = None
+    relative_jackpot_share_lift_pct: Optional[float] = None
+    absolute_expected_roi_pct: Optional[float] = None
     hybrid_score: Optional[float] = None
     metadata: dict[str, Any] = Field(default_factory=dict)
 
@@ -199,6 +203,7 @@ class ExperimentManifest(BaseModel):
     games: list[str]
     master_seed: int
     active_plugins: list[str] = Field(default_factory=list)
+    plugin_weights: dict[str, float] = Field(default_factory=dict)
     plugin_params: dict[str, dict[str, Any]] = Field(default_factory=dict)
     filters: dict[str, dict[str, Any]] = Field(default_factory=dict)
     mixture_weights: dict[str, float] = Field(
@@ -207,6 +212,7 @@ class ExperimentManifest(BaseModel):
     budget_tickets: int = Field(default=5, ge=1)
     placebo_runs: int = Field(default=50, ge=0)
     allow_holdout_vault: bool = False
+    allow_synthetic_ev_simulation: bool = False
     extra: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -221,6 +227,7 @@ class RunManifest(BaseModel):
     config_sha256: str
     data_snapshot_sha256: Optional[str] = None
     git_commit_sha: Optional[str] = None
+    env_hash: Optional[str] = None
 
 
 class ModeRunArtifact(BaseModel):
